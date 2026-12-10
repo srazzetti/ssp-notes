@@ -1,0 +1,209 @@
+\documentclass[11pt, a4paper]{report}
+
+% Margini e interlinea
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, centering, head=25.22153pt]{geometry}
+\linespread{1.0}
+
+% Titolo e metadati
+\title{\textbf{Solid State Physics}}
+\author{Simone Razzetti}
+\date{A.Y. 2026/2027}
+
+%-----------------------------------------------------------------------------------
+% Pacchetti di lingua e codifica
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel} % Configurato per la lingua inglese
+
+% Pacchetti matematici e scientifici
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{braket}
+\usepackage{cancel}
+\usepackage{derivative}         % Per derivate ordinarie e parziali
+\usepackage[version=4]{mhchem}  % Formule chimiche (\ce{H2O})
+\usepackage{siunitx}            % Unità di misura (\SI{273.15}{\kelvin})
+
+% FONT: Times per testo e matematica (DOPO amsmath)
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[scr=rsfso]{mathalfa}   
+
+% Equazioni e figure numerate per capitolo: (2.1), Figure 2.1
+\numberwithin{equation}{chapter}
+
+% Tabelle e figure
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}  % per sub-figure (a), (b)
+\usepackage{booktabs}
+\usepackage[tableposition=top, figureposition=bottom, font=small,
+            labelsep=colon, justification=justified]{caption}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Stile pagina e titoli
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% Citazioni e testo
+\usepackage{quoting}
+\usepackage{dirtytalk}
+\usepackage{epigraph}
+\quotingsetup{font=small}
+\usepackage{csquotes}
+\usepackage{verbatim}
+\usepackage{comment}
+
+% Bibliografia
+\usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
+\addbibresource{reference.bib}
+
+% Colori e Collegamenti
+\usepackage{xcolor}
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\definecolor{darkgray}{rgb}{.4,.4,.4}
+\definecolor{navy}{HTML}{000080}
+\definecolor{purple}{rgb}{0.65, 0.12, 0.82}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,  
+    citecolor=mygreen,     
+    urlcolor=blue    
+}
+
+%-----------------------------------------------------------------------------------
+% Header e footer
+% sinistra: "2. Sommerfeld Model" / destra: "2.6 Thermal Properties"
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\leftmark}
+\fancyhead[R]{\small\itshape\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% prima pagina di capitolo: solo numero di pagina, senza header
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\setlength{\parindent}{0pt} % Rimuove l'indentazione automatica
+
+%-----------------------------------------------------------------------------------
+% BOX NOTE personalizzate
+\usepackage[most]{tcolorbox}
+% note per data/numero lezione
+\newtcolorbox{lecturebox}{
+    colback=blue!5!white,   % Sfondo azzurro molto chiaro
+    colframe=navy,          % Bordo blu scuro
+    boxrule=0.4mm,          % Spessore del bordo leggermente più sottile
+    arc=1.5mm,              % Angoli leggermente meno arrotondati
+    left=4mm,               % Spazio interno sinistro ridotto
+    right=4mm,              % Spazio interno destro ridotto
+    top=2mm,                % Spazio verticale superiore ridotto
+    bottom=2mm,             % Spazio verticale inferiore ridotto
+    fontupper=\small\itshape
+}
+% note per esame o altro in italiano
+\newtcolorbox{italbox}{
+    colback=yellow!10!white,   % Sfondo giallo molto chiaro
+    colframe=yellow!50!black,  % Bordo giallo/marrone scuro
+    boxrule=0.4mm,             % Spessore del bordo
+    arc=1.5mm,                 % Angoli arrotondati
+    left=4mm,                  % Spazio interno sinistro
+    right=4mm,                 % Spazio interno destro
+    top=2mm,                   % Spazio verticale superiore ridotto
+    bottom=2mm,                % Spazio verticale inferiore ridotto
+    fontupper=\small           % Carattere leggermente più piccolo
+}
+
+%===================================================================================
+% Comandi personalizzati
+\newcommand{\italiano}[1]{\foreignlanguage{italian}{\em #1}} % Utility per eventuali termini in italiano
+\DeclareMathOperator{\sgn}{sgn}
+
+% Differenziale d in testo diritto
+\renewcommand{\d}{\text{d}}
+
+% Simboli personalizzati
+\usepackage{stackengine}
+\usepackage{upgreek}
+\renewcommand{\forall}{\stackMath\rotatebox[origin=c]{180}{\stackinset{c}{0.2pt}{c}{-0.65pt}{\scalebox{1.5}[1.0]{-}}{\Uplambda}}\!}
+\renewcommand{\nexists}{\stackMath\rotatebox[origin=c]{180}{\stackinset{c}{0.2pt}{c}{-0.65pt}{\scalebox{1.5}[1.0]{\textbackslash}}{E}}\!}
+
+% Vettori colonna
+\newcommand{\vectorTwo}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+
+%-----------------------------------------------------------------------------------
+% TITOLI
+% Capitolo: numero grande grigio a destra, titolo in grassetto a destra
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\raggedleft}
+  {\fontsize{72}{72}\selectfont\color{black!45}\thechapter}
+  {0pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{30pt}
+
+% Section / subsection numerate, subsubsection non numerata (es. "Density of states")
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.5ex plus 1ex minus .2ex}{1.2ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+\begin{document}
+
+% Frontespizio
+\input{chapters/0-Frontespizio.tex}
+
+% Indice
+\tableofcontents
+% {\large \tableofcontents} --> opzionale: scommenta questa e commenta la riga sopra per un indice più grande
+\thispagestyle{empty}
+
+\clearpage
+\setcounter{page}{1}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+
+%-----------------------------------------------------------------------------------
+% Capitoli
+\input{chapters/1-Sommerfeld-Metals.tex}
+\input{chapters/2-Crystal-Lattices.tex}
+\input{chapters/3-Electrons-Periodic-Potential.tex}
+\input{chapters/4-Electrons-Weak-Potential.tex}
+\input{chapters/5-Semiclassic-Electron-Dynamics.tex}
+\input{chapters/6-Band-Structure-Metals.tex}
+% \input{chapters/7-Solids.tex}
+% inserire / spezzare capitolo 7
+% \input{chapters/9-Phonons.tex}
+% \input{chapters/10-Superconductors.tex}
+% \input{chapters/11-Nanostructures.tex}
+
+%-----------------------------------------------------------------------------------
+% Appendici
+\clearpage
+\appendix 
+\input{chapters/Appendix-A-images.tex}      % Immagini di approfondimento / grafici non necessari
+\input{chapters/Appendix-B-extra.tex}       % Dimostrazioni extra o vecchi appunti
+
+\end{document}

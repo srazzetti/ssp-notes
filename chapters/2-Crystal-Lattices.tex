@@ -1,0 +1,830 @@
+\chapter{Crystal Lattices} 
+\label{ch:cristalli}
+\begin{lecturebox}
+Lezione 1 - 6 Ottobre 2026
+\end{lecturebox}
+Solids are described by ordered structures known as crystal structures. 
+The initial insight regarding structural order in matter emerged through X-ray diffraction. 
+When an X-ray beam passes through a material, the emergence of a diffraction pattern at the output implies the presence of a well-defined internal structure. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.30\textwidth]{images/2-Crystal-Lattices/xraydiff.png}
+    \caption{Diffraction pattern of \ce{LaCoO2}, showing brighter spots that indicate a more complex structure.} 
+    \label{fig:xraydiff}
+\end{figure}
+
+In nature, elements occur in various crystal structures, which can be classified into different types: 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/2-Crystal-Lattices/strutturacrist.png}
+    \caption{}
+    \label{fig:strutturacrist}
+    \caption{Crystal structures adopted by the elements.}
+\end{figure}
+% ---
+\section{Bravais Lattice}
+A fundamental concept in the description of any type of crystalline solid is that of the \textbf{Bravais lattice}.
+There are two equivalent definitions for a Bravais lattice: 
+\begin{itemize}
+    \item A Bravais lattice is an infinite array of discrete points with an arrangement and orientation 
+		  that appears \textit{exactly} the same, from whichever of the points the array is viewed. 
+    \item A (three-dimensional) Bravais lattice consists of all points defined by a position 
+		  vector $\mathbf{R}$ of the form: 
+        \begin{equation}
+            \mathbf{R} = n_1 \mathbf{a}_1 + n_2 \mathbf{a}_2 
+            + n_3 \mathbf{a}_3
+        \end{equation}
+        where $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ are three arbitrary non-coplanar vectors and 
+		$n_1, n_2, n_3$ are integers. 
+        The point $\sum_i n_i \mathbf{a}_i$ is reached by taking $n_i$ steps of length $a_i$ in 
+		the $i$-th direction. 
+\end{itemize}
+The sum or difference of two Bravais lattice vectors yields another Bravais lattice vector: 
+$$\mathbf{R} \in \text{BL}, \, \mathbf{R}' \in \text{BL} 
+\implies \mathbf{R} + \mathbf{R}' \in \text{BL}, \, 
+\mathbf{R} - \mathbf{R}' \in \text{BL}$$ 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/2-Crystal-Lattices/reticoliB.png}
+    \caption{Examples of Bravais lattices: using $\mathbf{a}_1$ and 
+    $\mathbf{a}_2$ in 2D, or $\mathbf{a}_1, \mathbf{a}_2$, and 
+    $\mathbf{a}_3$ in 3D, the entire lattice can be generated.} 
+    \label{fig:reticoliB}
+\end{figure} 
+
+For this reason, an equivalent definition of a Bravais lattice is a discrete set of vectors, not all lying in a plane, 
+closed under addition and subtraction.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/2-Crystal-Lattices/nonBL.png}
+    \caption{The crystal lattice of graphene, which is NOT a Bravais lattice: adding $\mathbf{a}$ to 
+	segment $PR$ leads to a position without a lattice point. 
+	If it were a Bravais lattice, moving by integer combinations of primitive vectors would 
+    always land on a lattice site.} 
+    \label{fig:nonBL}
+\end{figure}
+
+There is an infinite choice of vectors $\mathbf{a}_i$, called \textbf{primitive vectors}, used to define 
+a Bravais lattice. 
+The optimal choices depend on the specific lattice type. 
+
+\subsection{Simple Cubic}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/2-Crystal-Lattices/cubosemplice.png}
+    \caption{The primitive vectors are three mutually orthogonal vectors.} 
+    \label{fig:cubosemplice}
+\end{figure} 
+
+\subsection{Body-Centered Cubic (BCC)} 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/2-Crystal-Lattices/BCC.png}
+    \caption{}
+    \label{fig:BCC}
+\end{figure} 
+The body-centered cubic structure can be viewed as two interpenetrating simple cubic lattices, 
+corresponding to a cube with an additional atom at its center. 
+Figure~\ref{fig:dimBCC} illustrates why the BCC lattice is a Bravais lattice. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/dimBCC.png}
+    \caption{Taking twice the vector $\mathbf{a}_3$ lands on a lattice site, demonstrating that it forms 
+	a Bravais lattice.} 
+    \label{fig:dimBCC}
+\end{figure} 
+The BCC structure is not close-packed: it has no densely packed planes over which atoms can easily slip, 
+which is why several BCC transition metals, such as Fe and Cr, are strong but less ductile than close-packed ones. 
+Examples of BCC elements include Ba, Cr, Cs, Fe, and K.
+
+\subsection{Face-Centered Cubic (FCC)}
+In this case, an atom is located at the center of each face of the cube. 
+The structure exhibits close-packed planes with alternating stacking sequence. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/2-Crystal-Lattices/FCC.png}
+    \caption{}
+    \label{fig:FCC}
+\end{figure} 
+These metals are among the most ductile. Examples of FCC elements include Ag, Al, Au, Ca, Ce, $\beta$-Co, and Cu, 
+as well as the solid noble gases such as Ar.
+% ---
+\subsubsection{Coordination Number} % MAYBE: promuovere a subsection
+The \textbf{coordination number} is the number of nearest neighbors of each atom within a given crystal structure; 
+for example, it is 6 for simple cubic, 8 for BCC, and 12 for FCC. 
+
+\subsection{Primitive Unit Cell and Wigner--Seitz Cell} \label{sec:PUC}
+A \textbf{primitive unit cell} is a region of space (a volume) that, when translated along the vectors of the 
+Bravais lattice, fills all space without gaps or overlaps. 
+Multiple choices are possible for a primitive cell, but some are particularly important. 
+Every primitive cell contains exactly one lattice point, so all of them have the same volume 
+\(v_c=|\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)|\). 
+The same value is obtained from any larger cell that tiles space, such as the cubic cell of side \(a\) of BCC and FCC: 
+\(v_c=V_{\text{cell}}/N_{\text{cell}}\), with \(N_{\text{cell}}\) the number of lattice points it contains 
+(each corner or face point being shared among neighboring cells). 
+This gives \(v_c=a^3/2\) for BCC and \(v_c=a^3/4\) for FCC.
+
+A very important primitive cell is the \textbf{Wigner--Seitz cell}, which preserves the point symmetry of the crystal. 
+The Wigner--Seitz cell of a lattice point is defined as the region of space closer to that point than to any 
+other lattice point. 
+Figure~\ref{fig:WSC} illustrates an example of a Wigner--Seitz cell. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/WSC.png}
+    \caption{To construct a Wigner--Seitz cell, bisect the lines 
+    connecting the central atom to all neighboring lattice points.} 
+    \label{fig:WSC}
+\end{figure} 
+
+The Wigner--Seitz cell of a BCC lattice is a truncated octahedron and that of an FCC lattice is a rhombic dodecahedron. 
+Its faces lie on the perpendicular bisector planes of the vectors joining the central point to its neighbors: 
+the 12 faces of the FCC cell come from the 12 nearest neighbors, while in the BCC cell the 8 nearest neighbors give 
+the 8 hexagonal faces and the 6 next-nearest neighbors, at distance \(a\), the 6 square ones. 
+Since its construction involves no arbitrary choice, the cell has the full point-group symmetry of the lattice.
+% ---
+\section{Crystal structure, lattices with a basis}
+A crystal structure consists of identical copies of the same physical unit, called a \textbf{basis}, located at the 
+points of a Bravais lattice. \\
+One or more atoms are associated with each lattice point; their positions are given by $\mathbf{R} + \mathbf{d}_i$, 
+where $\mathbf{R}$ defines the center of the unit cell on the Bravais lattice and $\mathbf{d}_i$ specifies the 
+relative position of each atom within the basis. 
+In many common cases, one considers a simple basis made of a pair of atoms (Fig.~\ref{fig:struttcristall}).
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/struttcristall.png}
+    \caption{Crystal structure of graphene, showing the basis of two atoms associated with each lattice point.}
+    \label{fig:struttcristall}
+\end{figure}
+% ---
+\subsection{Diamond structures}\label{sec:diamond}
+Figure \ref{fig:diamantebase1} shows a specific type of crystals with a basis known as the \textbf{diamond structure}, 
+which consists of an FCC lattice with a two-atom basis located at 
+$\mathbf{0}=(0,0,0)$ and  $\frac{a}{4}(\mathbf{\hat{x}} + \mathbf{{\hat{y}}} + \mathbf{\hat{z}})$
+relative to each Bravais lattice point.\footnote{$\mathbf{0}$ represents the origin of the coordinate system -- aka each FCC lattice point -- while $\mathbf{x}, \mathbf{y}, \mathbf{z}$ are unit vectors along the Cartesian axes.}
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{images/2-Crystal-Lattices/diamantebase1.png}
+  \caption{Diamond crystal structure highlighting the two-atom basis within the FCC lattice.}
+  \label{fig:diamantebase1}
+\end{figure} 
+This structure is characteristic of many semiconducting materials, including diamond (\ce{C}), silicon (\ce{Si}), 
+and germanium (\ce{Ge}).
+Furthermore, in a diamond lattice all the atomic sites exhibit a tetrahedral $sp^3$ hybridization with a 
+coordination number of 4 (Fig.~\ref{fig:diamantebase2}).
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/2-Crystal-Lattices/diamantebase2.png}
+  \caption{Tetrahedral $sp^3$ coordination configuration characteristic of the diamond structure.}
+  \label{fig:diamantebase2}
+\end{figure} 
+Another example of a crystal with a basis possessing an FCC diamond-like structure is \textbf{zincblende}, 
+though in this case the two atoms within the unit cell are different (examples include ZnS, CuF, CuCl, etc.).
+
+\subsubsection{Packing fraction} % MAYBE: promuovere a subsection
+The packing fraction (PF) represents the fraction of volume in a crystal structure occupied by constituent 
+atoms (assuming hard-sphere spheres, with maximum radius possible). 
+For standard Bravais lattices and lattices with a basis, the packing fraction varies significantly: 
+\begin{itemize}
+    \item SC: $\frac{\pi}{6} = 0.52$,
+    \item BCC: $\frac{\sqrt{3}\pi}{8} = 0.68$,
+    \item FCC: $\frac{\sqrt{2}\pi}{6} = 0.74$,
+    \item Diamond: $\frac{\sqrt{3}\pi}{16} = 0.34$.    
+\end{itemize}
+Despite its lower packing fraction, the diamond structure exhibits high mechanical and structural robustness 
+due to its directional $sp^3$ covalent bonds, which rigidly constrain the tetrahedral angles against deformation. 
+% ---
+\subsection{Hexagonal Close-Packed Structure (HCP)} 
+The Hexagonal Close-Packed Structure (HCP) structure is one of the most common crystal structures in nature, 
+alongside the FCC and BCC Bravais lattices. 
+The structure (Fig.~\ref{fig:HCP}) consists of two interpenetrating simple hexagonal lattices shifted relative to each other 
+by $\frac{\mathbf{a}_1}{3} + \frac{\mathbf{a}_2}{3} + \frac{\mathbf{a}_3}{2}$. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.47\textwidth]{images/2-Crystal-Lattices/SimpleHexaLattice.png}
+    \includegraphics[width=0.34\textwidth]{images/2-Crystal-Lattices/HCP1.png}
+    \caption{The Hexagonal Close-Packed (HCP) structure made of two interpenetrating simple hexagonal lattices.} 
+    \label{fig:HCP}
+\end{figure} 
+
+HCP and FCC structures are both close-packed, differing only in the stacking sequence of their layers.
+To understand their difference we can look at how successive layers of spheres are stacked on top of each other 
+as illustrated in Fig.~\ref{fig:closed_packed_diff}. 
+After placing the first layer (A) and the second layer (B) over alternate interstices, the choice of position 
+for the third layer determines the final crystal structure:
+\begin{itemize}
+    \item \textbf{HCP (ABABAB...):} The third layer spheres are placed directly above those in the 
+    first layer (sites (a) of the figure).
+    \item \textbf{FCC (ABCABC... ):} The third layer spheres are placed above those interstices in the 
+    first layer that were \textit{not} covered by the second layer (sites (b) of the figure), creating a distinct third layer (C).
+\end{itemize}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/2-Crystal-Lattices/ClosePackedDiff.png}
+    \caption{View from above of the first two layers in a stack of spheres, showing the interstitial sites (a) and (b) that differentiate HCP and FCC stacking sequences.} 
+    \label{fig:closed_packed_diff}
+\end{figure}
+% ---
+\subsection{Other lattices with a basis}\label{sec:other-basis}
+\subsubsection{Sodium chloride structure}
+It consists of two different types of atoms, so it cannot be described by a simple Bravais lattice. 
+It is an FCC Bravais lattice with a two-atom basis: one species at \(\mathbf{0}\) and the other at 
+\(\frac{a}{2}(\mathbf{\hat{x}} + \mathbf{\hat{y}} + \mathbf{\hat{z}})\), with \(a\) the side of the cubic cell. 
+Equivalently, it is made of two interpenetrating FCC lattices, one per species, displaced by half of the cube diagonal. 
+It is an ionic crystal; examples of crystals with this form, besides \ce{NaCl}, include \ce{NaF}, \ce{NaI}, \ce{KBr}, etc.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/2-Crystal-Lattices/NaCl.png}
+    \caption{Crystal structure of \ce{NaCl}.} 
+    \label{fig:NaCl}
+\end{figure}
+
+\subsubsection{Cesium chloride structure}
+It is a simple cubic (SC) lattice with a two-atom basis: one species at \(\mathbf{0}\) and the other at 
+\(\frac{a}{2}(\mathbf{\hat{x}} + \mathbf{\hat{y}} + \mathbf{\hat{z}})\).
+Examples of crystals with this structure besides \ce{CsCl} include \ce{CsBr} and \ce{CsI}. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/2-Crystal-Lattices/CsCl.png}
+    \caption{Crystal structure of \ce{CsCl}; although it geometrically resembles a body-centered arrangement, the atom at the center is of a different type than the corner atoms, meaning the underlying Bravais lattice is simple cubic with a two-atom basis.} 
+    \label{fig:CsCl}
+\end{figure}
+In short, if a crystal contains two different types of atoms, it cannot be described by a pure Bravais lattice. 
+
+\begin{lecturebox}
+Lezione 2 - 8 Ottobre 2026
+\end{lecturebox}
+
+% ---
+\section{Reciprocal Lattice} 
+
+When performing X-ray diffraction experiments to study the crystal structure, what is actually observed is the 
+Fourier transform of the atomic positions. 
+In this context, the Fourier transform of a Bravais lattice turns out to be a Bravais lattice itself, 
+referred to as the \textbf{reciprocal Bravais lattice}. 
+% ---
+\subsection{Definition of Reciprocal Lattice} 
+The reciprocal lattice is defined as the set of wave vectors \(\mathbf{K}\) for which the associated plane 
+waves \(e^{i\mathbf{K}\cdot \mathbf{r}}\) share the same periodicity as the given Bravais lattice. 
+Mathematically, this periodicity condition requires that for every lattice translation vector \(\mathbf{R}\),
+\[
+e^{i\mathbf{K}\cdot (\mathbf{r} + \mathbf{R})} = e^{i\mathbf{K}\cdot \mathbf{r}} 
+\quad \forall\, \mathbf{r}, 
+\]
+which simplifies to the fundamental relation: 
+\[
+e^{i\mathbf{K}\cdot \mathbf{R}} = 1. 
+\]
+Thus, the reciprocal lattice consists precisely of all wave vectors \(\mathbf{K}\) satisfying this condition for 
+every translation vector \(\mathbf{R}\) of the real-space Bravais lattice.
+Consequently, any plane wave with a wave vector belonging to the reciprocal lattice takes identical values at 
+all points separated by a direct lattice vector, perfectly mirroring the spatial periodicity of the crystal. 
+% ---
+
+An important property of the reciprocal lattice is its invariance under addition and subtraction. 
+Indeed, if \(\mathbf{K}\) and \(\mathbf{K'}\) belong to the reciprocal lattice, then: 
+\[
+e^{i(\mathbf{K}+\mathbf{K'}) \cdot \mathbf{R}} = e^{i\mathbf{K}\cdot \mathbf{R}}\, 
+e^{i\mathbf{K'}\cdot \mathbf{R}} = 1 \cdot 1 = 1, 
+\]
+thus implying that \(\mathbf{K}+\mathbf{K'}\) also belongs to the reciprocal lattice. 
+The same holds for subtraction. 
+This fact demonstrates that the reciprocal lattice is a Bravais lattice too. 
+% ---
+\subsection{Relation between Bravais Lattice and Reciprocal Lattice} 
+
+Given the primitive vectors \(\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3\) of the direct Bravais lattice, 
+the primitive vectors of the reciprocal lattice could be defined as: 
+\[
+\mathbf{b}_1 = 2\pi\, \frac{\mathbf{a}_2 \times \mathbf{a}_3}{\mathbf{a}_1 \cdot (\mathbf{a}_2 \times \mathbf{a}_3)}, 
+\]
+\[
+\mathbf{b}_2 = 2\pi\, \frac{\mathbf{a}_3 \times \mathbf{a}_1}{\mathbf{a}_1 \cdot (\mathbf{a}_2 \times \mathbf{a}_3)}, 
+\]
+\[
+\mathbf{b}_3 = 2\pi\, \frac{\mathbf{a}_1 \times \mathbf{a}_2}{\mathbf{a}_1 \cdot (\mathbf{a}_2 \times \mathbf{a}_3)}. 
+\]
+From these definitions, it immediately follows that the primitive vectors \(\mathbf{b}_i\) satisfy the 
+orthogonality relation: 
+\[
+\mathbf{b}_i \cdot \mathbf{a}_j = 2\pi\, \delta_{ij}, 
+\]
+where \(\delta_{ij}\) denotes the Kronecker delta. 
+
+Furthermore, to verify that any vector \(\mathbf{K}\) constructed from these reciprocal vectors satisfies 
+the required periodicity condition, let us consider a generic direct lattice translation vector 
+\(\mathbf{R} = n_1 \mathbf{a}_1 + n_2 \mathbf{a}_2 + n_3 \mathbf{a}_3\) 
+with \(n_i \in \mathbb{Z}\), and a reciprocal lattice vector 
+\(\mathbf{K} = k_1 \mathbf{b}_1 + k_2 \mathbf{b}_2 + k_3 \mathbf{b}_3\) 
+with \(k_i \in \mathbb{Z}\). 
+Their scalar product evaluates to: 
+\[
+\mathbf{K} \cdot \mathbf{R} = 2\pi (k_1 n_1 + k_2 n_2 + k_3 n_3), 
+\]
+which directly yields: 
+\[
+e^{i \mathbf{K}\cdot \mathbf{R}} = e^{i 2\pi (k_1 n_1 + k_2 n_2 + k_3 n_3)} = 1. 
+\]
+This confirms that any vector \(\mathbf{K}\) defined in terms of \(\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3\) 
+strictly fulfills the periodicity requirement.
+% ---
+
+An interesting aspect is the relationship between certain Bravais lattices and their reciprocal lattices. 
+For instance, we have: 
+\begin{center} 
+    \begin{tabular}{|c|c|} 
+    \hline 
+    Bravais Lattice & Reciprocal Lattice \\ 
+    \hline 
+    Simple Cubic (SC) & Simple Cubic (SC) \\ 
+    \hline 
+    Face-Centered Cubic (FCC) & Body-Centered Cubic (BCC) \\ 
+    \hline 
+    Body-Centered Cubic (BCC) & Face-Centered Cubic (FCC) \\ 
+    \hline 
+    \end{tabular} 
+\end{center} 
+In other words, a crystal with an FCC structure has a BCC structure as its reciprocal lattice, and vice versa. 
+% ---
+\subsection{Brillouin Zones} 
+
+The \textbf{Brillouin zone} is defined as the Wigner--Seitz (Sec.~\ref{sec:PUC}) cell of the reciprocal lattice. 
+The \textbf{first Brillouin zone} (1BZ) is the set of points in reciprocal space ($\mathbf{k}$-space) that can 
+be reached from the origin without crossing any Bragg plane. 
+Similarly, the \textbf{second Brillouin zone} comprises the points that can be reached by crossing exactly one 
+Bragg plane. 
+More generally, the $(n+1)$\textbf{-th Brillouin zone} is the set of points not belonging to any preceding 
+zone ($1, 2, \dots, n$) that can be reached from the $n$-th zone by crossing one additional Bragg plane. 
+\textbf{Bragg planes} are defined as the perpendicular bisectors of the reciprocal lattice vectors connecting 
+the origin to any reciprocal lattice point, representing the planes where diffraction conditions are met. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/2-Crystal-Lattices/BZ.png}
+    \caption{Various Brillouin zones in a 2D crystal, with Bragg planes indicated by the lines.} 
+    \label{fig:BZ}
+\end{figure} 
+
+Figure \ref{fig:esBZ} illustrates examples showing the outer boundaries of various Brillouin zones for FCC 
+and BCC lattices. 
+As one moves away from a Bragg plane, changes in the electronic structure are relatively weak, whereas they 
+become very pronounced in the immediate vicinity of the planes. 
+This concept lies at the origin of energy band gaps in crystalline solids, making a thorough understanding 
+of Brillouin zones essential for analyzing electronic structures and their interactions. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/2-Crystal-Lattices/esBZ.png}
+    \caption{Outer boundaries of Brillouin zones for FCC and BCC lattices.} 
+    \label{fig:esBZ}
+\end{figure}
+% ---
+\section{Lattice Planes} 
+We can think of a crystal as a collection of equally spaced planes containing at least three noncollinear
+Bravais lattice sites, separated by a distance $d$. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/2-Crystal-Lattices/LatticePlanes.png}
+    \caption{Example of lattice planes.}
+    \label{fig:latticeplanes}
+\end{figure}
+Each family of planes can be put into direct correspondence with a reciprocal lattice vector. 
+For any given family of crystal planes separated by a distance $d$, there exist reciprocal lattice 
+vectors $\mathbf{K}$ perpendicular to these planes, the shortest of which has a magnitude of $\frac{2\pi}{d}$. 
+Conversely, for any reciprocal lattice vector $\mathbf{K}$, there is a corresponding family of planes 
+perpendicular to $\mathbf{K}$ separated by a distance $d$, where $\frac{2\pi}{d}$ is the length of the shortest
+reciprocal lattice vector parallel to $\mathbf{K}$.
+
+\subsection*{Relation between $\mathbf{K}$ and Lattice Planes}
+
+Recall that a reciprocal lattice vector $\mathbf{K}$ satisfies $e^{i\mathbf{K}\cdot\mathbf{R}} = 1$ for every 
+Bravais lattice vector $\mathbf{R}$.
+To see why the plane spacing is $d = 2\pi/K$, consider the plane wave $e^{i\mathbf{K}\cdot\mathbf{r}}$.
+\begin{enumerate}
+    \item It is constant on every plane perpendicular to $\mathbf{K}$, since $\mathbf{K}\cdot\mathbf{r}$ is 
+    constant there.
+    \item Moving a distance $\ell$ along $\mathbf{K}$ changes the phase by $K\ell$, so the wave takes the 
+    same value on planes separated by $2\pi/K$.
+    \item Choosing one plane through the origin, where $e^{i\mathbf{K}\cdot\mathbf{0}}=1$,
+    the planes with $e^{i\mathbf{K}\cdot\mathbf{r}}=1$ are those at distances $n\,2\pi/K$,
+    $n\in\mathbb{Z}$.
+    \item Since $e^{i\mathbf{K}\cdot\mathbf{R}}=1$ for all Bravais lattice sites, every site
+    lies on one of these planes.
+\end{enumerate}
+If $\mathbf{K}$ is the shortest reciprocal lattice vector in its direction, no intermediate plane is skipped, 
+so each of these planes contains lattice sites and $d = 2\pi/K$ is exactly the spacing of the lattice planes.
+\begin{italbox}
+    \textbf{Esame}: 3 domande, importante non fare scena muta in alcuna di esse. Sono più importanti i passaggi
+    logici che le formule.
+\end{italbox}
+% ---
+\subsection{Miller Indices}
+The correspondence between reciprocal lattice vectors and families of lattice planes provides a convenient 
+way to label the orientation of a plane. 
+The \textbf{Miller indices} of a family of lattice planes are the coordinates of the \emph{shortest} reciprocal 
+lattice vector perpendicular to the planes, with respect to a chosen set of primitive reciprocal
+lattice vectors $\mathbf{b}_1,\mathbf{b}_2,\mathbf{b}_3$. 
+A plane with Miller indices $(hkl)$ is therefore perpendicular to
+\[
+    \mathbf{K} = h\,\mathbf{b}_1 + k\,\mathbf{b}_2 + l\,\mathbf{b}_3 .
+\]
+Since $\mathbf{K}$ belongs to the reciprocal lattice, $h$, $k$, $l$ are integers; since it is
+the shortest vector in its direction, they have no common factor.
+Their values depend on the choice of the primitive vectors. 
+For cubic lattices (SC, BCC and FCC) it is customary to use the simple cubic basis rather than the primitive 
+vectors of the BCC or FCC lattice; the Miller indices are then referred to the cubic axes. 
+
+\subsubsection*{Relation to the intercepts of the plane}
+A plane perpendicular to $\mathbf{K}$ is the set of points satisfying $\mathbf{K}\cdot\mathbf{r}=A$ for some 
+constant $A$. 
+Suppose it intersects the axes defined by $\mathbf{a}_1,\mathbf{a}_2,\mathbf{a}_3$ at the points
+$x_1\mathbf{a}_1$, $x_2\mathbf{a}_2$, $x_3\mathbf{a}_3$. 
+Then $\mathbf{K}\cdot(x_i\mathbf{a}_i)=A$ for $i=1,2,3$. 
+Using $\mathbf{b}_i\cdot\mathbf{a}_j = 2\pi\delta_{ij}$ we get 
+$\mathbf{K}\cdot\mathbf{a}_1=2\pi h$, $\mathbf{K}\cdot\mathbf{a}_2=2\pi k$,
+$\mathbf{K}\cdot\mathbf{a}_3=2\pi l$, hence
+\[
+    x_1=\frac{A}{2\pi h},\qquad x_2=\frac{A}{2\pi k},\qquad x_3=\frac{A}{2\pi l}
+    \quad\Longrightarrow\quad
+    h:k:l=\frac{1}{x_1}:\frac{1}{x_2}:\frac{1}{x_3}.
+\]
+Thus the Miller indices are proportional to the inverse intercepts of the plane with the axes, measured in 
+units of the primitive vectors; they are then reduced to the smallest set of integers. 
+A plane parallel to an axis has intercept $\infty$ and index $0$.
+For example, a plane with intercepts $(2,3,1)$ has inverse intercepts $(\tfrac12,\tfrac13,1)\propto(3,2,6)$, 
+i.e.\ it is a $(326)$ plane. 
+Some simple examples for a cubic cell are shown in Figure~\ref{fig:indicemiller}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/2-Crystal-Lattices/millerdim.png}
+        \caption{}
+        \label{fig:millerdim}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.70\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/2-Crystal-Lattices/indicemiller.png}
+        \caption{Examples of lattice planes in a cubic cell: $(010)$, $(110)$ and $(111)$.}
+        \label{fig:indicemiller_cubi}
+    \end{subfigure}
+    \caption{Geometric definition of Miller indices: (a) intercepts of a plane with the
+    crystal axes; (b) simple examples in a cubic cell.}
+    \label{fig:indicemiller}
+\end{figure}
+
+In general similar notation is used to denote families of planes and directions in the crystal:
+\begin{itemize}
+    \item $(hkl)$: a specific family of parallel planes; negative indices are written with a bar, e.g.\ $(\bar{1}10)$.
+    \item $\{hkl\}$: the set of all planes equivalent to $(hkl)$ by the symmetry of the crystal.
+    \item $[uvw]$: the direction of the lattice vector $u\mathbf{a}_1+v\mathbf{a}_2+w\mathbf{a}_3$.
+    \item $\langle uvw\rangle$: the set of directions equivalent to $[uvw]$ by symmetry.
+\end{itemize}
+In cubic crystals the direction $[hkl]$ is perpendicular to the plane $(hkl)$; this is not true in general.
+% ---
+\section{X-Ray Diffraction}
+
+\subsection{Bragg Formulation}
+The Bragg formulation describes the diffraction of X-rays (or other waves) by a crystal.
+It assumes that the crystal consists of parallel lattice planes, separated by a distance $d$
+each of which acts as a partially reflecting mirror for the incident radiation. 
+The model further assumes that the reflection on each plane is specular and elastic, i.e.\ the 
+wavelength $\lambda$ is unchanged.
+
+When a monochromatic X-ray beam is incident on a crystal, it is partially reflected by successive atomic layers. 
+The rays reflected by adjacent planes interfere constructively when their path difference is an integer 
+multiple of the wavelength, which gives Bragg's law:
+\[
+    2d\sin\theta = n\lambda 
+\]
+where $\theta$ is the Bragg angle, measured between the incident beam and the lattice planes (not with respect 
+to the normal), and $n$ is a positive integer called the order of the reflection. 
+The beam is deviated by a total angle $2\theta$. 
+By measuring the angles at which diffraction peaks occur, one can determine the spacings $d$ of the
+planes and hence the crystal structure.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/braggdiffr.png}
+    \caption{Bragg reflection from two adjacent lattice planes. Each of the two
+    highlighted segments has length $d\sin\theta$, so the total path difference
+    between the two rays is $2d\sin\theta$.}
+    \label{fig:braggdiffr}
+\end{figure}
+
+\paragraph{Limitations.}
+\begin{itemize}
+    \item It is a simplified description that treats the crystal as a series of parallel mirror planes, 
+    ignoring the atomic structure within each plane and the fact that the radiation is actually scattered 
+    by individual atoms.
+    \item It gives the \emph{directions} of the diffraction peaks but not their \emph{intensities}, 
+    which depend on the atomic basis (structure factor).
+    \item It neglects absorption and multiple scattering (dynamical diffraction).
+    \item Each family of planes has its own spacing $d$ and therefore its own Bragg angle $\theta$, 
+    so a full diffraction pattern involves many angles (Fig.~\ref{fig:braggdiffrlim}).
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/2-Crystal-Lattices/braggdiffrlim.png}
+    \caption{Different families of lattice planes should be considered in a complete diffraction analysis.}
+    \label{fig:braggdiffrlim}
+\end{figure}
+% ---
+\subsection{Von Laue Formulation}\label{subsec:Formulazione-di-Von-Laue}
+\begin{italbox}
+    Domanda plausibile per l'esame: contiene tanti concetti importanti (prime 2 lezioni)
+\end{italbox}
+The von Laue formulation treats the crystal as a Bravais lattice of identical scatterers,
+without introducing lattice planes. Its assumptions are the following.
+\begin{enumerate}
+    \item The crystal consists of identical microscopic objects (ions or atoms) located
+    at the sites $\mathbf{R}$ of a Bravais lattice.
+    \item No subdivision into lattice planes is made and no specular reflection is
+    imposed. Each scatterer re-radiates the incident radiation in all directions, and one
+    asks for which directions the contributions of all scatterers add up in phase.
+\end{enumerate}
+
+To derive the conditions for constructive interference, we consider elastic scattering as shown in 
+Figure~\ref{fig:vonform}: an X-ray beam is incident on two scatterers separated by a vector $\mathbf{d}$. 
+Let $\hat{\mathbf{n}}$ and $\hat{\mathbf{n}}'$ be the unit vectors along the incident and scattered directions, 
+with wave vectors $\mathbf{k}=\frac{2\pi}{\lambda}\hat{\mathbf{n}}$ and
+$\mathbf{k}'=\frac{2\pi}{\lambda}\hat{\mathbf{n}}'$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/vonform.png}
+    \caption{Elastic scattering of an X-ray beam from two scattering centers separated by $\mathbf{d}$. 
+    The two contributions to the path difference are $d\cos\theta=\mathbf{d}\cdot\hat{\mathbf{n}}$ and
+    $d\cos\theta'=-\mathbf{d}\cdot\hat{\mathbf{n}}'$.}
+    \label{fig:vonform}
+\end{figure}
+
+With $\theta$ the angle between $\mathbf{d}$ and $\hat{\mathbf{n}}$, and $\theta'$ the angle between 
+$\mathbf{d}$ and $-\hat{\mathbf{n}}'$, the path difference is
+\[
+    d\cos\theta + d\cos\theta' = \mathbf{d}\cdot(\hat{\mathbf{n}}-\hat{\mathbf{n}}')
+\]
+and the condition for constructive interference is
+$\mathbf{d}\cdot(\hat{\mathbf{n}}-\hat{\mathbf{n}}')=m\lambda$, with $m$ an integer.
+Since the scattering is elastic, $|\mathbf{k}|=|\mathbf{k}'|=2\pi/\lambda$; multiplying
+both sides by $2\pi/\lambda$ we obtain
+\[
+    \mathbf{d}\cdot(\mathbf{k}-\mathbf{k}') = 2\pi m .
+\]
+The scatterers sit at the sites of a Bravais lattice, so $\mathbf{d}$ is a direct lattice
+vector $\mathbf{R}$, and the condition must hold for every $\mathbf{R}$:
+\[
+    e^{i(\mathbf{k}-\mathbf{k}')\cdot\mathbf{R}} = 1 \qquad \text{for all } \mathbf{R}.
+\]
+Comparing with the definition of the reciprocal lattice, $e^{i\mathbf{K}\cdot\mathbf{R}}=1$,
+we arrive at the \textbf{Laue condition}: constructive interference occurs when the change
+in wave vector is a reciprocal lattice vector $\mathbf{K}$,
+\[
+    \mathbf{K} = \mathbf{k}-\mathbf{k}' .
+\]
+
+Given the elastic condition $|\mathbf{k}|=|\mathbf{k}'|$, i.e.\ $|\mathbf{k}|=|\mathbf{k}-\mathbf{K}|$,
+squaring both sides yields
+\[
+    k^2 = k^2 + K^2 - 2\,\mathbf{k}\cdot\mathbf{K}
+    \;\Longrightarrow\;
+    2\,\mathbf{k}\cdot\mathbf{K} = K^2
+    \;\Longrightarrow\;
+    \mathbf{k}\cdot\hat{\mathbf{K}} = \tfrac{1}{2}K .
+\]
+\textbf{The component of the incident wave vector $\mathbf{k}$ along the reciprocal
+lattice vector $\mathbf{K}$ must be half the magnitude of $\mathbf{K}$.}
+Geometrically, $\mathbf{k}$ must end on the plane perpendicular to $\mathbf{K}$ that
+bisects the segment from the origin to $\mathbf{K}$ (the Bragg plane), as shown in
+Figure~\ref{fig:vonlaue2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/vonlaue2.png}
+    \caption{Geometric interpretation of the Laue condition: the incident wave vector
+    $\mathbf{k}$, drawn from the origin $O$, ends on the plane perpendicular to
+    $\mathbf{K}$ at a distance $\tfrac{1}{2}K$ from $O$; the scattered vector is
+    $\mathbf{k}'=\mathbf{k}-\mathbf{K}$.}
+    \label{fig:vonlaue2}
+\end{figure}
+% ---
+\subsection*{Equivalence between Von Laue and Bragg} 
+\begin{italbox}
+    L'equivalenza bragg von laue non è stata dimostrata in aula, lez 2026-27.
+\end{italbox}
+The equivalence between the two criteria follows from the relationship between reciprocal lattice vectors 
+and crystal plane families. 
+
+Assume that the incident wave vector \(\mathbf{k}\) and the scattered wave vector \(\mathbf{k}'\) satisfy 
+the Laue condition, which states that \(\mathbf{K} = \mathbf{k}' - \mathbf{k}\) is a reciprocal lattice vector. 
+As can be seen from Figure \ref{fig:VLBeq}, \(\mathbf{k}\) and \(\mathbf{k}'\) make the same 
+angle \(\theta\) with the plane perpendicular to \(\mathbf{K}\). 
+Thus, scattering can be viewed as a Bragg reflection, with a Bragg angle \(\theta\) from the family of planes 
+perpendicular to the reciprocal lattice vector \(\mathbf{K}\). 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/2-Crystal-Lattices/VLBeq.png}
+    \caption{Equivalence between the Laue condition and Bragg reflection.} 
+    \label{fig:VLBeq}
+\end{figure} 
+
+To prove that this statement satisfies the Bragg condition, note that \(\mathbf{K}\) is a multiple of the 
+shortest reciprocal lattice vector parallel to \(\mathbf{K}\): 
+\[\implies \mathbf{K} = n \mathbf{K}_0 \hspace{0.3cm} \text{since } 
+\mathbf{K}_0 = \frac{2\pi}{d}\mathbf{\hat{n}} \implies
+\mathbf{K} = \frac{2\pi n}{d}\]
+From Figure \ref{fig:VLBeq}, it is also observed that \(K = 2k \sin\theta\), which implies: 
+\[ k \sin\theta = \frac{\pi n}{d}, \quad k = \frac{2\pi}{\lambda}
+\implies n\lambda = 2d\sin\theta \]
+This means that Bragg and Laue are equivalent. 
+Therefore, Laue diffraction corresponds to a change in the wave vector given by a reciprocal 
+lattice vector \(\mathbf{K}\) that corresponds to a Bragg reflection from a family of lattice planes 
+perpendicular to \(\mathbf{K}\).
+% ---
+\subsection{Ewald Construction and Laue Method}
+The Laue condition $\mathbf{k}\cdot\hat{\mathbf{K}}=\tfrac12 K$ can be visualised with a
+geometric tool, the \textbf{Ewald construction}, which shows at a glance for which
+reciprocal lattice vectors $\mathbf{K}$, i.e.\ for which families of lattice planes, a
+constructive reflection is obtained.
+
+\paragraph{Ewald construction.}
+
+The incident beam is known: its direction relative to the crystal axes and its wave
+number $k=\frac{2\pi}{\lambda}$ are fixed by the experiment. Draw the reciprocal
+lattice\footnote{The reciprocal lattice is a theoretical object, determined by the crystal: it is the set
+of all wave vector changes $\mathbf{K}$ that the lattice allows. It is not what is
+observed on the detector; the construction below is used to \emph{predict} which of
+these $\mathbf{K}$ give a reflection.}, 
+with axes aligned to those of the crystal, and choose one of its points as the
+origin $O$ ($\mathbf{K}=0$). Draw $\mathbf{k}$ with its tail at $O$, oriented as the beam
+is with respect to the crystal axes. Then draw the \textbf{Ewald sphere}: the sphere of
+radius $k$ centred at the tip of $\mathbf{k}$, which by construction passes through $O$
+(Figure~\ref{fig:ewald}). A Bragg peak is observed for every reciprocal lattice point
+$\mathbf{K}$ lying on the surface of the sphere. Indeed, the vector $\mathbf{k}'$ joining
+the point to the centre is $\mathbf{k}'=\mathbf{k}-\mathbf{K}$ and has length $k$: this is
+the elastic condition $|\mathbf{k}'|=|\mathbf{k}|$ together with the Laue condition
+$\mathbf{K}=\mathbf{k}-\mathbf{k}'$. The vector $\mathbf{k}'$ gives the direction of the
+diffracted beam.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/ewald.png}
+    \caption{Ewald construction (two-dimensional section). Given the incident wave vector
+    $\mathbf{k}$, a sphere of radius $k$ is drawn about its tip. Diffraction peaks
+    correspond to the reciprocal lattice vectors $\mathbf{K}$ whose tip lies on the
+    sphere; the wave vector of the Bragg-reflected ray is $\mathbf{k}'=\mathbf{k}-\mathbf{K}$.}
+    \label{fig:ewald}
+\end{figure}
+
+The figures show a two-dimensional section of the three-dimensional construction, in
+which the sphere appears as a circle; points outside the drawn plane can also lie on the
+sphere and give additional reflections.
+
+What is measured on the detector is not the reciprocal lattice itself, but the
+directions of the diffracted beams $\mathbf{k}'$. Since $\mathbf{k}$ is known, each spot
+gives $\mathbf{K}=\mathbf{k}-\mathbf{k}'$, i.e.\ one point of the reciprocal lattice.
+Collecting many spots, one reconstructs the reciprocal lattice and, through
+$\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$, the direct lattice.
+
+For a fixed wave vector and a fixed crystal, a generic reciprocal lattice point does not
+lie on the sphere, so in general few or no peaks are observed. To obtain diffraction one
+must vary either the wavelength (Laue method) or the orientation of the crystal
+(rotating-crystal method).
+
+\paragraph{Laue method.}
+The crystal is kept fixed and illuminated with a non-monochromatic X-ray beam, with
+wavelengths $\lambda_1<\lambda<\lambda_0$, i.e.\ $k_0<k<k_1$ with $k_0=2\pi/\lambda_0$
+and $k_1=2\pi/\lambda_1$. All the beams share the same direction, so each wavelength
+has its own Ewald sphere, all passing through $O$ with centres aligned along $\mathbf{k}$.
+Bragg peaks are observed for every reciprocal lattice point lying in the region between
+the spheres of radii $k_0$ and $k_1$ (shaded in Figure~\ref{fig:metVL}), since each such
+point lies on the sphere of some intermediate wavelength.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/2-Crystal-Lattices/metVL.png}
+    \caption{Laue method: interference is observed only for reciprocal lattice points
+    in the shaded region between the Ewald spheres of radii $k_0$ and $k_1$.}
+    \label{fig:metVL}
+\end{figure}
+
+In a measurement, however, the wavelength responsible for each spot is unknown, so
+$\mathbf{K}\propto\hat{\mathbf{n}}-\hat{\mathbf{n}}'$ is determined only in direction,
+not in magnitude. Moreover, $\mathbf{K}$ and $2\mathbf{K}$ have the same direction and
+fall on the same spot. The Laue method therefore gives the orientation and the symmetry
+of the crystal, but not directly the lattice parameters.
+
+\paragraph{Rotating-crystal method.}
+Here the X-ray beam is monochromatic and fixed, while the crystal rotates about a fixed
+axis. The Ewald sphere stays fixed, while the reciprocal lattice rotates rigidly about
+the same axis through $O$, so each reciprocal lattice point sweeps a circle. Whenever
+such a circle intersects the Ewald sphere, the point crosses the sphere and a Bragg peak
+is produced, with wave vector $\mathbf{k}'$ given by the construction of
+Figure~\ref{fig:esEd}. For simplicity, the figure assumes that the incident wave vector
+lies in a lattice plane and that the rotation axis is perpendicular to it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/2-Crystal-Lattices/esEd.png}
+    \caption{Ewald construction for the rotating-crystal method. The concentric circles
+    are the orbits swept by the reciprocal lattice points during the rotation; each
+    intersection of a circle with the Ewald sphere gives the wave vector of a
+    Bragg-reflected ray. Reflections from points in other planes are not shown.}
+    \label{fig:esEd}
+\end{figure}
+
+Since $k$ is fixed and known, each spot gives $\mathbf{K}_{\text{lab}}=\mathbf{k}-\mathbf{k}'$
+completely. One also records the rotation angle $\varphi$ at which the spot appears,
+which allows one to return to the frame of the crystal,
+$\mathbf{K}=R(-\varphi)\,\mathbf{K}_{\text{lab}}$. Points collected at different angles
+then assemble into the full reciprocal lattice, from which both the symmetry and the
+lattice parameters follow.
+
+Note that these methods determine the Bravais lattice (cell and symmetry), not the
+position of the atoms inside the cell, which is encoded in the intensities of the spots.
+% ---
+\section{Geometric Structure Factor}
+Can X-ray diffraction tell us whether a crystal is a simple Bravais lattice or a lattice
+with a basis? The Laue condition $\mathbf{k}-\mathbf{k}'=\mathbf{K}$ fixes the
+\emph{positions} of the diffraction peaks, which depend only on the underlying Bravais
+lattice. The basis does not move the peaks, but it modulates their \emph{intensity}: it
+can enhance some of them and even suppress others completely.
+
+\subsection{Monatomic Lattice with a Basis}
+Consider a lattice with a basis of $n$ atoms located at $\mathbf{d}_1,\dots,\mathbf{d}_n$ inside the 
+primitive cell. 
+Waves scattered by the atoms at $\mathbf{d}_i$ and $\mathbf{d}_j$ are shifted in phase by 
+$\mathbf{K}\cdot(\mathbf{d}_i-\mathbf{d}_j)$, so they contribute with a relative factor 
+$e^{i\mathbf{K}\cdot(\mathbf{d}_i-\mathbf{d}_j)}$.
+Summing over the basis gives the \textbf{geometric structure factor}
+\begin{equation}
+    S_{\mathbf{K}} = \sum_{j=1}^{n} e^{i\mathbf{K}\cdot\mathbf{d}_j},
+    \label{eq:Sk}
+\end{equation}
+and the intensity of the peak associated with $\mathbf{K}$ is proportional to $|S_{\mathbf{K}}|^2$.
+
+When all the atoms of the basis are identical, they scatter with the same amplitude and
+$S_{\mathbf{K}}$ is given by Eq.~\eqref{eq:Sk}. 
+For a Bravais lattice with a single atom per cell, $\mathbf{d}_1=\mathbf{0}$ and $S_{\mathbf{K}}=1$ 
+for every $\mathbf{K}$: all the peaks allowed by the Laue condition appear, with equal weight. 
+A peak may be missing only if $S_{\mathbf{K}}=0$, which requires a basis.
+
+\subsection{Polyatomic Crystal}
+If the atoms in the basis are of different species, each scatters with its own
+amplitude and its contribution must be weighted accordingly:
+\begin{equation}
+    S_{\mathbf{K}} = \sum_{j=1}^{n} f_j(\mathbf{K})\, e^{i\mathbf{K}\cdot\mathbf{d}_j}.
+\end{equation}
+Here $f_j(\mathbf{K})$ is the \textbf{atomic form factor} of the $j$-th atom,
+\begin{equation}
+    f_j(\mathbf{K}) = -\frac{1}{e}\int \mathrm{d}^3 r\; e^{i\mathbf{K}\cdot\mathbf{r}}\,\rho_j(\mathbf{r}),
+\end{equation}
+i.e.\ the Fourier transform of the charge density $\rho_j(\mathbf{r})$ of that atom,
+measured with respect to its own centre. The phase due to the position of the atom in the
+cell is carried by $e^{i\mathbf{K}\cdot\mathbf{d}_j}$. The monatomic case is recovered with
+$f_j=f$ for all $j$, so that $S_{\mathbf{K}}$ is proportional to Eq.~\eqref{eq:Sk}.
+
+\subsection{Example: Body-Centered Cubic (BCC) Lattice}
+\begin{italbox}
+    conto non svolto a lezione, saltato
+\end{italbox}
+A BCC lattice can be viewed as a simple cubic lattice with a basis of two identical atoms
+(Figure~\ref{fig:BCCSC}), at
+\begin{equation}
+    \mathbf{d}_1 = \mathbf{0}, \qquad
+    \mathbf{d}_2 = \frac{a}{2}\left(\hat{\mathbf{x}}+\hat{\mathbf{y}}+\hat{\mathbf{z}}\right).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/2-Crystal-Lattices/BCCSC.png}
+    \caption{BCC lattice as a simple cubic lattice with a two-atom basis:
+    $\mathbf{d}_1$ (corner) and $\mathbf{d}_2$ (body centre).}
+    \label{fig:BCCSC}
+\end{figure}
+
+With respect to the simple cubic lattice of lattice constant $a$, the reciprocal lattice
+vectors are
+$\mathbf{K}=\frac{2\pi}{a}(n_1\hat{\mathbf{x}}+n_2\hat{\mathbf{y}}+n_3\hat{\mathbf{z}})$,
+with $n_i\in\mathbb{Z}$. Then
+\begin{equation}
+    S_{\mathbf{K}} = 1 + e^{i\mathbf{K}\cdot\mathbf{d}_2}
+    = 1 + e^{i\pi(n_1+n_2+n_3)} = 1+(-1)^{n_1+n_2+n_3}
+    = \begin{cases}
+        2, & n_1+n_2+n_3 \text{ even},\\
+        0, & n_1+n_2+n_3 \text{ odd}.
+    \end{cases}
+\end{equation}
+Peaks with $n_1+n_2+n_3$ odd are therefore absent: they are allowed by the simple cubic
+Laue condition, but cancelled by the interference between the two atoms of the basis.
+The remaining ones, with $n_1+n_2+n_3$ even, are the points of the reciprocal lattice of
+the BCC lattice, which is an FCC lattice.
+
+If the two atoms are of different species, with form factors $f_1$ and $f_2$,
+\begin{equation}
+    S_{\mathbf{K}} = f_1 + f_2(-1)^{n_1+n_2+n_3},
+\end{equation}
+which for $\eta=f_2/f_1$ reads $S_{\mathbf{K}}=f_1\left[1+\eta(-1)^{n_1+n_2+n_3}\right]$.
+The peaks with odd $n_1+n_2+n_3$ are no longer extinguished, but their intensity
+$\propto|f_1-f_2|^2$ is reduced with respect to the even ones, $\propto|f_1+f_2|^2$;
+they vanish only if $f_1=f_2$. Note that the indices $n_i$ refer here to the conventional
+cubic cell, and they need not be coprime.

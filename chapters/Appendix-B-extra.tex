@@ -1,0 +1,156 @@
+\chapter{Supplementary Proofs and Extended Notes}
+\label{app:proofs}
+
+This section contains alternative proofs, extended mathematical passages, or notes from previous years 
+that were omitted from the main lectures to maintain a more direct narrative flow.
+
+\section{Average velocity of a Bloch electron}\label{app:bloch-velocity}
+Let's prove that the average velocity of a Bloch electron is given by the gradient of the band energy with respect to the wave vector:
+\[
+\langle\mathbf{v}_{\mathbf{k}}\rangle=\frac{1}{\hbar}\nabla_{\mathbf{k}}\varepsilon_{\mathbf{k}}.
+\]
+\begin{proof}
+    Let $\psi_{\mathbf{k}}(\mathbf{r})=e^{i\mathbf{k}\cdot\mathbf{r}}u_{\mathbf{k}}(\mathbf{r})/\sqrt{V}$
+    be a Bloch state of band $n$ (the index is omitted), with
+    $H\psi_{\mathbf{k}}=\varepsilon_{\mathbf{k}}\psi_{\mathbf{k}}$. Multiplying the
+    Schr\"odinger equation by $e^{-i\mathbf{k}\cdot\mathbf{r}}$ on the left, $u_{\mathbf{k}}$
+    satisfies
+    \[
+    H_{\mathbf{k}}\,u_{\mathbf{k}}=\varepsilon_{\mathbf{k}}\,u_{\mathbf{k}},
+    \qquad
+    H_{\mathbf{k}}\equiv e^{-i\mathbf{k}\cdot\mathbf{r}}\,H\,e^{i\mathbf{k}\cdot\mathbf{r}}
+    =\frac{1}{2m}\bigl(-i\hbar\nabla+\hbar\mathbf{k}\bigr)^2+V(\mathbf{r}),
+    \]
+    where we used $-i\hbar\nabla\,e^{i\mathbf{k}\cdot\mathbf{r}}=e^{i\mathbf{k}\cdot\mathbf{r}}(-i\hbar\nabla+\hbar\mathbf{k})$,
+    that is, $H_{\mathbf{k}}=H(\hat{\mathbf{p}}+\hbar\mathbf{k},\mathbf{r})$.
+
+    By Ehrenfest's theorem, $\dot{\mathbf{r}}=\frac{i}{\hbar}[H,\mathbf{r}]$, so
+    \[
+    \langle\mathbf{v}_{\mathbf{k}}\rangle=\frac{i}{\hbar}\langle\psi_{\mathbf{k}}|[H,\mathbf{r}]|\psi_{\mathbf{k}}\rangle .
+    \]
+    On the other hand, differentiating $H_{\mathbf{k}}$ with respect to $\mathbf{k}$,
+    \[
+    \nabla_{\mathbf{k}}H_{\mathbf{k}}
+    =-i\mathbf{r}\,e^{-i\mathbf{k}\cdot\mathbf{r}}He^{i\mathbf{k}\cdot\mathbf{r}}
+    +e^{-i\mathbf{k}\cdot\mathbf{r}}H\,i\mathbf{r}\,e^{i\mathbf{k}\cdot\mathbf{r}}
+    =i\,e^{-i\mathbf{k}\cdot\mathbf{r}}[H,\mathbf{r}]\,e^{i\mathbf{k}\cdot\mathbf{r}},
+    \]
+    since $H$ itself does not depend on $\mathbf{k}$. Hence
+    \[
+    \langle\mathbf{v}_{\mathbf{k}}\rangle
+    =\frac{1}{\hbar}\langle u_{\mathbf{k}}|\nabla_{\mathbf{k}}H_{\mathbf{k}}|u_{\mathbf{k}}\rangle .
+    \]
+    To evaluate the right-hand side, take the gradient of
+    $\varepsilon_{\mathbf{k}}=\langle u_{\mathbf{k}}|H_{\mathbf{k}}|u_{\mathbf{k}}\rangle$:
+    \[
+    \nabla_{\mathbf{k}}\varepsilon_{\mathbf{k}}
+    =\langle u_{\mathbf{k}}|\nabla_{\mathbf{k}}H_{\mathbf{k}}|u_{\mathbf{k}}\rangle
+    +\langle\nabla_{\mathbf{k}}u_{\mathbf{k}}|H_{\mathbf{k}}|u_{\mathbf{k}}\rangle
+    +\langle u_{\mathbf{k}}|H_{\mathbf{k}}|\nabla_{\mathbf{k}}u_{\mathbf{k}}\rangle .
+    \]
+    Using $H_{\mathbf{k}}u_{\mathbf{k}}=\varepsilon_{\mathbf{k}}u_{\mathbf{k}}$, the last two terms
+    add up to
+    \[
+    \varepsilon_{\mathbf{k}}\Bigl(\langle\nabla_{\mathbf{k}}u_{\mathbf{k}}|u_{\mathbf{k}}\rangle
+    +\langle u_{\mathbf{k}}|\nabla_{\mathbf{k}}u_{\mathbf{k}}\rangle\Bigr)
+    =\varepsilon_{\mathbf{k}}\nabla_{\mathbf{k}}\langle u_{\mathbf{k}}|u_{\mathbf{k}}\rangle=0,
+    \]
+    because $\langle u_{\mathbf{k}}|u_{\mathbf{k}}\rangle=1$ (Hellmann--Feynman theorem). Therefore
+    \[
+    \langle\mathbf{v}_{\mathbf{k}}\rangle=\frac{1}{\hbar}\nabla_{\mathbf{k}}\varepsilon_{\mathbf{k}}.
+    \]
+\end{proof}
+
+\section{Relaxation time for elastic scattering}\label{app:rta}
+Here we show how the relaxation time approximation follows from the collision term of
+elastic impurity scattering (Ashcroft--Mermin, not covered during the course). 
+Since the scattering is elastic, \(\varepsilon(\mathbf{k})=\varepsilon(\mathbf{k}')\) and since 
+\(f_0(\varepsilon(\mathbf{k}))\), then \(f_0(\mathbf{k})=f_0(\mathbf{k}')\):
+the equilibrium part cancels in the collision term, which depends only on \(f_1=f-f_0\),
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{coll}}
+=-\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'}\bigl[f_1(\mathbf{k})-f_1(\mathbf{k}')\bigr].
+\]
+In a static field, \(f_1\) is proportional to \(\mathbf{v}\cdot\mathbf{E}\). 
+Consider the term with \(f_1(\mathbf{k}')\). If \(W\) is isotropic (it does not depend on the angle between
+\(\mathbf{k}\) and \(\mathbf{k}'\)), the integral of \(\mathbf{v}'\cdot\mathbf{E}\) over the
+energy shell vanishes, and one finds exactly
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{coll}}=-\frac{f(\mathbf{k})-f_0(\mathbf{k})}{\tau(\mathbf{k})},
+\qquad
+\frac{1}{\tau(\mathbf{k})}=\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'} .
+\]
+Note that this \(1/\tau\) does not contain the factor \(1-f(\mathbf{k}')\) of the
+single-electron loss rate: in the full collision term the Pauli factors cancel against the
+gain term, as shown above.
+For a spherical energy surface, \(f_1(\mathbf{k}')\) projected on \(\mathbf{k}\) gives
+\(f_1(\mathbf{k})\cos\theta\), with \(\theta\) the angle between \(\mathbf{k}\) and
+\(\mathbf{k}'\). For anisotropic \(W\) the same form is then recovered with a
+\emph{transport} relaxation time
+\[
+\frac{1}{\tau_{\text{tr}}(\mathbf{k})}=\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'}\,(1-\cos\theta),
+\]
+which weights large-angle scattering more, since small-angle collisions barely change the current.
+
+% TODO: verificare questi conti, guardati velocemente mai convalidati
+\section{Classical Limit of the Landau Density of States}\label{app:landau-limit}
+In this appendix, we explicitly show that in the limit of a vanishing magnetic field (\(H \to 0\)), the density of states
+of the Landau levels recovers the standard three-dimensional free-electron result.
+
+Starting from the density of states expressed as a sum over the Landau levels:
+\[
+g(\varepsilon) = \frac{m\omega_c}{\pi^2\hbar^2}\sqrt{\frac{m}{2}}\sum_{l}\frac{1}{\sqrt{\varepsilon-\hbar\omega_c\left(l+\frac{1}{2}\right)}},
+\]
+where only the terms with \(\varepsilon > \hbar\omega_c\left(l+\frac{1}{2}\right)\) contribute. 
+When \(H \to 0\), the cyclotron frequency \(\omega_c\) becomes very small, and the separation between adjacent Landau 
+levels shrinks. The discrete sum over the index \(l\) can therefore be converted into a continuous integral over the 
+level energy \(E' = \hbar\omega_c\left(l+\frac{1}{2}\right)\). 
+Noting that the spacing between adjacent levels is \(\mathrm{d}E' = \hbar\omega_c\), the sum transforms as:
+\[
+\sum_{l} \longrightarrow \int_0^\varepsilon \frac{\mathrm{d}E'}{\hbar\omega_c}.
+\]
+Substituting this into the density of states gives:
+\[
+g(\varepsilon) \approx \frac{m\omega_c}{\pi^2\hbar^2}\sqrt{\frac{m}{2}} \int_0^\varepsilon \frac{\mathrm{d}E'}{\hbar\omega_c} \frac{1}{\sqrt{\varepsilon-E'}}.
+\]
+Notice that the cyclotron frequency \(\omega_c\) cancels out completely:
+\[
+g(\varepsilon) \approx \frac{m}{\pi^2\hbar^2}\sqrt{\frac{m}{2}} \frac{1}{\hbar} \int_0^\varepsilon \frac{\mathrm{d}E'}{\sqrt{\varepsilon-E'}}.
+\]
+Evaluating the elementary integral yields:
+\[
+\int_0^\varepsilon \frac{\mathrm{d}E'}{\sqrt{\varepsilon-E'}} = \left[ -2\sqrt{\varepsilon-E'} \right]_0^\varepsilon = 2\sqrt{\varepsilon}.
+\]
+Multiplying back the prefactors:
+\[
+g(\varepsilon) = \frac{m^{3/2}}{\pi^2\hbar^3 \sqrt{2}} \cdot 2\sqrt{\varepsilon} = \frac{\sqrt{2}\,m^{3/2}}{\pi^2\hbar^3}\sqrt{\varepsilon}.
+\]
+By rewriting the constants, this expression matches exactly the free-electron 3D density of states derived in 
+Sec.~\ref{sec:dos-free}:
+\[
+g_{3D}(\varepsilon) = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon},
+\]
+proving that the magnetic field oscillations smooth out and disappear in the classical limit \(H \to 0\).
+
+\section{Equivalence of the Stationary Conditions in the Onsager Quantization}\label{app:onsager}
+We show that, writing the Onsager quantization for a generic band as
+\[
+A\bigl(\varepsilon_l(k_z),k_z\bigr)=\frac{2\pi eH}{\hbar c}\Bigl(l+\frac12\Bigr),
+\]
+the stationary points of \(\varepsilon_l(k_z)\) at fixed \(l\) coincide with the stationary points of the 
+zero-field area \(A(\varepsilon_F,k_z)\) at fixed energy. Differentiating with respect to \(k_z\) at fixed 
+\(l\) (the right-hand side is constant),
+\[
+\frac{\partial A}{\partial\varepsilon}\,\frac{\d\varepsilon_l}{\d k_z}+\frac{\partial A}{\partial k_z}=0 .
+\]
+Since \(\partial A/\partial\varepsilon\) is, up to a constant, the three-dimensional density of states 
+(Sec.~\ref{sec:dos}) and does not vanish away from a band edge,
+\[
+\frac{\d\varepsilon_l}{\d k_z}=0
+\quad\Longleftrightarrow\quad
+\frac{\partial A}{\partial k_z}=0 .
+\]
+The left-hand condition is the one that makes the Landau-level density of states diverge 
+(Sec.~\ref{sec:onsager-origin}); the right-hand one, evaluated at \(\varepsilon=\varepsilon_F\), is the 
+condition that defines an extremal orbit of the Fermi surface. The two are therefore equivalent, and the 
+oscillations can be predicted from the zero-field Fermi surface alone.

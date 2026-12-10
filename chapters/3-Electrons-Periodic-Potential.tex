@@ -1,0 +1,640 @@
+\chapter{Electron levels in a periodic potential}
+\begin{lecturebox}
+	Lezione 3 - 13 Ottobre 2026
+\end{lecturebox}
+\section{Pseudopotential Approach}\label{sec:pseudopotential}
+The Schr\"odinger equation of a valence electron in the crystal,
+\[
+    \left[-\frac{\hbar^2}{2m}\nabla^2 + V_c(\mathbf{r})\right]\ket{\Psi_n(\mathbf{r})}
+    = \varepsilon_n\,\ket{\Psi_n(\mathbf{r})},
+\]
+involves the full ionic potential $V_c(\mathbf{r})$, which includes the effect of the core
+electrons and diverges strongly close to the nucleus. 
+The inner (core) electrons are tightly bound and essentially unaffected by the presence of the other atoms: 
+only the valence electrons interact with the rest of the solid. 
+The goal of the \textbf{pseudopotential approach} is to solve the problem for the valence electrons alone, 
+replacing the true potential by a weak and smooth \emph{pseudopotential}, while the core electrons are
+treated as frozen.
+
+Valence states must be orthogonal to the occupied core states, because of the Pauli exclusion principle. 
+Close to the nucleus the true wave function $\ket{\Psi_n}$ therefore oscillates rapidly, 
+whereas away from the core it is smooth. 
+Such a function would require a very large number of plane waves to be described, 
+and the nearly free electron picture would not be applicable. 
+The idea is to isolate the smooth part of $\ket{\Psi_n}$ and to find an effective potential, 
+much weaker than $V_c$, for which this smooth part is an exact solution with the same energy.
+
+\subsection{Construction of the Pseudopotential}
+Let $\ket{\phi_j}$ be the core states, which are orthonormal and satisfy
+\[
+    H\ket{\phi_j} = \left[H_0 + V_c(\mathbf{r})\right]\ket{\phi_j}
+    = \mathcal{E}_j\ket{\phi_j},
+    \qquad H_0 = -\frac{\hbar^2}{2m}\nabla^2 
+\]
+with $\mathcal{E}_j$ the core energies. 
+The true valence wave function $\ket{\Psi_n}$ is written as the sum of a smooth, slowly varying 
+function $\ket{\chi_n}$ (the \textbf{pseudo-wave-function}, with $n$ the band index) and a combination of core states,
+\[
+    \ket{\Psi_n} = \ket{\chi_n} + \sum_j b_j\,\ket{\phi_j} .
+\]
+The coefficients $b_j$ are fixed by the orthogonality of $\ket{\Psi_n}$ to every core state, $\braket{\phi_{j'}|\Psi_n}=0$:
+\[
+    \braket{\phi_{j'}|\chi_n} + b_{j'} = 0
+    \quad\Longrightarrow\quad
+    b_{j'} = -\braket{\phi_{j'}|\chi_n} ,
+\]
+so that the true wave function can be written in terms of $\ket{\chi_n}$ only:
+\[
+    \ket{\Psi_n} = \ket{\chi_n} - \sum_j \braket{\phi_j|\chi_n}\,\ket{\phi_j} .
+    \label{eq:psichi2}
+\]
+Now inserting this into $H\ket{\Psi_n}=\varepsilon_n\ket{\Psi_n}$:
+\[
+    H\ket{\chi_n} - \sum_j \braket{\phi_j|\chi_n}\,\mathcal{E}_j\ket{\phi_j}
+    = \varepsilon_n\left\{\ket{\chi_n}
+    - \sum_j \braket{\phi_j|\chi_n}\,\ket{\phi_j}\right\}.
+\]
+Rearranging the terms,
+\[
+    H\ket{\chi_n} + \sum_j\left[\varepsilon_n-\mathcal{E}_j\right]
+    \ket{\phi_j}\braket{\phi_j|\chi_n} = \varepsilon_n\ket{\chi_n} .
+\]
+The second term on the left defines the operator
+\[
+    V_r = \sum_j\left[\varepsilon_n-\mathcal{E}_j\right]
+    \ket{\phi_j}\bra{\phi_j} ,
+\]
+so that Schr\"odinger equation for the \textit{pseudo-wave function} becomes
+\[
+    \left[-\frac{\hbar^2}{2m}\nabla^2 + V_c(\mathbf{r}) + V_r\right]\ket{\chi_n}
+    = \varepsilon_n\ket{\chi_n} .
+\]
+Defining the \textbf{pseudopotential}
+\[
+    V_{ps} = V_c(\mathbf{r}) + V_r ,
+\]
+we finally obtain
+\[
+    \left[H_0 + V_{ps}\right]\ket{\chi_n} = \varepsilon_n\ket{\chi_n} .
+    \label{eq:pseudoschr}
+\]
+The \textit{pseudo-wave-function} $\ket{\chi_n}$ therefore satisfies a Schr\"odinger equation with
+the \emph{same} eigenvalue $\varepsilon_n$ as the true valence state, but
+with $V_{ps}$ in place of $V_c$.
+
+\subsection{Properties of the Pseudopotential}
+Notice that $V_r$ is repulsive: valence levels lie above core levels ($\varepsilon_n>\mathcal{E}_j$), 
+so $V_r$ is positive. 
+It expresses the Pauli exclusion principle: valence electrons are expelled from the region 
+occupied by the core electrons.
+Furthermore, inside the core region the attractive $V_c$ and the repulsive $V_r$ largely cancel, 
+so $V_{ps}$ is weak, smooth and non-divergent at the nucleus (Figure~\ref{fig:pseudopot}). 
+Outside the core, whose radius is of the order of half the bond length, the core states $\ket{\phi_j}$ vanish, 
+$V_r\to0$ and $V_{ps}\to V_c$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/3-Electrons-Periodic-Potential/pseudopot.png}
+    \caption{Ionic potential (dashed) and pseudopotential (solid) as a function of the
+    distance $r$ from the nucleus. In the core region, whose radius is about half the bond
+    length, the repulsive term $V_r$ cancels most of the attractive potential, making
+    $V_{ps}$ smooth.}
+    \label{fig:pseudopot}
+\end{figure}
+% ---
+\section{Bloch's Theorem}\label{sec:bloch}
+The potential felt by an electron in a crystal has the periodicity of the Bravais lattice,
+\(U(\mathbf{r}) = U(\mathbf{r}+\mathbf{R})\) for every lattice vector \(\mathbf{R}\) (Figure~\ref{fig:potper}).
+Here \(U\) is the effective potential of a valence electron: the weak pseudopotential of the ions, together 
+with the average effect of the other electrons. The single-electron Hamiltonian is therefore
+\[
+H\ket{\psi(\mathbf{r})} = \left[ -\frac{\hbar^2}{2m} \nabla^2 + U(\mathbf{r}) \right]\ket{\psi(\mathbf{r})} = \varepsilon\, \ket{\psi(\mathbf{r})}\,.
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/3-Electrons-Periodic-Potential/potper.png}
+    \caption{Example of a periodic potential in a crystal. The highlighted points indicate the positions of the ions.}
+    \label{fig:potper}
+\end{figure}
+This periodicity is the basis of band theory, and leads naturally to Bloch's wave functions.
+The eigenstates of the single-electron Hamiltonian with a potential having the same periodicity 
+as the Bravais lattice are a plane wave multiplied by a function with the periodicity of the Bravais lattice
+\[
+\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i \mathbf{k} \cdot \mathbf{r}} u_{n\mathbf{k}} (\mathbf{r}), \ \ u_{n\mathbf{k}}(\mathbf{r} + \mathbf{R}) = u_{n\mathbf{k}}(\mathbf{r}) \ \ \mathbf{R} \in \ \text{BL}
+\]
+where \(u_{n\mathbf{k}}(\mathbf{r})\) is basically a function of \(\mathbf{r}\) that is invariant under 
+translation along the Bravais lattice vectors. 
+An equivalent formulation of Bloch's theorem is the following:
+\[
+\psi(\mathbf{r} + \mathbf{R}) = e^{i \mathbf{k} \cdot \mathbf{R}} \psi(\mathbf{r})
+\]
+Let us prove that the two formulations are equivalent:
+\[ 
+\psi(\mathbf{r} + \mathbf{R}) = e^{i \mathbf{k} \cdot (\mathbf{r}+\mathbf{R})} u_{\mathbf{k}}(\mathbf{r} + \mathbf{R}) = e^{i\mathbf{k}\cdot\mathbf{R}}(e^{i\mathbf{k}\cdot\mathbf{r}} u(\mathbf{r})) = e^{i \mathbf{k} \cdot \mathbf{R}} \psi(\mathbf{r}) 
+\]
+We also note that if this is true, then the charge density also has the same periodicity as the Bravais lattice:
+\[ 
+\rho(\mathbf{r} + \mathbf{R}) = |\psi(\mathbf{r} + \mathbf{R})|^2 = |\psi(\mathbf{r})e^{i\mathbf{k}\cdot\mathbf{R}}|^2 = |\psi(\mathbf{r})|^2 = \rho(\mathbf{r}) 
+\]
+since \(e^{i\mathbf{k}\cdot\mathbf{R}}\) has modulus 1.
+% ---
+\subsection{First Proof of Bloch's Theorem}
+
+We now prove Bloch's theorem as stated above: the eigenstates $\psi$ of
+$H=-\frac{\hbar^2}{2m}\nabla^2+U(\mathbf{r})$, with $U(\mathbf{r}+\mathbf{R})=U(\mathbf{r})$
+for every Bravais lattice vector $\mathbf{R}$, can be chosen so that
+$\psi(\mathbf{r}+\mathbf{R})=e^{i\mathbf{k}\cdot\mathbf{R}}\psi(\mathbf{r})$.
+The proof uses the quantum-mechanical formulation, based on the translation operators
+\[
+    T_{\mathbf{R}}f(\mathbf{r}) = f(\mathbf{r}+\mathbf{R}).
+\]
+
+\begin{proof}
+Since $U(\mathbf{r}+\mathbf{R})=U(\mathbf{r})$ and the kinetic term is invariant under
+translations, the translation operator commutes with the Hamiltonian:
+\[
+    T_{\mathbf{R}}(H\psi)(\mathbf{r}) = H\,\psi(\mathbf{r}+\mathbf{R})
+    = H\,T_{\mathbf{R}}\psi(\mathbf{r}),
+\]
+where the potential entering $H$ is the same at $\mathbf{r}$ and at $\mathbf{r}+\mathbf{R}$,
+i.e.\ $T_{\mathbf{R}}H=HT_{\mathbf{R}}$. Translations also commute with each other,
+\[
+    T_{\mathbf{R}}T_{\mathbf{R}'} = T_{\mathbf{R}'}T_{\mathbf{R}} = T_{\mathbf{R}+\mathbf{R}'},
+\]
+since both sides map $\psi(\mathbf{r})$ into $\psi(\mathbf{r}+\mathbf{R}+\mathbf{R}')$.
+Hence $H$ and all the $T_{\mathbf{R}}$ can be diagonalized simultaneously,
+\[
+    H\psi=\varepsilon\psi, \qquad T_{\mathbf{R}}\psi = c(\mathbf{R})\,\psi ,
+\]
+and the theorem is equivalent to the statement $c(\mathbf{R})=e^{i\mathbf{k}\cdot\mathbf{R}}$,
+which we now prove.
+
+Applying the composition rule of the translations to $\psi$ in two different ways we find
+$T_{\mathbf{R}'}T_{\mathbf{R}}\psi = c(\mathbf{R})\,c(\mathbf{R}')\,\psi$ and
+$T_{\mathbf{R}'}T_{\mathbf{R}}\psi = T_{\mathbf{R}+\mathbf{R}'}\psi = c(\mathbf{R}+\mathbf{R}')\,\psi$,
+and therefore
+\[
+    c(\mathbf{R}+\mathbf{R}') = c(\mathbf{R})\,c(\mathbf{R}').
+\]
+Moreover, $T_{\mathbf{R}}$ is unitary, since a translation preserves the norm of the wave
+function, so its eigenvalues have modulus one: $c(\mathbf{R})=e^{i\mu(\mathbf{R})}$ with
+$\mu$ real.
+
+Now write $\mathbf{R}=n_1\mathbf{a}_1+n_2\mathbf{a}_2+n_3\mathbf{a}_3$ with
+$n_i\in\mathbb{Z}$. Repeated use of the multiplicative property of $c$ gives
+$c(\mathbf{R}) = c(\mathbf{a}_1)^{n_1}c(\mathbf{a}_2)^{n_2}c(\mathbf{a}_3)^{n_3}$, because
+$c(n\mathbf{a})=c(\mathbf{a})^n$. Since each $c(\mathbf{a}_i)$ has modulus one, we can write
+$c(\mathbf{a}_i)=e^{2\pi i x_i}$ with $x_i$ real, so that
+\[
+    c(\mathbf{R}) = e^{2\pi i\,(x_1n_1+x_2n_2+x_3n_3)} .
+\]
+Let us define $\mathbf{k}=x_1\mathbf{b}_1+x_2\mathbf{b}_2+x_3\mathbf{b}_3$, where the
+$\mathbf{b}_i$ are the primitive reciprocal lattice vectors (a basis of space, so any
+$\mathbf{k}$ can be written this way). Using $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$
+we obtain $\mathbf{k}\cdot\mathbf{R}=2\pi(x_1n_1+x_2n_2+x_3n_3)$, hence
+$c(\mathbf{R})=e^{i\mathbf{k}\cdot\mathbf{R}}$ and finally
+\[
+    \psi(\mathbf{r}+\mathbf{R}) = T_{\mathbf{R}}\psi(\mathbf{r})
+    = c(\mathbf{R})\,\psi(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{R}}\,\psi(\mathbf{r}).
+\]
+\end{proof}
+% ---
+\begin{lecturebox}
+    Lezione 4 - 15 Ottobre 2026
+\end{lecturebox}
+\subsection{Born-von Kármán Boundary Conditions}\label{sec:bvk}
+A real crystal is finite, but we want to describe bulk properties, which should not depend on what happens 
+at the surface (surface atoms are a negligible fraction of the total). 
+We are therefore free to choose the boundary conditions that make the problem easiest. 
+The two requirements that guide the choice are the finite size of the crystal, which means
+the number of cells \(N\) must be finite, and the translational symmetry of the lattice so that Bloch's
+theorem still applies.
+\emph{Periodic} boundary conditions satisfy both: there is no boundary,
+every cell is equivalent to every other one, and travelling waves (hence currents) are allowed.
+
+Let \(\mathbf{a}_i\) (\(i=1,2,3\)) be the primitive vectors and \(N_i\) the number of cells along direction 
+\(i\), so that \(N_i\mathbf{a}_i\) is the length of the solid along that direction and \(N=N_1N_2N_3\) is the 
+total number of cells. We require
+\[
+  \psi(\mathbf{r}+N_i\mathbf{a}_i) = \psi(\mathbf{r}), \qquad i=1,2,3.
+\]
+
+\subsubsection{Quantization of \(\mathbf{k}\)-vectors}
+Bloch's theorem gives
+\[
+  \psi_{n\mathbf{k}}(\mathbf{r}+N_i\mathbf{a}_i)
+  = e^{iN_i\mathbf{k}\cdot\mathbf{a}_i}\,\psi_{n\mathbf{k}}(\mathbf{r}),
+\]
+so is compatible with these \emph{periodic} boundary conditions only if
+\[
+  e^{iN_i\mathbf{k}\cdot\mathbf{a}_i} = 1, \qquad i=1,2,3.
+\]
+Expanding \(\mathbf{k}\) in the basis of the reciprocal lattice, 
+\(\mathbf{k}=x_1\mathbf{b}_1+x_2\mathbf{b}_2+x_3\mathbf{b}_3\), and using the relation
+\(\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}\):
+\[
+  e^{iN_i\mathbf{k}\cdot\mathbf{a}_i} = e^{2\pi i N_i x_i} = 1
+  \quad\Longrightarrow\quad
+  x_i = \frac{m_i}{N_i}, \qquad m_i\in\mathbb{Z}.
+\]
+The allowed wave vectors are therefore
+\[
+  \mathbf{k} = \sum_{i=1}^{3}\frac{m_i}{N_i}\,\mathbf{b}_i .
+\]
+The finite size of the crystal discretizes \(\mathbf{k}\). Since \(\mathbf{k}\) is defined
+only modulo a reciprocal lattice vector, the values \(m_i=0,1,\dots,N_i-1\) already give all the distinct 
+wave vectors, which fill one primitive cell of the reciprocal lattice (for instance the first Brillouin zone).
+For free electrons in a cubic box of side \(L=N_ia\) one has \(\mathbf{b}_i=(2\pi/a)\hat{\mathbf{e}}_i\), 
+and the quantization reduces to \(k_i=2\pi m_i/L\) of Sec.~\ref{sec:egas-box}.
+
+\subsubsection{Density of states in \(\mathbf{k}\)-space}
+The allowed points form a regular grid in \(\mathbf{k}\)-space. 
+Each point occupies the volume of the small cell spanned by the steps \(\mathbf{b}_i/N_i\):
+\[
+  \Delta k
+  = \frac{\mathbf{b}_1}{N_1}\cdot\left(\frac{\mathbf{b}_2}{N_2}\times\frac{\mathbf{b}_3}{N_3}\right)
+  = \frac{1}{N}\,\mathbf{b}_1\cdot(\mathbf{b}_2\times\mathbf{b}_3).
+\]
+The triple product \(\mathbf{b}_1\cdot(\mathbf{b}_2\times\mathbf{b}_3)\) is the volume
+of the parallelepiped spanned by the three vectors, i.e.\ the volume of the primitive
+cell of the reciprocal lattice, which equals \((2\pi)^3/v_c\), where
+\(v_c=\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)\) is the volume of the primitive
+cell of the direct lattice\footnote{It's easy to see this considering a SC lattice and its reciprocal lattice}. 
+With \(V=Nv_c\) the volume of the crystal,
+\[
+  \Delta k = \frac{(2\pi)^3}{Nv_c} = \frac{(2\pi)^3}{V}.
+\]
+The density of allowed points (number of \(\mathbf{k}\)-vectors per unit volume of
+\(\mathbf{k}\)-space) is the inverse of this:
+\[
+  \rho = \frac{1}{\Delta k} = \frac{V}{(2\pi)^3}.
+\]
+\paragraph{Number of states per band.}
+The number of allowed wave vectors in the first Brillouin zone, i.e.\ in one primitive cell of the reciprocal lattice, 
+is the volume of this cell divided by \(\Delta k\):
+\[
+  \frac{(2\pi)^3/v_c}{(2\pi)^3/V}=\frac{V}{v_c}=N ,
+\]
+the number of primitive cells of the crystal. Each band therefore contains \(N\) orbital states, 
+\(2N\) counting the spin, i.e.\ two electrons per primitive cell.
+
+% ---
+\subsection{Second Proof of Bloch's Theorem (not required)}\label{sec:bloch-proof2}
+
+The system of equations for the coefficients obtained below, Eq.~\eqref{eq:central}, is the starting point 
+of the weak-potential chapter.
+
+\begin{italbox}
+	Non chiede questa dimostrazione, basta la prima, (consiglio avere chiaro l'idea però).
+\end{italbox}
+
+Let us prove Bloch's theorem in a different way, using the Fourier expansion of the wave function and of the potential.
+\begin{proof}
+Let \(\mathbf{q}\) denote the wave vectors allowed by the Born-von Kármán conditions,
+\(\mathbf{q}=\sum_i \frac{m_i}{N_i}\mathbf{b}_i\). The plane waves \(e^{i\mathbf{q}\cdot\mathbf{r}}\)
+are orthogonal on the crystal volume \(V\), 
+\(\int_V e^{i(\mathbf{q}-\mathbf{q}')\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r}=V\delta_{\mathbf{q}\mathbf{q}'}\),
+and complete (Fourier series), so they form a basis for the functions periodic on the crystal.
+Since \(\psi\) satisfies the BvK conditions, we can expand
+\[
+  \psi(\mathbf{r}) = \sum_{\mathbf{q}} c_{\mathbf{q}}\, e^{i\mathbf{q}\cdot\mathbf{r}} .
+\]
+This is only a choice of basis: we are not assuming that \(\psi\) is a plane wave, and the
+\(\mathbf{q}\) run over \emph{all} the BvK vectors, not just those in the first Brillouin zone\footnote{\(m_i\in\mathbb{Z} \) are integers, not restricted to the first Brillouin zone, \(m_i = 0, \cdots, N_i-1\)}.
+
+The potential is periodic in two ways: over the whole crystal (BvK conditions) and over the lattice, \(U(\mathbf{r}+\mathbf{R})=U(\mathbf{r})\). 
+The first property allows the same expansion,
+\(U(\mathbf{r})=\sum_{\mathbf{q}}U_{\mathbf{q}}e^{i\mathbf{q}\cdot\mathbf{r}}\). The second restricts it:
+\[
+  \sum_{\mathbf{q}}U_{\mathbf{q}}\,e^{i\mathbf{q}\cdot\mathbf{R}}\,e^{i\mathbf{q}\cdot\mathbf{r}}
+  = \sum_{\mathbf{q}}U_{\mathbf{q}}\,e^{i\mathbf{q}\cdot\mathbf{r}}
+  \quad\Longrightarrow\quad
+  U_{\mathbf{q}}\left(e^{i\mathbf{q}\cdot\mathbf{R}}-1\right)=0 \ \ \forall\,\mathbf{R},
+\]
+Hence \(U_{\mathbf{q}}\neq0\) only if \(e^{i\mathbf{q}\cdot\mathbf{R}}=1\) for every lattice vector 
+\(\mathbf{R}\), which is precisely the definition of a reciprocal lattice vector \(\mathbf{q}=\mathbf{K}\). 
+Therefore
+\[
+  U(\mathbf{r}) = \sum_{\mathbf{K}} U_{\mathbf{K}}\, e^{i\mathbf{K}\cdot\mathbf{r}},
+  \qquad
+  U_{\mathbf{K}} = \frac{1}{v_c}\int_{\text{cell}} U(\mathbf{r})\, e^{-i\mathbf{K}\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r},
+\]
+where \(v_c\) is the volume of the primitive cell (the integral over \(V\) is \(N\) times the one over a cell,
+and \(V=Nv_c\)). Note that the \(\mathbf{K}\) are a subset of the BvK vectors (those with all \(m_i\) multiples of \(N_i\)),
+so \(\mathbf{q}-\mathbf{K}\) is again an allowed \(\mathbf{q}\). Here \(\mathbf{r}\) is the (continuous)
+position, \(\mathbf{R}\) a Bravais lattice vector and \(\mathbf{K}\) a reciprocal lattice vector.
+
+\medskip
+\noindent\emph{Choice of \(U_0\).}
+The coefficient
+\[
+  U_{0} = \frac{1}{v_c}\int_{\text{cell}} U(\mathbf{r})\,\mathrm{d}\mathbf{r}
+\]
+is the average value of the potential over the cell. Adding a constant to \(U(\mathbf{r})\)
+shifts all the energies by that constant and leaves the eigenfunctions unchanged, so we are
+free to choose \(U_0=0\). This is an arbitrary choice of the zero of energy and does not
+affect the proof.
+
+\medskip
+\noindent\emph{Properties of \(U_{\mathbf{K}}\).}
+For a real potential, \(U_{-\mathbf{K}}=U^*_{\mathbf{K}}\); if moreover \(U\) has inversion symmetry about the origin, 
+\(U_{\mathbf{K}}=U_{-\mathbf{K}}\) as well, and the coefficients are real.
+Indeed, reality of \(U\) (\(U^*=U\)) gives
+\[
+  U^*_{\mathbf{K}}
+  = \frac{1}{v_c}\int_{\text{cell}} U^*(\mathbf{r})\, e^{i\mathbf{K}\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r}
+  = \frac{1}{v_c}\int_{\text{cell}} U(\mathbf{r})\, e^{-i(-\mathbf{K})\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r}
+  = U_{-\mathbf{K}},
+\]
+while inversion symmetry, \(U(\mathbf{r})=U(-\mathbf{r})\), together with the change of variable
+\(\mathbf{r}\to-\mathbf{r}\) (the integral over a full period does not depend on the choice of cell), gives
+\[
+  U_{\mathbf{K}}
+  = \frac{1}{v_c}\int U(-\mathbf{r})\, e^{i\mathbf{K}\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r}
+  = \frac{1}{v_c}\int U(\mathbf{r})\, e^{-i(-\mathbf{K})\cdot\mathbf{r}}\,\mathrm{d}\mathbf{r}
+  = U_{-\mathbf{K}} .
+\]
+Combining the two, \(U_{\mathbf{K}} = U_{-\mathbf{K}} = U^*_{\mathbf{K}}\), so the coefficients are real.
+This is not needed for the rest of the proof; it only simplifies the equations.
+
+\medskip
+\noindent\emph{Schrödinger equation in Fourier space.}
+We insert the expansions in \(H\psi=\varepsilon\psi\), with
+\(H=-\frac{\hbar^2}{2m}\boldsymbol{\nabla}^2+U(\mathbf{r})\).
+
+\begin{enumerate}
+  \item \emph{Kinetic term.} Since \(\boldsymbol{\nabla}^2 e^{i\mathbf{q}\cdot\mathbf{r}}=-|\mathbf{q}|^2 e^{i\mathbf{q}\cdot\mathbf{r}}\),
+  \[
+    -\frac{\hbar^2}{2m}\boldsymbol{\nabla}^2\psi(\mathbf{r})
+    = \sum_{\mathbf{q}} \frac{\hbar^2 |\mathbf{q}|^2}{2m}\, c_{\mathbf{q}}\, e^{i\mathbf{q}\cdot\mathbf{r}} .
+  \]
+  \item \emph{Potential term.} The product of the two sums is a double sum:
+  \[
+    U(\mathbf{r})\,\psi(\mathbf{r})
+    = \sum_{\mathbf{K}}\sum_{\mathbf{q}'} U_{\mathbf{K}}\, c_{\mathbf{q}'}\, e^{i(\mathbf{q}'+\mathbf{K})\cdot\mathbf{r}} .
+  \]
+  To collect the coefficients of a single exponential \(e^{i\mathbf{q}\cdot\mathbf{r}}\), define the new
+  summation index \(\mathbf{q}=\mathbf{q}'+\mathbf{K}\), i.e.\ \(\mathbf{q}'=\mathbf{q}-\mathbf{K}\).
+  For fixed \(\mathbf{K}\) this is just a relabelling of the sum (and \(\mathbf{q}-\mathbf{K}\) is
+  still an allowed wave vector, because \(\mathbf{K}\) is itself allowed by the BvK conditions):
+  \[
+    U(\mathbf{r})\,\psi(\mathbf{r})
+    = \sum_{\mathbf{q}}\left[\sum_{\mathbf{K}} U_{\mathbf{K}}\, c_{\mathbf{q}-\mathbf{K}}\right] e^{i\mathbf{q}\cdot\mathbf{r}} .
+  \]
+\end{enumerate}
+The Schrödinger equation becomes
+\[
+  \sum_{\mathbf{q}} e^{i\mathbf{q}\cdot\mathbf{r}}
+  \left[\left(\frac{\hbar^2 |\mathbf{q}|^2}{2m}-\varepsilon\right) c_{\mathbf{q}}
+  + \sum_{\mathbf{K}} U_{\mathbf{K}}\, c_{\mathbf{q}-\mathbf{K}}\right] = 0 .
+\]
+
+\medskip
+\noindent\emph{Equations for the coefficients.}
+Plane waves with different allowed \(\mathbf{q}\) are orthogonal, hence linearly independent. 
+The sum vanishes for every \(\mathbf{r}\) only if each bracket vanishes:
+\[
+  \left(\frac{\hbar^2 |\mathbf{q}|^2}{2m}-\varepsilon\right) c_{\mathbf{q}}
+  + \sum_{\mathbf{K}} U_{\mathbf{K}}\, c_{\mathbf{q}-\mathbf{K}} = 0
+  \qquad \text{for every allowed } \mathbf{q}.
+\]
+This is a coupled system, but with a special structure: \(c_{\mathbf{q}}\) is coupled only to
+coefficients \(c_{\mathbf{q}-\mathbf{K}}\), whose wave vectors differ from \(\mathbf{q}\) by a reciprocal
+lattice vector. Every allowed \(\mathbf{q}\) can be written \emph{uniquely} as
+\[
+  \mathbf{q} = \mathbf{k}-\mathbf{K}, \qquad \mathbf{k}\in\text{first Brillouin zone},\ \ \mathbf{K}\ \text{a reciprocal lattice vector},
+\]
+and for fixed \(\mathbf{k}\) the set \(\{\mathbf{k}-\mathbf{K}\}_{\mathbf{K}}\) is closed under the coupling.
+The huge system therefore splits into independent subsystems, one for each allowed \(\mathbf{k}\)
+in the first Brillouin zone.
+
+Fix \(\mathbf{k}\) and set \(\mathbf{q}=\mathbf{k}-\mathbf{K}\) in the equation above. The coupling term becomes
+\(\sum_{\mathbf{K}''} U_{\mathbf{K}''}\, c_{\mathbf{k}-\mathbf{K}-\mathbf{K}''}\); defining
+\(\mathbf{K}'=\mathbf{K}+\mathbf{K}''\) (so \(\mathbf{K}''=\mathbf{K}'-\mathbf{K}\)) we obtain
+\begin{equation}
+  \left(\frac{\hbar^2}{2m}\,|\mathbf{k}-\mathbf{K}|^2-\varepsilon\right) c_{\mathbf{k}-\mathbf{K}}
+  + \sum_{\mathbf{K}'} U_{\mathbf{K}'-\mathbf{K}}\, c_{\mathbf{k}-\mathbf{K}'} = 0 ,
+  \label{eq:central}
+\end{equation}
+one equation for each reciprocal lattice vector \(\mathbf{K}\). The unknowns are the coefficients
+\(c_{\mathbf{k}-\mathbf{K}}\), and the system is homogeneous, so nontrivial solutions exist only for
+particular values of \(\varepsilon\). Since there are infinitely many \(\mathbf{K}\), there are infinitely
+many solutions \(\varepsilon_n(\mathbf{k})\), \(n=1,2,\dots\), labelled by the band index \(n\).
+
+\medskip
+\noindent\emph{Bloch form.}
+For given \(\mathbf{k}\) and \(n\), the wave function contains only the plane waves \(\mathbf{q}=\mathbf{k}-\mathbf{K}\):
+\[
+  \psi_{n\mathbf{k}}(\mathbf{r})
+  = \sum_{\mathbf{K}} c_{\mathbf{k}-\mathbf{K}}\, e^{i(\mathbf{k}-\mathbf{K})\cdot\mathbf{r}}
+  = e^{i\mathbf{k}\cdot\mathbf{r}} \sum_{\mathbf{K}} c_{\mathbf{k}-\mathbf{K}}\, e^{-i\mathbf{K}\cdot\mathbf{r}}
+  = e^{i\mathbf{k}\cdot\mathbf{r}}\, u_{n\mathbf{k}}(\mathbf{r}),
+\]
+where \(u_{n\mathbf{k}}(\mathbf{r})=\sum_{\mathbf{K}} c_{\mathbf{k}-\mathbf{K}}\, e^{-i\mathbf{K}\cdot\mathbf{r}}\).
+This function has the periodicity of the lattice, because \(e^{-i\mathbf{K}\cdot\mathbf{R}}=1\):
+\[
+  u_{n\mathbf{k}}(\mathbf{r}+\mathbf{R})
+  = \sum_{\mathbf{K}} c_{\mathbf{k}-\mathbf{K}}\, e^{-i\mathbf{K}\cdot\mathbf{r}}\, e^{-i\mathbf{K}\cdot\mathbf{R}}
+  = u_{n\mathbf{k}}(\mathbf{r}).
+\]
+Hence \(\psi_{n\mathbf{k}}(\mathbf{r}+\mathbf{R})=e^{i\mathbf{k}\cdot\mathbf{R}}\,\psi_{n\mathbf{k}}(\mathbf{r})\),
+which is Bloch's theorem.
+\end{proof}
+% ---
+\subsection{Remarks on Bloch's Theorem} 
+\begin{italbox}
+    I commenti sono stati iniziati durante la lezione 3, finiti e riassunti nella lezione 4 con focus sulle bande.
+\end{italbox}
+\paragraph{Momentum.}
+The Bloch state \(\psi_{n\mathbf{k}}\) is \emph{not} an eigenstate of the momentum
+\(\mathbf{p} = \frac{\hbar}{i}\boldsymbol{\nabla}\):
+\[
+  \frac{\hbar}{i}\boldsymbol{\nabla}\psi_{n\mathbf{k}}
+  = \frac{\hbar}{i}\boldsymbol{\nabla}\!\left(e^{i\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r})\right)
+  = \hbar\mathbf{k}\,\psi_{n\mathbf{k}} + e^{i\mathbf{k}\cdot\mathbf{r}}\,\frac{\hbar}{i}\boldsymbol{\nabla} u_{n\mathbf{k}}(\mathbf{r}).
+\]
+Rather, \(\mathbf{k}\) is a quantum number (the \emph{crystal momentum}) associated with
+the discrete translational symmetry of the periodic potential, just as \(\mathbf{p}\)
+is the quantum number associated with the full translational symmetry of free space.
+
+\paragraph{Brillouin zone.}
+We can restrict \(\mathbf{k}\) to the first Brillouin zone. Any \(\mathbf{k}'\) outside it can be
+written as
+\[
+  \mathbf{k}' = \mathbf{k} + \mathbf{K},
+\]
+with \(\mathbf{K}\) a reciprocal lattice vector, and it describes the same translation
+behaviour, since \(e^{i\mathbf{K}\cdot\mathbf{R}}=1\):
+\[
+  \psi(\mathbf{r}+\mathbf{R}) = e^{i\mathbf{k}'\cdot\mathbf{R}}\psi(\mathbf{r})
+  = e^{i\mathbf{k}\cdot\mathbf{R}}\,e^{i\mathbf{K}\cdot\mathbf{R}}\psi(\mathbf{r})
+  = e^{i\mathbf{k}\cdot\mathbf{R}}\psi(\mathbf{r}).
+\]
+
+\paragraph{Indices \(n\) and \(\mathbf{k}\).}
+The wave function depends on a \emph{discrete} index \(n\) and a \emph{continuous}
+index \(\mathbf{k}\) in the first Brillouin zone. Inserting the Bloch form
+\(\psi(\mathbf{r})=e^{i\mathbf{k}\cdot\mathbf{r}}u(\mathbf{r})\) into the Schrödinger equation
+\[
+  H\psi = \left(-\frac{\hbar^2}{2m}\boldsymbol{\nabla}^2 + U(\mathbf{r})\right)\psi = \varepsilon\psi
+\]
+gives an equation for the periodic part:
+\[
+  H_{\mathbf{k}}\,u_{\mathbf{k}}
+  = \left[-\frac{\hbar^2}{2m}\left(\frac{1}{i}\boldsymbol{\nabla}+\mathbf{k}\right)^{2} + U(\mathbf{r})\right]u_{\mathbf{k}}(\mathbf{r})
+  = \varepsilon_{\mathbf{k}}\,u_{\mathbf{k}}(\mathbf{r}),
+  \qquad u_{\mathbf{k}}(\mathbf{r})=u_{\mathbf{k}}(\mathbf{r}+\mathbf{R}).
+\]
+Thanks to the periodicity of \(u_{\mathbf{k}}\), the problem is confined to a single unit
+cell, i.e.\ to a finite volume. For each \(\mathbf{k}\) we therefore expect an infinite
+family of solutions with discrete eigenvalues, labelled by \(n\) (like the
+quantized levels of a particle in a box).
+
+\paragraph{Energy bands.}
+The levels can be labelled by \(n\) so that, for fixed \(n\), eigenstates and
+eigenvalues are periodic in \(\mathbf{k}\) with the periodicity of the reciprocal lattice:
+\begin{align*}
+  \psi_{n\mathbf{k}}(\mathbf{r}+\mathbf{R}) &= e^{i\mathbf{k}\cdot\mathbf{R}}\,\psi_{n\mathbf{k}}(\mathbf{r}), \\
+  \psi_{n,\mathbf{k}+\mathbf{K}}(\mathbf{r}) &= \psi_{n\mathbf{k}}(\mathbf{r}), \\
+  \varepsilon_{n}(\mathbf{k}+\mathbf{K}) &= \varepsilon_{n}(\mathbf{k}).
+\end{align*}
+The function \(\varepsilon_n(\mathbf{k})\) is called an \emph{energy band} and \(n\) the
+\emph{band index}. Being continuous and periodic in \(\mathbf{k}\), it is bounded above
+and below, so the energies of band \(n\) are confined between a minimum and a
+maximum value.
+
+As an example, we consider silicon, which has an FCC lattice. Its first Brillouin zone is the
+truncated octahedron shown in Figure~\ref{fig:zonafcc}, which has high-symmetry points and lines like 
+\(\Gamma\) -- the centre of the zone -- or \(X\), \(L\), \(K\), \(W\), \(U\), and 
+the lines \(\Lambda\), \(\Delta\) and \(\Sigma\).
+
+The band structure \(\varepsilon_n(\mathbf{k})\) cannot be plotted in the full three-dimensional
+\(\mathbf{k}\)-space, so it is shown along a path joining the high-symmetry points,
+here \(L\to\Gamma\to X\to U,K\to\Gamma\) (Figure~\ref{fig:esbande}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{images/3-Electrons-Periodic-Potential/zonafcc.png}
+		\caption{First Brillouin zone of an FCC lattice, with the high-symmetry points and lines.}
+		\label{fig:zonafcc}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.40\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{images/3-Electrons-Periodic-Potential/esbande.png}
+		\caption{Band structure along the path \(L\to\Gamma\to X\to U,K\to\Gamma\). The dashed lines mark the top of the
+		valence band \(E_V\) (zero of energy) and the edge of the conduction band \(E_0\).}
+		\label{fig:esbande}
+	\end{subfigure}
+	\caption{Silicon: Brillouin zone and band structure.}
+	\label{fig:silicio}
+\end{figure}
+
+Several features can be read from the plot. 
+Silicon has \(4\) valence electrons per atom and \(2\) atoms per primitive cell, i.e.\ \(8\) electrons per cell. 
+Each band holds \(2\) electrons per cell (Sec.~\ref{sec:bvk}), so at \(T=0\) 
+the electrons fill, following Pauli's exclusion principle, the lowest \(4\) bands (valence bands), and the 
+higher bands (conduction bands) are empty.
+Between the top of the valence band and the bottom of the conduction band there is an \emph{energy gap}, 
+\(E_g\approx 1.1\) eV, with no allowed states. 
+This is why silicon is a semiconductor: with a full band and an empty one, no net current can flow unless 
+carriers are excited across the gap.
+
+\begin{lecturebox}
+    Lezione 5 - 20 Ottobre 2026
+\end{lecturebox}
+% ---
+\section{Fermi Surface}\label{sec:fermi-surface}
+At \(T=0\) the electrons fill the lowest available levels, with at most two electrons
+(spin up and down) per allowed \(\mathbf{k}\) in each band, following the Pauli exclusion principle.
+Some bands can therefore be completely full while others remain empty.
+If the highest occupied band is completely full, the energy difference between the top of
+this band and the bottom of the next (empty) one is the \textbf{gap}.
+
+Some bands, however, may be only partially full. For each such band there is a surface in \(\mathbf{k}\)-space 
+(in the first Brillouin zone) separating the occupied levels from the unoccupied ones. 
+The set of all these surfaces is the \textbf{Fermi surface}, a generalization to the Bloch model of the 
+free-electron Fermi sphere. It is defined by
+\[
+  \varepsilon_n(\mathbf{k}) = \varepsilon_F ,
+\]
+for the bands \(n\) for which this equation has solutions, where the Fermi energy \(\varepsilon_F\)
+is the energy of the highest occupied level, fixed by the total number of electrons.
+For the nearly-free electron case the construction of the Fermi surface is given in Sec.~\ref{sec:bz-fermi}.
+% ---
+\section{Density of States}\label{sec:dos}
+In a crystal the levels are labelled by the band index \(n\) and by \(\mathbf{k}\) in the first Brillouin zone,
+so the sums over the levels run over all the bands.
+The density of states defined for free electrons (Sec.~\ref{sec:dos-free}) carries over with two changes: 
+a sum over \(n\), and an integral over \(\mathbf{k}\) restricted to the first Brillouin zone.
+The allowed \(\mathbf{k}\) are as densely spaced as in the free case, each occupying a volume \((2\pi)^3/V\) 
+(Sec.~\ref{sec:bvk}), so for a single-electron property that depends on the level only through its energy,
+\(Q_n(\mathbf{k})=Q(\varepsilon_n(\mathbf{k}))\),
+\[
+  q=\lim_{V\to\infty}\frac{1}{V}\,2\sum_{n,\mathbf{k}}Q_n(\mathbf{k})
+  =\int \mathrm{d}\varepsilon\, g(\varepsilon)\,Q(\varepsilon),
+  \qquad
+  g(\varepsilon)=\sum_n g_n(\varepsilon),
+  \qquad
+  g_n(\varepsilon)=\int_{\text{1BZ}}\frac{\mathrm{d}\mathbf{k}}{4\pi^3}\,\delta\bigl(\varepsilon-\varepsilon_n(\mathbf{k})\bigr).
+\]
+Here \(g_n(\varepsilon)\,\mathrm{d}\varepsilon\) is the number of levels per unit volume of band \(n\) with energy between 
+\(\varepsilon\) and \(\varepsilon+\mathrm{d}\varepsilon\), spin included (the factor \(1/4\pi^3=2/(2\pi)^3\)). 
+Thermodynamic quantities such as those of Sec.~\ref{sec:thermo} follow by choosing \(Q\) 
+(for instance \(Q=\varepsilon f(\varepsilon)\) for the energy density).
+
+\paragraph{Density of levels as a surface integral.}
+The \(\delta\)-function expression can be given a geometric form. 
+The levels of band \(n\) with energy between \(\varepsilon\) and \(\varepsilon+\mathrm{d}\varepsilon\) have wave vectors 
+in the shell of \(\mathbf{k}\)-space between the constant-energy surfaces \(S_n(\varepsilon)\) and 
+\(S_n(\varepsilon+\mathrm{d}\varepsilon)\) (Fig.~\ref{fig:shell}). 
+Their number is the volume of the shell divided by the volume per allowed wave vector, \((2\pi)^3/V\), and 
+\(g_n\,\mathrm{d}\varepsilon\) is \(2/V\) times this number. 
+The volume of the shell is obtained by integrating over \(S_n(\varepsilon)\) the local thickness 
+\(\delta k(\mathbf{k})\), measured along the normal to the surface, so that
+\[
+  g_n(\varepsilon)\,\mathrm{d}\varepsilon
+  = \int_{S_n(\varepsilon)} \frac{\mathrm{d}S}{4\pi^3}\,\delta k(\mathbf{k}).
+\]
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.35\textwidth]{images/3-Electrons-Periodic-Potential/shell.png}
+	\caption{Shell between the constant-energy surfaces \(S_n(\varepsilon)\) and
+	\(S_n(\varepsilon+\mathrm{d}\varepsilon)\). The thickness \(\delta k(\mathbf{k})\) is measured along the
+	normal to the surface and in general varies from point to point.}
+  \label{fig:shell}
+\end{figure}
+
+The thickness is fixed by the gradient of the band. The vector \(\boldsymbol{\nabla}_{\mathbf{k}}\varepsilon_n(\mathbf{k})\)
+is normal to the surface, since \(\varepsilon_n\) is constant along it, and points towards increasing energy. 
+Moving along the normal by \(\delta k(\mathbf{k})\), the energy changes by
+\(\mathrm{d}\varepsilon = |\boldsymbol{\nabla}_{\mathbf{k}}\varepsilon_n|\,\delta k\), hence
+\[
+  g_n(\varepsilon) = \int_{S_n(\varepsilon)} \frac{\mathrm{d}S}{4\pi^3}\,
+  \frac{1}{\left|\boldsymbol{\nabla}_{\mathbf{k}}\varepsilon_n(\mathbf{k})\right|}.
+\]
+The shell is thin where the band is steep and thick where it is flat, so the regions of \(\mathbf{k}\)-space where 
+\(\varepsilon_n\) varies slowly contribute more levels per unit energy. 
+Knowing the energy bands \(\varepsilon_n(\mathbf{k})\) is enough to compute the density of states. 
+For free electrons the surfaces are spheres and one recovers \(g(\varepsilon)\propto\sqrt{\varepsilon}\) of 
+Sec.~\ref{sec:dos-free}.
+
+\paragraph{Van Hove singularities.}
+The integrand \(1/|\nabla_{\mathbf{k}}\varepsilon_n|\) diverges at the critical points of the band,
+where \(\nabla_{\mathbf{k}}\varepsilon_n=0\) (band minima, maxima and saddle points).
+In three dimensions the divergence is integrable, so \(g(\varepsilon)\) stays finite and continuous, 
+but its derivative \(\mathrm{d}g/\mathrm{d}\varepsilon\) diverges at the critical energies, where \(g\) has 
+square-root singularities. These are the \emph{van Hove singularities} (Fig.~\ref{fig:densstati3D}).
+% In one and two dimensions the singularities are stronger (see Sec.~\ref{sec:ADD}).
+% ADD: in futuro, dopo aver parlato di g in 1,2,3D rimando da qua (verosimile nel capitolo 6)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/3-Electrons-Periodic-Potential/densstati3d.png}
+    \caption{Density of states of a band in three dimensions. The arrows mark the critical energies 
+    (band edges and saddle points), where \(\mathrm{d}g/\mathrm{d}\varepsilon\) diverges.}
+    \label{fig:densstati3D}
+\end{figure}

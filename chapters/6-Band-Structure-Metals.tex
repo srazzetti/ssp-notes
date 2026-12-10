@@ -1,0 +1,761 @@
+\chapter{Band Structure of Metals}\label{ch:band-metals}
+\begin{lecturebox}
+    Lezione 10 - 5 Novembre 2026
+\end{lecturebox}
+
+\section{Probing the Fermi Surface}\label{sec:probing-fs}
+Many measurable properties of a metal depend on the shape of its Fermi surface, because transport and 
+thermal properties are determined by the electrons close to it (Sec.~\ref{sec:bz-equation}). Measuring them 
+therefore gives information on the Fermi surface and, through it, on the band structure of the solid near 
+\(\varepsilon_F\). The most striking case is that of a metal in a magnetic field at low temperature: the 
+magnetization\footnote{Magnetic moment per unit volume, \(\mathbf{M}\); the susceptibility is 
+\(\chi=M/H\).}, the magnetoresistance\footnote{Variation of the electrical resistivity with the applied 
+magnetic field; in the Drude model it is zero (Sec.~\ref{sec:hall-eff}).}, the thermoelectric effect and the 
+thermal conductivity\footnote{Ratio between the heat current and the temperature gradient that drives it.} 
+all show an oscillatory behavior, and the oscillations are \emph{periodic in \(1/H\)}.
+
+The historical example is the de Haas--van Alphen effect: the magnetization of a bismuth crystal, measured at 
+\SI{14.2}{\kelvin} as a function of the applied field, oscillates, and the oscillations change with the 
+orientation of the crystal with respect to the field (Fig.~\ref{fig:dhva-bi-a}). 
+Analogous oscillations are observed in the resistance of the sample, for instance in gallium; this is 
+known as the Shubnikov--de Haas effect\footnote{Oscillations of the electrical resistance (or magnetoresistance) as a function of \(1/H\), 
+distinct from the magnetic ones of de Haas--van Alphen but with the same origin.} (Fig.~\ref{fig:dhva-bi-b}).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/dhva_bismuto.png}
+        \caption{Magnetization per unit mass divided by the field, for two orientations of a bismuth crystal 
+        at \SI{14.2}{\kelvin} (de Haas--van Alphen effect; data of de Haas and van Alphen, 1930).}
+        \label{fig:dhva-bi-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/sdh_Ga.png}
+        \caption{Magnetoresistance of gallium as a function of the field (Shubnikov--de Haas effect).}
+        \label{fig:dhva-bi-b}
+    \end{subfigure}
+    \caption{Oscillations of the magnetization (de Haas--van Alphen effect) and of the magnetoresistance 
+    (Shubnikov--de Haas effect) of a metal in a magnetic field at low temperature.}
+    \label{fig:dhva-bi}
+\end{figure}
+
+\begin{italbox}
+    Esempi citati dal professore in introduzione: effetto termoelettrico e termocoppia.
+\end{italbox}
+The same oscillations appear in the thermoelectric response and in the thermal conductivity 
+(Fig.~\ref{fig:oscill-termo}). Two effects are involved in the thermoelectric response. In the Seebeck effect, 
+a temperature difference between the ends of a metal wire produces a voltage, because the electrons at the hot 
+end are more energetic and diffuse differently from those at the cold end; this is the principle of the 
+thermocouple\footnote{Two wires of different metals joined at two junctions held at different temperatures: 
+the voltage measured is the difference of the Seebeck responses of the two metals, which allows the device to 
+be used as a thermometer.}. In the Peltier effect, the converse, an electric current carries heat and 
+heats or cools a junction between two metals. The two are not independent: the Peltier coefficient 
+is \(\Pi=TS\), with \(S\) the Seebeck coefficient. Both depend on how the electronic properties vary with 
+energy around \(\varepsilon_F\), hence on the band structure there, and in a magnetic field they inherit the 
+oscillations of the density of states at \(\varepsilon_F\) discussed below.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.80\textwidth]{images/6-Band-Structure-Metals/oscill_termoelettrico.png}
+        \caption{Thermoelectric effect.}
+        \label{fig:oscill-termo-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.80\textwidth]{images/6-Band-Structure-Metals/oscill_conducibilita_termica.png}
+        \caption{Thermal conductivity.}
+        \label{fig:oscill-termo-b}
+    \end{subfigure}
+    \caption{Oscillations in a magnetic field of the thermoelectric effect and of the thermal conductivity.}
+    \label{fig:oscill-termo}
+\end{figure}
+
+All these oscillations have the same origin, and their period is related to the geometry of the Fermi surface 
+by the \emph{Onsager relation}, derived in Sec.~\ref{sec:onsager},
+\[
+\Delta\!\left(\frac{1}{H}\right)=\frac{2\pi e}{\hbar c}\,\frac{1}{A_F},
+\]
+where \(A_F\) is an \emph{extremal} cross-sectional area of the Fermi surface, taken on a plane perpendicular to 
+\(\mathbf{H}\). Measuring the period at a given orientation of the field gives one such area, and changing the 
+orientation samples different cross sections, so that the whole surface can be ``mapped''.
+
+\section{Electrons in a Uniform Magnetic Field}
+
+\subsection{Semiclassical motion}\label{sec:semiclassical-B}
+Let us first describe the motion of a Bloch electron in a uniform static field \(\mathbf{H}\) with the 
+semiclassical model of the previous chapter,
+\[
+\dot{\mathbf{r}}=\mathbf{v}_n(\mathbf{k})=\frac{1}{\hbar}\frac{\partial\varepsilon_n}{\partial\mathbf{k}},
+\qquad
+\hbar\dot{\mathbf{k}}=-\frac{e}{c}\,\mathbf{v}_n(\mathbf{k})\times\mathbf{H}.
+\]
+Since \(\dot{\mathbf{k}}\) is perpendicular both to \(\mathbf{v}\) and to \(\mathbf{H}\), two quantities are 
+constants of the motion: the component \(k_\parallel\) of \(\mathbf{k}\) along the field, and the energy 
+\(\varepsilon\) (the magnetic force does no work). In \(\mathbf{k}\)-space the electron therefore moves on the 
+intersection of a constant-energy surface with a plane perpendicular to \(\mathbf{H}\). For an electron at the 
+Fermi energy, this is a cross section of the Fermi surface. In real space the orbit has the same shape, 
+rotated by \(90^\circ\) and scaled by \(\hbar c/eH\), since integrating the equation of motion gives 
+\(\hbar\,\Delta\mathbf{k}=-\tfrac{e}{c}\,\Delta\mathbf{r}\times\mathbf{H}\).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/6-Band-Structure-Metals/orbita_semiclassica.png}
+    \caption{Intersection of a constant-energy surface with a plane perpendicular to \(\mathbf{H}\): this is 
+    the orbit of the electron in \(\mathbf{k}\)-space. The sense of motion depends on whether the levels 
+    enclosed by the surface have lower or higher energy than those outside.}
+    \label{fig:orbita-semiclassica}
+\end{figure}
+% extra non presenti nelle slide: % MAYBE : valutare inserire queste info extra 
+% The orbit is therefore traversed in opposite senses for electron-like and hole-like surfaces, in line with the 
+% opposite charge of holes. %(Sec.~\ref{sec:holes-eq}). %sec:holes-eq è il nome che do alla sezione “Equations of motion of holes” del capitolo 5: non ha ancora un’etichetta, aggiungila (\label{sec:holes-eq}).
+% For free electrons the orbits are circles traversed at the cyclotron frequency \(\omega_c=eH/mc\). For a generic 
+% band the orbit is not a circle and the cyclotron frequency is \(eH/m_cc\), with the cyclotron mass 
+% \(m_c=\frac{\hbar^2}{2\pi}\,\partial A/\partial\varepsilon\), where \(A\) is the area enclosed by the orbit in 
+% \(\mathbf{k}\)-space.
+
+% This picture also clarifies the magnetoresistance. The Drude model predicts a resistivity independent of \(H\) 
+% (Sec.~\ref{sec:hall-eff}); in real metals it depends on the topology of the Fermi surface, since orbits can be 
+% \emph{closed}, as for a sphere, or \emph{open}, when the surface is connected across the Brillouin zones and the 
+% electron travels through \(\mathbf{k}\)-space without returning to its starting point. Open orbits 
+% give a magnetoresistance that keeps growing with the field in some directions, whereas with closed orbits only it saturates 
+% at high field.
+
+\subsection{Landau levels}\label{sec:landau}
+The semiclassical picture is not enough to describe the oscillations, since they come from the quantization of 
+the orbits. To include the field \(\mathbf{H}=(0,0,H)\) in the Schr\"odinger equation we use the minimal 
+coupling\footnote{In the presence of a vector potential \(\mathbf{A}\) the canonical momentum 
+\(\hat{\mathbf{p}}\) is no longer \(m\mathbf{v}\); the kinetic momentum is \(\hat{\mathbf{p}}-q\mathbf{A}/c\), 
+with \(q=-e\) the electron charge. The substitution preserves gauge invariance.} 
+substitution
+\[
+\hat{\mathbf{p}}\to\hat{\mathbf{p}}+\frac{e}{c}\,\mathbf{A}.
+\]
+We choose the Landau gauge \(\mathbf{A}=(0,Hx,0)\), which satisfies \(\nabla\times\mathbf{A}=\mathbf{H}\) and 
+\(\nabla\cdot\mathbf{A}=0\). The Hamiltonian becomes
+\[
+\hat{\mathcal H}=\frac{\hat p_x^2+\hat p_z^2}{2m}+\frac{1}{2m}\Bigl(\hat p_y+\frac{eH}{c}\,x\Bigr)^{2}
+=\frac{\hat p_z^2}{2m}+\frac{\hat p_y^2}{2m}+\omega_c\,x\,\hat p_y+\frac{\hat p_x^2}{2m}+\frac12 m\omega_c^2x^2,
+\qquad
+\omega_c=\frac{eH}{mc}.
+\]
+The gauge choice breaks the translational invariance along \(x\) in the plane perpendicular to \(\mathbf{H}\), 
+so \(k_x\) is no longer a good quantum number, while \(\hat p_y\) and \(\hat p_z\) still commute with 
+\(\hat{\mathcal H}\) and can be replaced by their eigenvalues \(\hbar k_y\) and \(\hbar k_z\). 
+We therefore look for solutions of the form
+\[
+\psi=C\,e^{ik_zz}e^{ik_yy}f(x),
+\]
+where \(C\) is a normalization constant. In \(y\) and \(z\) we impose periodic boundary conditions in the box of 
+side \(L\), which quantize the wave vectors, \(k_{y,z}=2\pi n_{y,z}/L\) with \(n_{y,z}\in\mathbb Z\), 
+as for free electrons (Sec.~\ref{sec:egas-box}). The equation for \(f\) is
+\[
+\left[\frac{\hat p_x^2}{2m}+\frac{\hbar^2k_y^2}{2m}+\hbar k_y\omega_c\,x+\frac12 m\omega_c^2x^2\right]f(x)
+=\Bigl(\varepsilon-\frac{\hbar^2k_z^2}{2m}\Bigr)f(x).
+\]
+Completing the square, the three terms that do not contain \(\hat p_x\) become
+\(\tfrac12 m\omega_c^2(x-x_0)^2\), with
+\[
+x_0=-\frac{\hbar c\,k_y}{eH}.
+\]
+The equation is therefore that of a one-dimensional harmonic oscillator of frequency \(\omega_c\), centred at 
+\(x_0\). The solutions are
+\[
+\psi=\psi_{l,k_y,k_z}=C\,e^{ik_zz}e^{ik_yy}\,\psi_l(x-x_0),
+\qquad
+\varepsilon_l(k_z)=\hbar\omega_c\Bigl(l+\frac12\Bigr)+\frac{\hbar^2k_z^2}{2m},
+\qquad l=0,1,2,\dots
+\]
+where \(k_{y,z}=2\pi n_{y,z}/L\) with \(n_{y,z}\in\mathbb Z\).
+These are the \textbf{Landau levels}: along the field the electron is free, while in the perpendicular plane 
+its energy is quantized in steps of \(\hbar\omega_c\). 
+Along \(x\) there is no periodic condition: the wave function is localized around \(x_0\), which must lie inside the
+sample (Sec.~\ref{sec:landau-degeneracy}).
+
+\paragraph{Landau tubes.}
+Without the field the energy would be \(\hbar^2(k_x^2+k_y^2)/2m+\hbar^2k_z^2/2m\), and for each \(k_z\) the 
+allowed states fill the whole \(k_xk_y\) plane. With the field, the transverse part of the energy can only take 
+the values \(\hbar\omega_c(l+\tfrac12)\). Writing the transverse energy as \(\hbar^2k_\perp^2/2m\), where 
+\(k_\perp^2=k_x^2+k_y^2\) is only a way to express it (\(k_x\) is not a quantum number), the allowed states at 
+fixed \(k_z\) are those with
+\[
+\frac{\hbar^2k_{\perp,l}^2}{2m}=\hbar\omega_c\Bigl(l+\frac12\Bigr)
+\quad\Longrightarrow\quad
+k_{\perp,l}=\sqrt{\frac{2m\omega_c}{\hbar}\Bigl(l+\frac12\Bigr)}.
+\]
+In the \(k_xk_y\) plane these are concentric circles of radius \(k_{\perp,l}\), which become cylinders with axis 
+\(k_z\) when \(k_z\) varies: the \emph{Landau tubes} (Fig.~\ref{fig:livelli-landau}). 
+The states are no longer distributed over the whole space, but only on these surfaces, with energy 
+\(\varepsilon_l(k_z)\) along each of them (Fig.~\ref{fig:livelli-kz}). 
+% extra: decidere se tenere o no: % MAYBE : valutare inserire queste info extra
+% The radius of the tubes also has a classical meaning: the cyclotron orbit of an electron with transverse 
+% velocity \(v_\perp=\hbar k_{\perp,l}/m\) has real-space radius \(v_\perp/\omega_c=\sqrt{2l+1}\,\ell_B\), 
+% with \(\ell_B=\sqrt{\hbar c/eH}\) the magnetic length.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=0.70\textwidth]{images/6-Band-Structure-Metals/livellilandau.png}
+        \caption{Landau tubes in \(\mathbf{k}\)-space, with axis \(k_z\).}
+        \label{fig:livelli-landau}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.55\textwidth}
+        \centering
+        \includegraphics[width=0.70\textwidth]{images/6-Band-Structure-Metals/livelli_landau_kz.png}
+        \caption{Energy \(\varepsilon_l(k_z)\): parabolas shifted by \(\hbar\omega_c\); the motion in the plane 
+        perpendicular to \(\mathbf{H}\) is quantized.}
+        \label{fig:livelli-kz}
+    \end{subfigure}
+    \caption{Landau levels.}
+    \label{fig:landau}
+\end{figure}
+
+\subsection{Degeneracy of Landau levels}\label{sec:landau-degeneracy}
+The energy \(\varepsilon_l(k_z)\) does not depend on \(k_y\), so for given \((l,k_z)\) there are many independent 
+states, labelled by \(k_y\), that differ in the position \(x_0\) of the orbit centre (Fig.~\ref{fig:centri-orbite}). 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/6-Band-Structure-Metals/x0_posizioni_in_ky.png}
+    \caption{The centres of the orbits, \(x_0(k_y)=-\hbar c\,k_y/eH\).}
+    \label{fig:centri-orbite}
+\end{figure}
+Since the centre must lie inside the sample, \(0<x_0<L\), and consecutive values of \(k_y\) are spaced by \(2\pi/L\), 
+the centres are spaced by
+\[
+x_0(k_y)=-\frac{\hbar c}{eH}\,k_y\quad\Longrightarrow\quad\Delta x_0=\frac{\hbar c}{eH}\,\Delta k_y=\frac{\hbar c}{eH}\,\frac{2\pi}{L}.
+\]
+The number of states for each pair \((l,k_z)\) is then, spin included,
+\[
+p=2\,\frac{L}{\Delta x_0}=\frac{eH\,L^2}{\pi\hbar c}=\frac{mL^2\omega_c}{\pi\hbar}.
+\]
+It grows with the field and with the area of the sample, and \textbf{does not depend on \(l\) and \(k_z\)}. 
+% It equals \(2\Phi/\Phi_0\), twice the number of flux quanta \(\Phi_0=hc/e\) crossing the sample, one state per 
+% spin direction for each flux quantum.
+\begin{italbox}
+    Conteggio non fatto a lezione, aggiunto per chiarezza.
+\end{italbox}
+The degeneracy \(p\) can be checked by counting the states. Without field, at fixed \(k_z\), the allowed 
+wave vectors form a grid in the \(k_xk_y\) plane with density \((L/2\pi)^2\) per spin direction. The states with 
+transverse energy \(\hbar^2k_\perp^2/2m\) between \(\hbar\omega_c\,l\) and \(\hbar\omega_c(l+1)\) lie in an 
+annulus of the plane, centred on the tube \(l\) (the energy \(\hbar\omega_c(l+\tfrac12)\) is the midpoint of 
+the interval), whose area is
+\[
+\pi\left(k_{l+1}^2-k_l^2\right)
+=\pi\,\frac{2m}{\hbar^2}\bigl[\hbar\omega_c(l+1)-\hbar\omega_c\,l\bigr]
+=\frac{2\pi m\omega_c}{\hbar},
+\]
+where \(k_l^2=2m\omega_c\,l/\hbar\). It is the same for every \(l\), and it equals the area between two 
+consecutive tubes. The number of states in the annulus, spin included, is
+\[
+2\left(\frac{L}{2\pi}\right)^{2}\frac{2\pi m\omega_c}{\hbar}=\frac{mL^2\omega_c}{\pi\hbar}=p,
+\]
+which is exactly the degeneracy of a Landau level found above. In words: switching on the field does not 
+create or destroy states. The states that were uniformly distributed over each annulus of the \(k_xk_y\) plane 
+are collected on the tube at its centre (Fig.~\ref{fig:compress-livelli}), and the free-electron Fermi sphere 
+is replaced by a set of nested tubes. This is only a counting argument, which shows that the number of states 
+is conserved; the form of the new wave functions is given by the solution above.
+
+\begin{figure}[H] % MAYBE : modificare immagine: sfera di fermi (free e-) + tubi (campo H) --> sfera con tubi
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/6-Band-Structure-Metals/compresslvl.png}
+    \caption{The states of the free-electron Fermi sphere, \(\hbar^2k^2/2m<\varepsilon_F\), are collected on 
+    the Landau tubes.}
+    \label{fig:compress-livelli}
+\end{figure}
+
+\subsubsection{Conditions to observe the effect}\label{sec:landau-conditions}
+The level spacing \(\hbar\omega_c\) must be resolved, so the thermal smearing of the Fermi distribution must be 
+smaller:
+\[
+k_BT\ll\hbar\omega_c .
+\]
+For free electrons \(\hbar\omega_c\simeq\SI{0.116}{\milli\electronvolt}\) per tesla, that is about 
+\SI{1.3}{\kelvin} per tesla: oscillations are observed only at low temperature and high field. 
+
+\section{Density of States in a Magnetic Field}\label{sec:dos-field}
+
+\subsection{Density of states in different dimensions}\label{sec:dos-nD}
+The oscillations come from the change of the density of states induced by the field, and since the Landau
+levels have a one-dimensional character (free motion only along \(z\)) it is useful to recall how the density
+of states depends on the dimensionality in a free-electron model.
+The three-dimensional case was derived in Sec.~\ref{sec:dos-free};
+the others are obtained in the same way, counting the states in the shell of \(\mathbf{k}\)-space between
+\(k\) and \(k+\d k\) with \(\varepsilon=\hbar^2k^2/2m\). Per unit volume (area, length) and including the spin:
+\begin{itemize}
+    \item \textbf{3D:} \(2\,\rho_{3D}(k)\,4\pi k^2\,\d k = g_{3D}(\varepsilon)\,\d\varepsilon\) 
+   \(\quad\Longrightarrow\quad g_{3D}(\varepsilon)=\dfrac{1}{2\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}\), growing as \(\sqrt\varepsilon\)
+    
+    \item \textbf{2D:} \(2\,\rho_{2D}(k)\,2\pi k\,\d k = g_{2D}(\varepsilon)\,\d\varepsilon\) 
+   \(\quad\Longrightarrow\quad g_{2D}(\varepsilon)=\dfrac{m}{\pi\hbar^2}\), constant in energy
+    
+    \item \textbf{1D:} \(2\,\rho_{1D}(k)\,\d k = g_{1D}(\varepsilon)\,\d\varepsilon\) 
+   \(\quad\Longrightarrow\quad g_{1D}(\varepsilon)=\dfrac{1}{\pi\hbar}\sqrt{\dfrac{2m}{\varepsilon}}\propto\varepsilon^{-1/2}\), divergent at the band edge
+    
+    \item \textbf{0D:} \(g_{0D}(\varepsilon)=2\sum_i\delta(\varepsilon-\varepsilon_i)\), a series of \(\delta\)-functions at the discrete levels
+\end{itemize}
+
+where \(\rho_{3D} = 1/(2\pi)^3, \; \rho_{2D} = 1/(2\pi)^2, \; \rho_{1D} = 1/2\pi\) are the state densities in \(\mathbf{k}\)-space
+defined per unit volume, area and length respectively, while the factor 2 accounts for the electron spin. 
+Each reduction of dimensionality lowers the exponent of \(\varepsilon\) by \(1/2\), until the singularity becomes 
+a \(\delta\)-function. 
+% ADD: in futuro, dopo capitolo nanostrutture aggiungere:
+% The same results will be useful for the nanostructures, in the last chapter. --> ref
+
+\begin{figure}[H]
+    \centering
+    \pgfplotsset{dosax/.style={width=\linewidth, height=0.7\linewidth, axis lines=left, ticks=none,
+        xlabel={\(\varepsilon\)}, ylabel={\(g(\varepsilon)\)}, xmin=0, xmax=1, ymin=0, thick, no markers}}
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}\begin{axis}[dosax, title={3D}, ymax=1.2]
+            \addplot[domain=0:1, samples=100] {sqrt(x)};
+        \end{axis}\end{tikzpicture}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}\begin{axis}[dosax, title={2D}, ymax=1.5]
+            \addplot[domain=0:1, samples=2] {1};
+        \end{axis}\end{tikzpicture}
+    \end{subfigure}\\[2mm]
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}\begin{axis}[dosax, title={1D}, ymax=6]
+            \addplot[domain=0.02:1, samples=200] {0.6/sqrt(x)};
+        \end{axis}\end{tikzpicture}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}\begin{axis}[dosax, title={0D}, ymax=1.3]
+            \addplot[ycomb, mark=*] coordinates {(0.2,1) (0.5,1) (0.8,1)};
+        \end{axis}\end{tikzpicture}
+    \end{subfigure}
+    \caption{Density of states of free electrons in 3D, 2D, 1D and 0D (qualitative).}
+    \label{fig:dos-nD}
+\end{figure}
+
+\subsection{Density of states of the Landau levels}\label{sec:landau-dos}
+For each level \(l\) the electrons are free along \(z\), so the level behaves as a one-dimensional channel with 
+band edge at \(\varepsilon_l=\hbar\omega_c(l+\tfrac12)\), weighted by the number of orbit centres per unit area, 
+\(eH/2\pi\hbar c\) per spin direction (Sec.~\ref{sec:landau-degeneracy}). Summing over the levels,
+\[
+g(\varepsilon)=\frac{eH}{2\pi\hbar c}\sum_{l}g_{1D}\bigl(\varepsilon-\varepsilon_l\bigr)
+=\frac{m\omega_c}{\pi^2\hbar^2}\sqrt{\frac m2}\sum_{l}\frac{1}{\sqrt{\varepsilon-\hbar\omega_c(l+\frac12)}},
+\]
+where only the levels with \(\varepsilon_l<\varepsilon\) contribute. The density of states has an 
+inverse-square-root divergence at the bottom of each Landau level (Fig.~\ref{fig:dos-landau-num}). 
+These singularities are what produces the oscillations. If one averages them, that is, lets \(H\to0\) so that 
+the sum becomes an integral over \(l\), the structure disappears and one recovers the free-electron 
+\(g_{3D}\propto\sqrt\varepsilon\) (See Appendix~\ref{app:landau-limit}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/6-Band-Structure-Metals/dos_landau_numerica.png}
+    \caption{Numerical density of states of the Landau levels (solid) compared with the free-electron 
+    \(g_0\propto\sqrt\varepsilon\) (dotted), as a function of \(x=\varepsilon/\hbar\omega_c\).}
+    \label{fig:dos-landau-num}
+\end{figure}
+\begin{italbox}
+    \textbf{Attenzione:} fino ad ora si è parlato di densità di stati per unità di volume, diverso da quanto fatto in precendeza in realtà.
+    Spesso è definità per unità di energia, non di volume. Questo comporta un fattore geometrico V, S o L in più nelle rispettive \(g_D\).
+    Allo stesso modo bisogna valutare il peso di ciascun canale mono-dim: ogni l ha degenerazione p, ma siccome g è definita per volume e spin, 
+    divido per V e per 2, ottenendo il fattore \(eH/2\pi \hbar c\). Nota: in generale non è presente questo fattore nelle slide per g.
+\end{italbox}
+
+Each term of the sum diverges at the bottom \(\varepsilon_l\) of its own level: as we will see in 
+Sec.~\ref{sec:onsager}, it is exactly this divergence, crossing \(\varepsilon_F\) as \(H\) varies, that 
+produces the oscillations.
+
+\begin{lecturebox}
+    Lezione 11 - 10 Novembre 2026
+\end{lecturebox}
+
+\subsection{Oscillations in \texorpdfstring{\(1/H\)}{1/H}}\label{sec:oscillations}
+At fixed electron density the Fermi energy is fixed, while the position of the Landau levels depends on the 
+field through \(\omega_c\propto H\): as \(H\) increases the levels move up and cross \(\varepsilon_F\) one by one 
+(Fig.~\ref{fig:livelli-kz}). Whenever the bottom of a level, where the density of states diverges, passes through 
+\(\varepsilon_F\), \(g(\varepsilon_F)\) has a peak. The condition for the \(l\)-th peak is
+\[
+\varepsilon_F=\hbar\omega_c\Bigl(l+\frac12\Bigr)=\frac{\hbar eH}{mc}\Bigl(l+\frac12\Bigr)
+\quad\Longrightarrow\quad
+\frac1H=\frac{\hbar e}{mc\,\varepsilon_F}\Bigl(l+\frac12\Bigr),
+\]
+so the peaks are equally spaced in \(1/H\), with period
+\[
+\Delta\!\left(\frac1H\right)=\frac{\hbar e}{mc\,\varepsilon_F}=\frac{2\pi e}{\hbar c}\,\frac{1}{A_F},
+\]
+where the last form follows from \(\varepsilon_F=\hbar^2k_F^2/2m\) and \(A_F=\pi k_F^2\), the area of the Fermi 
+sphere in the plane perpendicular to \(\mathbf{H}\): this is the Onsager relation anticipated in 
+Sec.~\ref{sec:probing-fs} for free electrons, generalized in Sec.~\ref{sec:onsager}. 
+The abscissa of Fig.~\ref{fig:dos-landau-num}, \(x=\varepsilon/\hbar\omega_c\), is proportional to \(1/H\) at 
+fixed energy, so the equally spaced peaks of the plot are the same as those found here (the heights, however, 
+also depend on the prefactor \(\omega_c\) of \(g\)).
+
+These oscillations of \(g(\varepsilon_F)\) are reflected in the measurable quantities. 
+The total energy of the electrons oscillates as the levels cross \(\varepsilon_F\), and so does the 
+magnetization, \(M=-\partial E/\partial H\): this is the de Haas--van Alphen effect 
+(Fig.~\ref{fig:dhva-bi-a}). The Landau susceptibility of free electrons, 
+\(\chi_L=-\tfrac13\mu_B^2\,g(\varepsilon_F)\) (Gaussian units, \(\mu_B=e\hbar/2mc\)), 
+a low-field result, already shows that magnetic response is governed by the density of states at the Fermi level. 
+Likewise the conductivity of Sec.~\ref{sec:bz-equation} contains \(\delta(\varepsilon-\varepsilon_F)\), and the 
+scattering time depends on the density of final states at \(\varepsilon_F\), so the resistivity oscillates too: 
+this is the Shubnikov--de Haas effect (Fig.~\ref{fig:dhva-bi-b}). 
+
+\section{Onsager Relation and Extremal Orbits}\label{sec:onsager}
+
+\subsection{Origin of the singularities}\label{sec:onsager-origin}
+For the free-electron model we have seen that \(g(\varepsilon)\) diverges at the bottom \(\varepsilon_l\) of 
+each Landau level, and that this is what produces a peak of \(g(\varepsilon_F)\) whenever a field sweeps 
+\(\varepsilon_l\) through \(\varepsilon_F\). 
+It is worth seeing why the divergence sits exactly there, since this is what lets us generalize beyond free electrons.
+
+In general, the density of states is \(g(\varepsilon)\propto1/|\nabla_{\mathbf{k}}\varepsilon|\) 
+(Sec.~\ref{sec:dos}), and it diverges at the critical points of the band, where \(\nabla_{\mathbf{k}}\varepsilon=0\) 
+(the van Hove singularities). For a Landau level the transverse motion is already quantized by \(l\), so 
+\(\varepsilon_l\) depends on \(\mathbf{k}\) only through the single free variable \(k_z\): the gradient reduces 
+to \(\d\varepsilon_l/\d k_z\), and the singularity sits where this is zero. For free electrons 
+\(\varepsilon_l(k_z)=\hbar\omega_c(l+\tfrac12)+\hbar^2k_z^2/2m\) is a single parabola, stationary only at its 
+minimum \(k_z=0\): this reproduces the band edge \(\varepsilon_l\) found previously, and 
+confirms that it is a stationary point of \(\varepsilon_l(k_z)\), not just a lower bound. Since the tube is a 
+perfect cylinder, \(k_z=0\) is also the equator of the free-electron Fermi sphere, where its own cross 
+section is largest: the crossing condition \(\varepsilon_l=\varepsilon_F\) at \(k_z=0\) is equivalently 
+\(A_l=A_F\), the condition used below.
+
+\begin{italbox}
+    Il passo seguente, che generalizza la condizione a \(dA/dk_z=0\), non è nelle slide: è reso qui in modo 
+    intuitivo, con la dimostrazione rigorosa in Appendice~\ref{app:onsager}.
+\end{italbox}
+This argument, however, only used that \(\varepsilon_l(k_z)\) is stationary; it did not need the tube to be a cylinder. 
+For a generic band the orbit at height \(k_z\) still encloses some area \(A(\varepsilon,k_z)\) in 
+\(\mathbf{k}\)-space (Sec.~\ref{sec:semiclassical-B}), which grows or shrinks with \(k_z\) as the shape of the 
+constant-energy surface changes; stacking the quantized orbits along \(k_z\) still builds a (possibly distorted) 
+tube, and \(\varepsilon_l(k_z)\) is stationary exactly where this tube is ``widest'' or ``narrowest'', that is 
+where the enclosed area stops changing with \(k_z\): \(\partial A/\partial k_z=0\) at \(\varepsilon=\varepsilon_F\). 
+This is shown rigorously in Appendix~\ref{app:onsager}.
+
+\subsection{Free electrons}\label{sec:onsager-free}
+For free electrons the tube \(l\) has cross section \(A_l=\pi k_{\perp,l}^2=\frac{2\pi eH}{\hbar c}(l+\tfrac12)\) 
+(Sec.~\ref{sec:landau}), and the crossing condition found above, \(A_l=A_F=\pi k_F^2\), gives
+\[
+\frac1H=\frac{2\pi e}{\hbar cA_F}\Bigl(l+\frac12\Bigr).
+\]
+The next level, \(l+1\), reaches the same condition at a smaller \(H\), with \(1/H\) larger by a fixed amount: 
+the oscillations are equally spaced in \(1/H\), with period
+\[
+\Delta\!\left(\frac1H\right)=\frac{2\pi e}{\hbar c}\,\frac{1}{A_F}
+\]
+(the Onsager relation, already used in Sec.~\ref{sec:oscillations}). Two consecutive peaks in \(1/H\) thus 
+measure directly the area \(A_F\), and for a sphere the single period is enough to determine \(k_F\), hence 
+the electron density \(n=k_F^3/3\pi^2\), and with it the whole surface.
+
+\subsection{Extremal orbits on a general Fermi surface}\label{sec:extremal}
+For a non-spherical Fermi surface the cross section \(A(\varepsilon_F,k_z)\) depends on \(k_z\), and by the 
+argument above only its stationary points,
+\[
+\frac{\d A}{\d k_z}=0 ,
+\]
+can host a singularity of \(g(\varepsilon_F)\): these are the \emph{extremal orbits}. The cross sections away 
+from these points vary smoothly with \(k_z\) at nearby \(H\), so their contributions at different fields average 
+out, while the extremal ones add up coherently as \(H\) is swept, exactly as for the equator of the free-electron 
+sphere. A surface can have several extremal sections for the same direction of the field, each with its own 
+period and its own area \(A_F\) in the Onsager relation, and a different orientation of \(\mathbf{H}\) selects 
+a different set of orbits (Fig.~\ref{fig:onsager-orbita}).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{images/6-Band-Structure-Metals/onsager_sfera.png}
+        \caption{Free electrons: the only extremal section is the equator, \(k_z=0\).}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/6-Band-Structure-Metals/onsager_orbita.png}
+        \caption{Non-spherical Fermi surface: several sections with \(\d A/\d k_z=0\); the field direction 
+        selects which ones are observed.}
+    \end{subfigure}
+    \caption{Extremal cross sections of the Fermi surface perpendicular to \(\mathbf{H}\).}
+    \label{fig:onsager-orbita}
+\end{figure}
+
+\subsubsection{Example: silver}\label{sec:onsager-Ag}
+In silver the oscillations of the magnetization show two clearly different periods (Fig.~\ref{fig:dhva-ag}): 
+about 52 fast oscillations fit in one slow one. The Fermi surface is therefore not a sphere, and for this 
+orientation of the field it has two extremal sections, with areas \((A_F)_1\) and \((A_F)_2\) and periods 
+\(\Delta_i=2\pi e/\hbar c\,(A_F)_i\). Their ratio gives the ratio of the areas,
+\[
+\frac{\Delta_2}{\Delta_1}=\frac{(A_F)_1}{(A_F)_2}\simeq 52 ,
+\]
+where the fast oscillation (small period) corresponds to the larger area. As we will see in 
+Sec.~\ref{sec:noble}, the Fermi surface of the noble metals is a sphere with necks reaching the faces of the 
+Brillouin zone, and the two orbits are the ``belly'' of the sphere and the ``neck''. Rotating the crystal with 
+respect to the field, the extremal areas can be measured along many directions and the topology of the surface 
+mapped: this is the experimental method to ``measure'' the Fermi surface.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{images/6-Band-Structure-Metals/dhva_Ag_oscill.png}
+        \caption{Magnetization as a function of the magnetic field, showing two distinct oscillation periods.}
+        \label{fig:dhva-ag-oscill}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/6-Band-Structure-Metals/dhva_Ag_crist.png}
+        \caption{Fermi surface of silver in the first Brillouin zone (showing both belly and neck extremal orbits).}
+        \label{fig:dhva-ag-crist}
+    \end{subfigure}
+    \caption{De Haas--van Alphen effect in silver.}
+    \label{fig:dhva-ag}
+\end{figure}
+
+\section{Monovalent Metals}\label{sec:monovalent}
+Monovalent metals have one valence electron per atom and the simplest Fermi surfaces. They belong to two 
+families: the \emph{alkali metals} (Li, Na, K, Rb, Cs), with a bcc lattice and a single \(s\) electron outside 
+a closed shell, and the \emph{noble metals} (Cu, Ag, Au), with an fcc lattice and a filled \(d\) shell 
+besides the \(s\) electron (e.g.\ \([\mathrm{Ar}]3d^{10}4s^1\) for Cu). 
+Since the Fermi wavevector \(k_F = (3\pi^2 n)^{1/3}\) is fixed by the valence electron density,
+and for a monovalent metal with one electron per primitive cell \(n = 1/v_c\), 
+the free-electron Fermi sphere has a volume of \(4\pi^3 n\), which is exactly half of the volume \((2\pi)^3 n\) 
+of the first Brillouin zone; consequently, while the sphere can conceptually fit within the zone, whether 
+it actually does so depends entirely on the geometric shape of the zone itself.
+
+\subsection{Alkali metals}\label{sec:alkali}
+In the bcc lattice there are two atoms per cubic cell, so \(n=2/a^3\) and the free-electron radius is
+\[
+k_F=(3\pi^2n)^{1/3}=\left(\frac{3}{4\pi}\right)^{1/3}\frac{2\pi}{a}=0.620\,\frac{2\pi}{a}.
+\]
+The first Brillouin zone is the one of the bcc lattice, and its nearest face is at the point \(N\), at
+\[
+\Gamma N=\frac{2\pi}{a}\sqrt{\left(\tfrac12\right)^2+\left(\tfrac12\right)^2+0^2}=0.707\,\frac{2\pi}{a}.
+\]
+Since \(k_F/\Gamma N=0.877<1\), the free-electron sphere is entirely contained within the first zone, 
+approaching it most closely in the \(\Gamma N\) direction (Fig.~\ref{fig:alcalini}a).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.37\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/bccmetallialk.png}
+        \caption{Free-electron sphere in the first zone of the bcc lattice.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/enmetalc.png}
+        \caption{Energy along \(\Gamma N\): the gap at \(N\) lies above \(\varepsilon_F\).}
+    \end{subfigure}
+    \caption{Alkali metals: Fermi sphere and bands in the \(\Gamma N\) direction.}
+    \label{fig:alcalini}
+\end{figure}
+In the weak-potential picture the Fermi surface is only modified near the Bragg planes (Sec.~\ref{sec:bz-fermi}), 
+and here these are far from the sphere: the energy at \(N\), \((0.707/0.620)^2\simeq1.3\) times \(\varepsilon_F\), 
+is well above the Fermi level, and the effect of the potential on the states at \(\varepsilon_F\) is only of 
+second order (Fig.~\ref{fig:alcalini}b). 
+Thus the Fermi surface is expected to be very close to a sphere and the de Haas--van Alphen data showing
+a single period confirm this.
+
+\subsection{Noble metals}\label{sec:noble}
+In the noble metals the \(s\) electron is accompanied by a filled \(d\) shell lying close in energy. In the band 
+structure of copper (Fig.~\ref{fig:Cu-bande}) the narrow \(d\) bands lie below \(\varepsilon_F\) and 
+cross the wide \(s\) band, which is otherwise similar to the free-electron one. Where they cross, 
+the two kinds of states hybridize and the \(s\) band is distorted with respect to the free-electron one; far 
+from these regions the free-electron picture is still a good first approximation.
+\begin{figure}[H] % TODO: sistemare dimensioni per renderle gradevole da vedere
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{images/6-Band-Structure-Metals/cu_bande-a.png}
+        \caption{Band structure of copper showing narrow \(d\) bands crossing the wide \(s\) band below \(\varepsilon_F\).}
+        \label{fig:cu-bande-top}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{images/6-Band-Structure-Metals/cu_bande-b.png}
+        \caption{Free-electron bands of the fcc lattice for comparison.}
+        \label{fig:cu-bande-bottom}
+    \end{subfigure}
+    \caption{Band structure of copper compared with the free-electron bands.}
+    \label{fig:Cu-bande}
+\end{figure}
+
+The consequence for the Fermi surface is visible in the de Haas--van Alphen data. In the fcc lattice 
+\(n=4/a^3\), so \(k_F=0.78\,(2\pi/a)\), while the distance from the centre to the hexagonal faces of the zone 
+is \(\Gamma L=0.87\,(2\pi/a)\): the free-electron sphere would stay inside the zone, although closer to it than 
+in the alkali metals. The real surface is nearly spherical but extends toward the hexagonal faces and touches 
+them, forming \emph{necks} (Fig.~\ref{fig:met-nob}), so that it is no longer a closed surface inside the 
+first zone. 
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/metnob.png}
+        \caption{Fermi surface of a noble metal, with necks at the hexagonal faces of the zone.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/sezioni_nobili_cu.png}
+        \caption{Section of the Fermi surface of Cu.}
+    \end{subfigure}
+    \caption{Fermi surface of the noble metals.}
+    \label{fig:met-nob}
+\end{figure}
+This is why, with the field along the direction of the necks, two extremal orbits appear: the belly of the 
+sphere, with a large area, and the neck, with a small one. This explains the two periods observed in silver 
+(Sec.~\ref{sec:onsager-Ag}), whose ratio, given by the ratio of the areas, is the large number found there. 
+
+\subsection{Optical properties}\label{sec:optical-mono}
+The color of a metal comes from the frequency dependence of its reflectivity. In the free-electron model, light of frequency below \(\omega_p\) is reflected and 
+absorption comes only from collisions (Sec.~\ref{sec:drude-opt-prop} and the optical properties of 
+the Drude chapter), so the model cannot explain why different metals absorb differently. In a crystal a new 
+mechanism is available: the absorption of a photon of energy \(\hbar\omega\) and wave vector \(\mathbf{q}\), which 
+excites an electron from a state \(\varepsilon,\mathbf{k}\) to a state \(\varepsilon',\mathbf{k}'\) with
+energy and momentum conservation,
+\[
+\varepsilon'=\varepsilon+\hbar\omega,
+\qquad
+\mathbf{k}'=\mathbf{k}+\mathbf{q}+\mathbf{K},
+\]
+where \(\mathbf{K}\) is a reciprocal lattice vector (the crystal momentum is conserved only modulo \(\mathbf{K}\)). 
+For light, \(q\) is much smaller than the extension of the Brillouin zone, so the transition is practically 
+\emph{vertical}: the electron goes to a different band at the same \(\mathbf{k}\), that is an interband transition. 
+Absorption therefore starts at a \emph{threshold} frequency, the smallest energy of a vertical transition from 
+an occupied to an empty state.
+
+\paragraph{Alkali metals.}
+Here the bands are those of free electrons, folded by a reciprocal lattice vector \(\mathbf{K}\) (Fig.~\ref{fig:ottica-alcalini-a}). 
+Along \(\Gamma N\) the relevant vector has length \(2k_0\), with \(k_0=\Gamma N\). An electron at the Fermi 
+level, \(k=k_F\), is promoted to the upper band at the same \(\mathbf{k}\), whose energy is that of a free electron of wave vector \(2k_0-k_F\):
+\[
+\hbar\omega=\frac{\hbar^2}{2m}\left[(2k_0-k_F)^2-k_F^2\right]=\frac{2\hbar^2}{m}\,k_0(k_0-k_F).
+\]
+The initial state with \(k=k_F\) is the one with the smallest photon energy, because the energy difference decreases as \(k\) increases. With \(k_F=0.877\,k_0\) 
+one obtains
+\[
+\hbar\omega=0.64\,\varepsilon_F ,
+\]
+and absorption is indeed observed to set in near this energy (Fig.~\ref{fig:ottica-alcalini-b}).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/transbanda.png}
+        \caption{Interband transition at the Fermi level in an alkali metal.}
+        \label{fig:ottica-alcalini-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/trasm-met-alc-gpt.png}
+        \caption{Optical response of some alkali metals: absorption\protect\footnotemark near \(0.64\,\varepsilon_F\).}
+        \label{fig:ottica-alcalini-b}
+    \end{subfigure}
+    \caption{Interband threshold in the alkali metals.}
+    \label{fig:ottica-alcalini}
+\end{figure}
+\footnotetext{As seen in Sec.~\ref{sec:drude-opt-prop}, optical absorption is governed by the extinction coefficient 
+\(\kappa\) (linked to the imaginary part of \(\tilde{n}\)), which originates from the imaginary part of the dielectric 
+function \(\epsilon(\omega)\). 
+Since \(\epsilon(\omega) = 1 + \frac{4\pi i \sigma(\omega)}{\omega}\), its imaginary part -- and thus absorption -- is directly driven 
+by the real part of the complex conductivity: 
+\(\epsilon(\omega) = \left( 1 - \frac{4\pi\,\text{Im}(\sigma)}{\omega} \right) + i \left( \frac{4\pi\,\text{Re}(\sigma)}{\omega} \right)\).}
+
+\paragraph{Noble metals.}
+In the noble metals the \(d\) bands lie below \(\varepsilon_F\), and photons can excite the electrons of 
+these bands into the empty states of the \(s\) band at and above the Fermi level (Fig.~\ref{fig:ottica-nobili-b}). 
+The threshold is fixed by the distance between the \(d\) bands and \(\varepsilon_F\), which depends on the metal. 
+For copper and gold it falls in the visible, so these metals absorb the high-frequency end of the spectrum 
+and reflect the red-yellow one, hence their color; for silver it falls in the ultraviolet, and the whole 
+visible spectrum is reflected (Fig.~\ref{fig:ottica-nobili-a}).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.50\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/ottica_nobili.png}
+        \caption{Optical spectra (\(\epsilon_2\)) of Cu and Ag: absorption sets in around \(\sim 2.1\text{ eV}\) for Cu 
+        (within the visible range, \(1.65\text{--}3.1\text{ eV}\)) and at \(\sim 4\text{ eV}\) for Ag (in the UV).}
+        \label{fig:ottica-nobili-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.40\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/6-Band-Structure-Metals/cu_transizioni.png}
+        \caption{Interband transitions from the \(d\) bands to empty states above \(\varepsilon_F\) in the band structure of Cu.}
+        \label{fig:ottica-nobili-b}
+    \end{subfigure}
+    \caption{Optical properties of the noble metals.}
+    \label{fig:ottica-nobili}
+\end{figure}
+
+\section{Divalent and Trivalent Metals}\label{sec:div-triv}
+With more than one valence electron per cell the free-electron sphere is larger than half of the zone and 
+exits the first Brillouin zone, so electrons occupy more than one band. The weak potential changes the shape of 
+the pieces near the Bragg planes, but the counting of electrons and holes in the different zones remains the 
+one of the free-electron sphere (Sec.~\ref{sec:bz-fermi}).
+
+\subsection{Divalent metals}\label{sec:divalent}
+The divalent metals are the alkaline earths (Be, Mg hcp; Ca, Sr fcc; Ba bcc) and the group IIB metals (Zn, Cd 
+hcp, Hg). With two electrons per cell a band, which holds two, would be exactly filled, and the solids 
+would be insulators, if the bands did not overlap. In the free-electron picture the sphere has the same volume as 
+the first zone, but a different shape: it protrudes from the zone, and part of the electrons occupy the 
+second zone, leaving empty regions (holes) in the first one. The third zone is not reached. 
+For an fcc lattice, for instance, \(k_F=0.985\,(2\pi/a)\) exceeds the distance \(\Gamma L=0.866\,(2\pi/a)\) from the 
+centre to the hexagonal faces, but not that to the square faces, \(\Gamma X=2\pi/a\): the sphere crosses the hexagonal 
+faces and the corners of the zone remain empty (Fig.~\ref{fig:divalenti}). 
+The metallic behavior of the divalent elements is thus due to the overlap of the bands, with small 
+pockets of electrons and holes in equal numbers.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/6-Band-Structure-Metals/metallidiv.png}
+    \caption{Divalent metals: Fermi surface in the first and second zones, with no states in the third one.}
+    \label{fig:divalenti}
+\end{figure}
+Since the number of electrons in the second zone equals that of the holes in the first, the Hall coefficient 
+\(R_H=-1/(n_e-n_h)ec\) (valid at high field and low temperature) is not determined by the free-electron count: 
+its sign depends on the details of the pockets, which explains why it can be positive, as for Be and Mg 
+(Table~\ref{tab:hall}).
+
+\subsection{Trivalent metals: aluminium}\label{sec:trivalent}
+The simplest trivalent metal is aluminium, an fcc metal whose weak potential makes it close to free electrons 
+(Fig.~\ref{fig:Al}). Its free-electron sphere has \(k_F=1.13\,(2\pi/a)\): it exceeds the faces of the first zone 
+and reaches the second and third zones (and only marginally the fourth).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/6-Band-Structure-Metals/AL_zone_canva_gpt.png}
+    \caption{Brillouin zones and Fermi surface of aluminium (trivalent fcc metal). 
+    \textbf{(a)} First and \textbf{(b)} second Brillouin zones for an fcc crystal.
+    \textbf{(c)} Free-electron Fermi sphere enclosing the first zone and extending through the second into the third 
+    (and marginally into the fourth). 
+    \textbf{(d)} Second-zone hole surface and \textbf{(e)} third-zone electron surface (narrow tubes) translated back 
+    into the first zone in the free-electron approximation. 
+    \textbf{(f)} Effect of a weak periodic lattice potential on the third-zone surface in the reduced-zone scheme: 
+    the fourth-zone pockets vanish and the network of tubes reduces to a set of disconnected ``rings''.}
+    \label{fig:Al}
+\end{figure}
+Let \(n\) be the electron density, with three valence electrons per atom. A zone holds \(2n/3\) electrons\footnote{
+Each band can hold two electrons per primitive cell (one for each spin state). 
+If we consider \(N\) primitive cells in the crystal, there are \(N\) distinct \(k\)-points in each Brillouin zone, 
+meaning each band can accommodate a total of \(2N\) electrons. 
+Since aluminium has three valence electrons per atom, the total electron density is \(n = 3N/V\) 
+(where \(V\) is the crystal volume). Therefore, the capacity of a single band in terms of electron density is given 
+by \(2N/V = \frac{2}{3}(3N/V) = 2n/3\).
+}, so the first zone is completely filled and the remaining \(n/3\) electrons are distributed between the second and third zones:
+\[
+n_e^{II}+n_e^{III}=\frac{n}{3}.
+\]
+The second zone also has a capacity of \(2n/3\), shared between its electrons and its empty states (holes), 
+\[
+n_e^{II}+n_h^{II}=\frac{2n}{3}.
+\]
+Subtracting the first relation from the second,
+\[
+n_e^{III}-n_h^{II}=-\frac n3 ,
+\]
+so the second zone has more holes than the third has electrons, by one per atom. The Hall coefficient then 
+has the opposite sign with respect to the free-electron one, \(R_H=-1/(n_e-n_h)ec=+3/nec\), that is 
+\(-1/(R_Hnec)=-1/3\), in agreement with the measured value \(\simeq-0.3\) in Table~\ref{tab:hall}. 
+This justifies the sign anomaly found by Hall measurements, as anticipated in Sec.~\ref{sec:hall-eff} 
+and in the discussion of holes.

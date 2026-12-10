@@ -1,0 +1,801 @@
+\chapter{Semiclassical Electron Dynamics}
+
+\section{Wave Packets of Bloch Electrons}
+
+\subsection{Sommerfeld's picture}
+In a solid, the electrons that determine transport properties are mainly those close to the Fermi level. 
+According to Sommerfeld, their dynamics can be treated with classical mechanics, provided that there is no 
+need to localize the electron on a scale comparable to the interelectronic distance.
+The motion is then described as that of a wave packet of free-electron levels,
+\[
+\psi(\mathbf{r},t)=\sum_{\mathbf{k}'} g(\mathbf{k}')\,
+e^{\,i\left(\mathbf{k}'\cdot\mathbf{r}-\frac{\hbar k'^2}{2m}\,t\right)},
+\qquad g(\mathbf{k}')\approx 0 \ \text{for}\ |\mathbf{k}'-\mathbf{k}|>\Delta k,
+\]
+whose center moves according to
+\[
+\dot{\mathbf{r}}=\frac{\hbar\mathbf{k}}{m},
+\qquad
+\hbar\dot{\mathbf{k}}=-e\left(\mathbf{E}+\frac{1}{c}\,\mathbf{v}\times\mathbf{H}\right)
+\qquad\text{where}\qquad
+\mathbf{p}=\hbar\mathbf{k}=m\mathbf{v}\,.
+\]
+A packet with a well-defined wave vector (small $\Delta k$) is necessarily extended in space, since
+\[
+\Delta r\,\Delta k \gtrsim 1 .
+\]
+In the following we adopt a semiclassical approximation: the band structure is obtained quantum-mechanically, 
+while the external fields are treated classically.
+
+\subsection{Bloch wave packets}
+Bloch levels $\psi_{n\mathbf{k}}$ are stationary solutions of the Schr\"odinger equation in the full periodic 
+potential of the ions. 
+A perfect periodic crystal would therefore have infinite conductivity: resistivity arises from the scattering 
+of electrons by impurities, imperfections and thermal vibrations of the lattice. 
+Our goal is to describe the dynamics of Bloch electrons \emph{between collisions}.
+
+For a band $n$ we build the wave packet
+\[
+\psi_n(\mathbf{r},t)=\sum_{\mathbf{k}'} g(\mathbf{k}')\,\psi_{n\mathbf{k}'}(\mathbf{r})\,
+e^{-\frac{i}{\hbar}\,\varepsilon_n(\mathbf{k}')\,t},
+\qquad g(\mathbf{k}')\approx 0 \ \text{for}\ |\mathbf{k}'-\mathbf{k}|>\Delta k,
+\]
+where $g$ is centered on $\mathbf{k}$ and the packet is centered on $\mathbf{r}_0$.
+Evaluating it at $\mathbf{r}_0+\mathbf{R}$, with $\mathbf{R}$ a Bravais lattice vector, and using Bloch's theorem
+$\psi_{n\mathbf{k}'}(\mathbf{r}_0+\mathbf{R})=e^{i\mathbf{k}'\cdot\mathbf{R}}\psi_{n\mathbf{k}'}(\mathbf{r}_0)$,
+we obtain
+\[
+\psi_n(\mathbf{r}_0+\mathbf{R},t)=\sum_{\mathbf{k}'}
+\bigl[g(\mathbf{k}')\,\psi_{n\mathbf{k}'}(\mathbf{r}_0)\bigr]\,
+e^{\,i\left(\mathbf{k}'\cdot\mathbf{R}-\frac{1}{\hbar}\,\varepsilon_n(\mathbf{k}')\,t\right)}.
+\]
+As a function of $\mathbf{R}$, this is a wave packet of the same form as the free-electron one, 
+with weights $\bar g(\mathbf{k}')=g(\mathbf{k}')\psi_{n\mathbf{k}'}(\mathbf{r}_0)$
+and $\hbar^2k'^2/2m$ replaced by $\varepsilon_n(\mathbf{k}')$. Its spatial extension is
+\[
+\Delta R\approx\frac{1}{\Delta k}.
+\]
+
+For $\mathbf{k}$ to be well defined on the scale of the Brillouin zone, $\Delta k\ll 2\pi/a$, 
+the packet must extend over many primitive cells, $\Delta R\gg a$. 
+At the same time, for the electron to be treated as a (quasi-)point particle, the packet must be much 
+smaller than the wavelength $\lambda$ of the applied fields (Fig.~\ref{fig:packet-scales}):
+\[
+a \ll \Delta R \ll \lambda .
+\]
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/5-Semiclassic-Electron-Dynamics/wavepacketscales.png}
+  \caption{Comparison of the length scales involved: lattice constant $a$,
+  spread of the wave packet $\Delta R$, and wavelength $\lambda$ of the applied field.}
+  \label{fig:packet-scales}
+\end{figure}
+
+Under these conditions, the velocity of the electron is the group velocity of the packet.
+Indeed, writing \(\omega_n=\varepsilon_n/\hbar\) and expanding it to first order around
+\(\mathbf{k}\), 
+\[
+\mathbf{k}'=\mathbf{k}+\mathbf{q}
+\qquad\Rightarrow\qquad
+\omega_n(\mathbf{k}')\simeq\omega_n(\mathbf{k})+\mathbf{q}\cdot\partial\omega_n/\partial\mathbf{k}
+\]
+the packet factorizes into a fast plane-wave carrier times an envelope that depends only on
+\(\mathbf{R}-\mathbf{v}t\). The envelope, which marks the position of the electron, moves with
+\[
+\mathbf{v}_n(\mathbf{k})=\frac{\partial\omega_n}{\partial\mathbf{k}}
+=\frac{1}{\hbar}\,\frac{\partial\varepsilon_n(\mathbf{k})}{\partial\mathbf{k}},
+\]
+where \(\varepsilon_n(\mathbf{k})\) is the energy of band \(n\). For free electrons,
+\(\varepsilon=\hbar^2k^2/2m\), one recovers \(\mathbf{v}=\hbar\mathbf{k}/m\).
+% ---
+
+\section{Equations of Motion}
+
+\subsection{Electrons in an external field}
+Let us now consider the effect of an external electrostatic field. If $\phi(\mathbf{r})$
+is the electric potential, the field is
+\[
+\mathbf{E}=-\nabla\phi .
+\]
+Since $\phi$ does not depend on time, the energy of the wave packet is conserved: the packet moves so that
+\[
+\varepsilon_n(\mathbf{k}(t))-e\,\phi(\mathbf{r}(t))=\text{const},
+\]
+where $-e$ ($e>0$) is the electron charge. Differentiating with respect to time and using the chain rule,
+\[
+\frac{\partial\varepsilon_n}{\partial\mathbf{k}}\cdot\dot{\mathbf{k}}
+-e\,\nabla\phi\cdot\dot{\mathbf{r}}=0 .
+\]
+With $\dot{\mathbf{r}}=\mathbf{v}_n(\mathbf{k})$ and
+$\partial\varepsilon_n/\partial\mathbf{k}=\hbar\,\mathbf{v}_n(\mathbf{k})$ this becomes
+\[
+\mathbf{v}_n(\mathbf{k})\cdot\bigl[\hbar\dot{\mathbf{k}}-e\,\nabla\phi\bigr]=0 .
+\]
+This is satisfied if
+\[
+\hbar\dot{\mathbf{k}}=e\,\nabla\phi=-e\,\mathbf{E}.
+\]
+Strictly speaking, energy conservation only fixes the component along $\mathbf{v}_n$; the vector equation 
+is assumed to hold for an arbitrary field.
+Including also a magnetic field, which does no work and therefore cannot be obtained
+from this argument, one has the Lorentz-force form
+\[
+\hbar\dot{\mathbf{k}}=-e\left[\mathbf{E}(\mathbf{r},t)
++\frac{1}{c}\,\mathbf{v}_n(\mathbf{k})\times\mathbf{H}(\mathbf{r},t)\right].
+\]
+Note that $\hbar\dot{\mathbf{k}}$ equals the \emph{external} force only: the force
+exerted by the periodic lattice is already accounted for by the band structure
+$\varepsilon_n(\mathbf{k})$.
+
+\subsection{Motion in a DC electric field: Bloch oscillations}
+For a uniform static field $\mathbf{E}$ (and $\mathbf{H}=0$) the equation of motion is integrated immediately:
+\[
+\mathbf{k}(t)=\mathbf{k}(0)-\frac{e\mathbf{E}}{\hbar}\,t,
+\qquad
+\mathbf{v}_n(\mathbf{k}(t)) =\frac{1}{\hbar}\,\frac{\partial\varepsilon_n(\mathbf{k}(t))}{\partial\mathbf{k}}.
+\]
+The wave vector thus grows linearly in time, while the energy is periodic in the reciprocal lattice, 
+$\varepsilon_n(\mathbf{k}+\mathbf{K})=\varepsilon_n(\mathbf{k})$, and so is the velocity $\mathbf{v}_n(\mathbf{k})$. 
+When $\mathbf{k}$ reaches the zone boundary it re-enters from the opposite one (Bragg reflection), and the
+velocity oscillates in time with period
+\[
+T_B=\frac{2\pi\hbar}{eEa}=\frac{h}{eEa},
+\]
+where $a$ is the lattice constant along the field (Fig.~\ref{fig:OscillBloch}).
+These are the \emph{Bloch oscillations}: a constant field produces an \emph{oscillating} response, 
+not a uniform acceleration. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/5-Semiclassic-Electron-Dynamics/oscilldiBloch.png}
+    \caption{Band energy $\varepsilon(k)$ and velocity $v(k)$ across the Brillouin
+    zone. As $k(t)$ sweeps the zone under a constant field, $v$ changes sign
+    periodically.}
+    \label{fig:OscillBloch}
+\end{figure}
+
+In ordinary metals the effect is not observed: $T_B$ is many orders of magnitude longer than the scattering
+time $\tau$, so the electron is scattered long before completing an oscillation.
+% ---
+\section{The Semiclassical Model}
+The previous sections introduced the wave-packet description of Bloch electrons and its equations of motion.
+We now collect them into a set of explicit rules, which constitute the \emph{semiclassical model}. 
+Its predictions rely entirely on the band structure \(\varepsilon_n(\mathbf{k})\) of the solid, 
+and on no other explicit information about the periodic potential of the ions. 
+The rules are the following.
+\begin{enumerate}
+    \item \textbf{Band index.} The band index \(n\) is a constant of the motion:
+    the external fields are assumed weak enough not to induce interband transitions.
+    In particular, the model cannot describe processes (such as interband absorption)
+    that require a change of band.
+
+    \item \textbf{Equations of motion.} The position and the wave vector of an electron evolve according to
+    \[
+    \dot{\mathbf{r}}=\mathbf{v}_n(\mathbf{k})=\frac{1}{\hbar}\frac{\partial\varepsilon_n(\mathbf{k})}{\partial\mathbf{k}},
+    \qquad
+    \hbar\dot{\mathbf{k}}=-e\left[\mathbf{E}(\mathbf{r},t)+\frac{1}{c}\,\mathbf{v}_n(\mathbf{k})\times\mathbf{H}(\mathbf{r},t)\right].
+    \]
+    Here \(\hbar\mathbf{k}\) is the \emph{crystal momentum}: it labels the state of the electron, but it is 
+    not its true momentum. The equation for \(\dot{\mathbf{k}}\) was obtained above for a static electric 
+    field and is assumed to hold in general.
+
+    \item \textbf{Exclusion principle.} The wave vectors \(\mathbf{k}\) and \(\mathbf{k}+\mathbf{K}\), 
+    with \(\mathbf{K}\) a reciprocal lattice vector, identify the same level, which must not be counted 
+    twice: it is enough to label the levels of each band with \(\mathbf{k}\) in the first Brillouin zone, 
+    and each of them can be occupied by at most one electron per spin direction.
+
+    \item \textbf{Thermal equilibrium.} In equilibrium the occupation of the levels follows the 
+    Fermi--Dirac distribution 
+    \[
+    f\bigl(\varepsilon_n(\mathbf{k})\bigr)=\frac{1}{e^{\beta(\varepsilon_n(\mathbf{k})-\mu)}+1},
+    \]
+    where $\mu$ is the chemical potential and $\beta=1/k_BT$. The number of electrons per unit volume with 
+    wave vector in $\mathrm{d}\mathbf{k}$ is
+    \(f\bigl(\varepsilon_n(\mathbf{k})\bigr)\,\mathrm{d}\mathbf{k}/4\pi^3\), spin included.
+\end{enumerate}
+
+These rules hold provided that
+\[
+\begin{aligned}
+eEa &\ll \frac{\bigl[\varepsilon_{\text{gap}}(\mathbf{k})\bigr]^2}{\varepsilon_F},\\[1mm]
+\hbar\omega_c &\ll \frac{\bigl[\varepsilon_{\text{gap}}(\mathbf{k})\bigr]^2}{\varepsilon_F},\\[1mm]
+\hbar\omega &\ll \varepsilon_{\text{gap}},\\[1mm]
+\lambda &\gg a,
+\end{aligned}
+\]
+where \(a\) is the lattice constant, \(\varepsilon_{\text{gap}}\) the energy gap between
+bands, \(\omega_c=eH/mc\) the cyclotron frequency (Sec.~\ref{sec:hall-eff}, \emph{Hall effect}), and 
+\(\omega\), \(\lambda\) the frequency and wavelength of the applied fields.
+The first two conditions prevent interband tunneling (electric and magnetic
+breakdown), the third excludes interband absorption, and the last one is the
+condition \(\Delta R\ll\lambda\) discussed for the wave packet.
+
+\subsection{Effective mass}\label{sec:effmass}
+Differentiating in time the average velocity of a Bloch electron,
+\(\langle\mathbf{v}\rangle=\hbar^{-1}\nabla_{\mathbf{k}}\varepsilon_n(\mathbf{k})\)
+(an exact result for Bloch states, derived in Appendix~\ref{app:bloch-velocity}),
+we obtain
+\[
+\frac{\d v_i}{\d t}
+=\frac{1}{\hbar}\sum_j\frac{\partial^2\varepsilon_n}{\partial k_i\,\partial k_j}\,\dot{k}_j
+=\sum_j\left[\frac{1}{\hbar^2}\frac{\partial^2\varepsilon_n}{\partial k_i\,\partial k_j}\right]
+\bigl(\hbar\dot{k}_j\bigr).
+\]
+Since \(\hbar\dot{\mathbf{k}}=\mathbf{F}\) is the external force, this reads
+\[
+a_i=\sum_j\,(m^{-1})_{ij}\,F_j,
+\qquad
+(m^{-1})_{ij}=\frac{1}{\hbar^2}\frac{\partial^2\varepsilon_n(\mathbf{k})}{\partial k_i\,\partial k_j},
+\]
+so the electron responds to the external force as a particle with an \emph{effective mass tensor} \(m\), 
+the matrix inverse of \(m^{-1}\), which depends on \(\mathbf{k}\) and on the band. 
+For the free electron, \((m^{-1})_{ij}=\delta_{ij}/m\) and one recovers \(\mathbf{a}=\mathbf{F}/m\). 
+In general \(\mathbf{a}\) and \(\mathbf{F}\) are not parallel, so \(\mathbf{F}=m\mathbf{a}\) must not be read 
+as Newton's law with a scalar mass.
+
+The effective mass encodes the effect of the periodic lattice on the electron.
+Its sign is determined by the curvature of \(\varepsilon_n(\mathbf{k})\): it is positive near a band minimum 
+and negative near a band maximum. 
+A very flat band (small second derivatives) corresponds to a large effective mass, i.e.\ to a
+heavy, slow electron. For a parabolic band, \(\varepsilon_n=\hbar^2k^2/2m^*\), the tensor reduces to the 
+scalar \(m^*\), the mass used in the Drude result of the next section.
+% ---
+\begin{lecturebox}
+    Lezione 7 - 27 Ottobre 2026
+\end{lecturebox}
+
+\section{Electrical Conductivity: from Drude to Boltzmann}
+Bloch electrons in a perfect crystal would accelerate indefinitely: a finite conductivity requires collisions. 
+We now use the semiclassical model to describe the response of the electrons to a static electric field in 
+the presence of scattering, to recover the Drude result, and to give a precise meaning to the quantities 
+appearing in it.
+
+\subsection{The Drude result} 
+In the Drude model (Sec.~\ref{sec:drude-DC-cond}, \emph{DC electrical conductivity}) the collisions act as a friction term, 
+\(\d\mathbf{p}/\d t=-\mathbf{p}/\tau+\mathbf{f}\), and in a static field \(\mathbf{f}=-e\mathbf{E}\) the steady 
+state gives
+\[
+\mathbf{j}=\sigma_0\mathbf{E},
+\qquad
+\sigma_0=\frac{ne^2\tau}{m}.
+\]
+There, \(\tau\) is simply postulated, and \(n\) and \(m\) are those of free electrons.
+The semiclassical model allows us to recover this result and to clarify what \(\tau\), \(n\) and \(m\) actually 
+represent in a real solid.
+
+\subsection{The Boltzmann equation}\label{sec:bz-equation}
+Let \(f(\mathbf{r},\mathbf{k},t)\) be the distribution function, defined so that 
+\(f\,\d\mathbf{r}\,\d\mathbf{k}/4\pi^3\) is the number of electrons at time \(t\) in the volume element 
+\(\d\mathbf{r}\,\d\mathbf{k}\) of phase space around \((\mathbf{r},\mathbf{k})\) (spin included). 
+At thermodynamic equilibrium it is the Fermi--Dirac distribution \(f_0(\mathbf{k})=f\bigl(\varepsilon(\mathbf{k})\bigr)\).
+Out of equilibrium, an electron in the state \((\mathbf{r},\mathbf{k})\) of band \(n\) moves according to
+the semiclassical equations of motion,
+\[
+\d\mathbf{r}=\mathbf{v}\,\d t,\qquad
+\d\mathbf{k}=\frac{\mathbf{F}}{\hbar}\,\d t,
+\qquad
+\mathbf{v}=\frac{1}{\hbar}\frac{\partial\varepsilon(\mathbf{k})}{\partial\mathbf{k}},
+\]
+where \(\mathbf{F}\) is the external force. In the absence of collisions each electron follows
+its own trajectory in phase space. \emph{Liouville's theorem} states that these equations preserve
+phase-space volumes: a region of states is deformed by the motion, but its volume, and hence
+the number of states it contains, does not change. Since \(f\) is the occupation of each
+state, it is then simply carried along the trajectories, and \(f\) is constant along them.
+Collisions are a different process: they do not deform a region, but make an electron jump
+from \(\mathbf{k}\) to \(\mathbf{k}'\) at the same position. They change who occupies the
+states, that is the value of \(f\), not the volume of the regions. We therefore write
+(Fig.~\ref{fig:phase-space})
+\[
+f\Bigl(\mathbf{r}+\mathbf{v}\,\d t,\ \mathbf{k}+\frac{\mathbf{F}}{\hbar}\,\d t,\ t+\d t\Bigr)
+=f(\mathbf{r},\mathbf{k},t)+\left[\frac{\partial f}{\partial t}\right]_{\text{coll}}\d t .
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/5-Semiclassic-Electron-Dynamics/phase_space.png}
+    \caption{Evolution of a phase-space volume element: under the semiclassical
+    equations of motion the element around \((\mathbf{r},\mathbf{k})\) is carried to
+    the one around \((\mathbf{r}+\d\mathbf{r},\mathbf{k}+\d\mathbf{k})\), while collisions
+    bring electrons into and out of it.}
+    \label{fig:phase-space}
+\end{figure}
+Expanding the left-hand side to first order in \(\d t\) we obtain the
+\emph{Boltzmann equation}
+\[\boxed{
+\frac{\partial f}{\partial t}+\mathbf{v}\cdot\frac{\partial f}{\partial\mathbf{r}}
++\frac{\mathbf{F}}{\hbar}\cdot\frac{\partial f}{\partial\mathbf{k}}
+=\left[\frac{\partial f}{\partial t}\right]_{\text{coll}} }
+\]
+The left-hand side describes the drift of the electrons under the action of the field;
+the right-hand side, the collision term, will be derived in the next section.
+
+\paragraph{Relaxation time approximation.}
+For small deviations from equilibrium, the collision term is written as
+\[
+\left[\frac{\partial f}{\partial t}\right]_{\text{coll}}=-\frac{f(\mathbf{k})-f_0(\mathbf{k})}{\tau(\mathbf{k})},
+\]
+where \(\tau(\mathbf{k})\) is the \emph{relaxation time}; its microscopic meaning is
+discussed in Section~\ref{sec:scattering}. The Boltzmann equation becomes
+\[
+\frac{\partial f}{\partial t}+\mathbf{v}\cdot\frac{\partial f}{\partial\mathbf{r}}
++\frac{1}{\hbar}\frac{\partial f}{\partial\mathbf{k}}\cdot\mathbf{F}
+=-\frac{f-f_0}{\tau}.
+\]
+The meaning of \(\tau\) is clear in the simplest case: if the system is uniform
+(\(\partial f/\partial\mathbf{r}=0\)) and the force is switched off at \(t=0\), the equation
+reduces to \(\partial f/\partial t=-(f-f_0)/\tau\), with solution
+\[
+f(\mathbf{k},t)=f_0(\mathbf{k})+\bigl[f(\mathbf{k},0)-f_0(\mathbf{k})\bigr]e^{-t/\tau}.
+\]
+The distribution thus relaxes exponentially to equilibrium with characteristic time \(\tau\).
+
+\subsection{Steady state in a static field}
+Consider a uniform system (\(\partial f/\partial\mathbf{r}=0\)) in a static, uniform field, so 
+that \(\partial f/\partial t=0\) and \(\mathbf{F}=-e\mathbf{E}\). 
+Writing \(f=f_0+f_1\), where \(f_1\) is the deviation induced by the field, the Boltzmann equation in the 
+relaxation time approximation reads
+\[
+\frac{1}{\hbar}\frac{\partial f}{\partial\mathbf{k}}\cdot(-e\mathbf{E})=-\frac{f_1}{\tau}.
+\]
+The right-hand side is proportional to \(f_1\), while the left-hand side already contains a factor \(E\): 
+hence \(f_1=O(E)\). Splitting the left-hand side,
+\[
+\frac{1}{\hbar}\frac{\partial f}{\partial\mathbf{k}}\cdot(-e\mathbf{E})
+=\frac{1}{\hbar}\frac{\partial f_0}{\partial\mathbf{k}}\cdot(-e\mathbf{E})
++\underbrace{\frac{1}{\hbar}\frac{\partial f_1}{\partial\mathbf{k}}\cdot(-e\mathbf{E})}_{O(E^2)},
+\]
+the second term is of second order and is neglected: this is the \emph{linear response}. 
+Note that \(f\) is replaced by \(f_0\) only in the field term, not on the right-hand side,
+otherwise no current would flow. We obtain
+\[
+f_1(\mathbf{k})=\frac{e\tau}{\hbar}\frac{\partial f_0}{\partial\mathbf{k}}\cdot\mathbf{E},
+\qquad
+f(\mathbf{k}) = f_0(\mathbf{k})+ \frac{e\tau}{\hbar}\frac{\partial f_0}{\partial\mathbf{k}}\cdot\mathbf{E}\;\approx\; f_0\!\left(\mathbf{k}+\frac{e\tau}{\hbar}\mathbf{E}\right),
+\]
+where the last form is the first-order Taylor expansion, valid for \(e\tau|\mathbf{E}|\ll\hbar k_F\). 
+The distribution is the equilibrium one \emph{shifted rigidly} by \(-e\tau\mathbf{E}/\hbar\): the Fermi sphere 
+is displaced (Fig.~\ref{fig:fermi-shift}), and the collisions that restore equilibrium balance the drift
+induced by the field.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/5-Semiclassic-Electron-Dynamics/fermi_spheres_shift.png}
+    \caption{Equilibrium distribution \(f_0(\mathbf{k})\) and distribution \(f(\mathbf{k})\) in a
+    static field \(\mathbf{E}\): the Fermi sphere is rigidly displaced by \(-e\tau\mathbf{E}/\hbar\).}
+    \label{fig:fermi-shift}
+\end{figure}
+Since \(f_0\) depends on \(\mathbf{k}\) only through \(\varepsilon(\mathbf{k})\), considering the chain rule
+\[
+\frac{\partial f_0}{\partial\mathbf{k}} = \frac{\partial f_0}{\partial\varepsilon} \cdot \frac{\partial\varepsilon}{\partial\mathbf{k}} = \hbar\,\mathbf{v}\,\frac{\partial f_0}{\partial\varepsilon}
+\qquad\text{ and }\quad
+f_1(\mathbf{k})=e\tau\,\frac{\partial f_0}{\partial\varepsilon}\,\mathbf{v}(\mathbf{k})\cdot\mathbf{E}.
+\]
+
+\subsection{Conductivity and the Drude result}
+The current density is
+\[
+\mathbf{J}=2\int\frac{\d\mathbf{k}}{(2\pi)^3}\,(-e)\,\mathbf{v}(\mathbf{k})\,f(\mathbf{k})
+=\frac{-e}{4\pi^3}\int\d\mathbf{k}\,\mathbf{v}(\mathbf{k})\,f(\mathbf{k}),
+\]
+where the factor \(2\) accounts for spin. Inserting \(f=f_0+f_1\), the term with \(f_0\) vanishes by symmetry\footnote{\(f_0\) 
+depends on \(\mathbf{k}\) only through \(\varepsilon(\mathbf{k})\), which is even, while 
+\(\mathbf{v}=\hbar^{-1}\nabla_{\mathbf{k}}\varepsilon\) is odd, so the integrand is odd}, 
+so only \(f_1\) contributes:
+\[
+\mathbf{J}=\frac{e^2}{4\pi^3}\int\d\mathbf{k}\;\tau\left(-\frac{\partial f_0}{\partial\varepsilon}\right)
+\mathbf{v}(\mathbf{k})\,\bigl[\mathbf{v}(\mathbf{k})\cdot\mathbf{E}\bigr].
+\]
+Writing it in components, with \(\alpha,\beta=x,y,z\) Cartesian indices and
+\(\mathbf{v}\cdot\mathbf{E}=\sum_\beta v_\beta E_\beta\),
+\[
+J_\alpha=\sum_\beta\sigma_{\alpha\beta}E_\beta,
+\qquad
+\sigma_{\alpha\beta}=\frac{e^2}{4\pi^3}\int\d\mathbf{k}\;\tau\left(-\frac{\partial f_0}{\partial\varepsilon}\right)
+v_\alpha(\mathbf{k})\,v_\beta(\mathbf{k}),
+\]
+where \(\sigma_{\alpha\beta}\) is the conductivity tensor: in an anisotropic crystal
+the current is not in general parallel to \(\mathbf{E}\).
+
+If \(\varepsilon\) and \(\tau\) depend only on \(|\mathbf{k}|\), the material is isotropic:
+the conductivity tensor is diagonal, \(\sigma_{\alpha\beta}=\sigma_0\,\delta_{\alpha\beta}\),
+and the current is parallel to \(\mathbf{E}\). Calling \(\hat{\mathbf{e}}=\mathbf{E}/|\mathbf{E}|\),
+\[
+\sigma_0=\frac{e^2}{4\pi^3}\int\d\mathbf{k}\;\tau\left(-\frac{\partial f_0}{\partial\varepsilon}\right)
+\bigl(\hat{\mathbf{e}}\cdot\mathbf{v}\bigr)^2 .
+\]
+Since all the other factors in the integrand depend only on \(|\mathbf{k}|\), the integral over
+the directions of \(\mathbf{k}\) can be done separately\footnote{
+The material is isotropic, so the field can be aligned with \(x\), and 
+\((\hat{\mathbf{e}}\cdot\mathbf{v})^2=v_x^2\). The three components weigh equally in the angular average, 
+\(\langle v_x^2\rangle=\langle v_y^2\rangle=\langle v_z^2\rangle\), and since \(v_x^2+v_y^2+v_z^2=v^2\), 
+each of them equals \(v^2/3\). 
+Alternatively, \((\hat{\mathbf{e}}\cdot\mathbf{v})^2=v^2\cos^2\theta\), with \(\theta\) the angle between 
+\(\mathbf{v}\) and the field, and \(\langle\cos^2\theta\rangle=1/3\) on angular average.}
+and \((\hat{\mathbf{e}}\cdot\mathbf{v})^2\to v^2/3\).
+At low temperature \(-\partial f_0/\partial\varepsilon\) is sharply peaked at
+the Fermi energy, and since the derivative of a step function is a delta function, inside the integral it can 
+be replaced by \(\delta(\varepsilon(\mathbf{k})-\varepsilon_F)\), so that
+\[
+\sigma_0=\frac{e^2}{12\pi^3}\int\d\mathbf{k}\;\tau\,v^2\,\delta\bigl(\varepsilon(\mathbf{k})-\varepsilon_F\bigr).
+\]
+The \(\delta\)-function turns the volume integral into a surface integral on the Fermi surface \(S_F\),
+\(\int\d\mathbf{k}\,\delta(\varepsilon-\varepsilon_F)(\dots)=\int_{S_F}\frac{\d S}{|\nabla_{\mathbf{k}}\varepsilon|}(\dots)\)
+(recalling Sec.~\ref{sec:dos}, \emph{Density of states}), and with \(\nabla_{\mathbf{k}}\varepsilon=\hbar\mathbf{v}\),
+\[
+\sigma_0=\frac{e^2}{12\pi^3\hbar}\int_{S_F}\tau\,v\,\d S .
+\]
+\textbf{Only the electrons at (or near) the Fermi surface} can change their state 
+under perturbations and \textbf{are relevant in the transport phenomena}.
+
+Drude's result is recovered for a parabolic band, \(\varepsilon=\hbar^2k^2/2m^*\), with a spherical 
+Fermi surface and \(\tau\) uniform on it, \(\tau=\tau_F\). 
+Then \(v_F=\hbar k_F/m^*\), \(\int_{S_F}\d S=4\pi k_F^2\), and \(k_F^3=3\pi^2n\) 
+(Sec.~\ref{sec:egas-filling}, \emph{Filling of the states}), so that 
+\[
+\sigma_0=\frac{e^2}{12\pi^3\hbar}\,\tau_F\,v_F\,4\pi k_F^2
+=\frac{e^2\tau_F}{3\pi^2 m^*}\,k_F^3
+=\frac{ne^2}{m^*}\,\tau_F .
+\]
+This is Drude's formula, with the free-electron mass replaced by the effective mass
+\(m^*\) and \(\tau\) by the relaxation time \(\tau_F\) of the electrons at the Fermi surface.
+% ADD: magnetoresistenza: Drude la prevede indipendente da H (cap. "Drude-Sommerfeld"),
+% nei metalli reali no (Boltzmann con campo magnetico, capitolo "Band structure of metals")
+
+\section{Scattering Processes}\label{sec:scattering}
+The scattering mechanisms (impurities, lattice vibrations and defects) that prevent the 
+observation of Bloch oscillations are also the origin of resistivity.
+We now give a microscopic meaning to the collision term and to \(\tau\). 
+The electrons are treated as independent: electron--electron interactions are neglected, assuming that their 
+average effect is already contained in the periodic potential (mean-field level).
+% ADD: scattering elettrone-fonone, capitolo "Phonons", qualora ci dovesse essere.
+
+\subsection{Scattering probability and collision term}
+Let \(W_{\mathbf{k},\mathbf{k}'}\) be the transition probability per unit time from \(\mathbf{k}\) to \(\mathbf{k}'\). 
+The probability that, in a time \(\d t\), an electron of wave vector \(\mathbf{k}\) is scattered into the 
+levels (of the same spin) in \(\d\mathbf{k}'\) around \(\mathbf{k}'\), assuming they are all empty, is
+\[
+\frac{W_{\mathbf{k},\mathbf{k}'}\,\d t\,\d\mathbf{k}'}{(2\pi)^3}.
+\]
+
+\begin{lecturebox}
+    Lezione 8 - 29 Ottobre 2026
+\end{lecturebox}
+
+Because of the exclusion principle the final level must be empty, which occurs with probability \(1-f(\mathbf{k}')\). 
+The total scattering probability per unit time of an electron in \(\mathbf{k}\) is then
+\[
+\frac{1}{\tau(\mathbf{k})}=\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'}\bigl[1-f(\mathbf{k}')\bigr],
+\]
+and the rate at which \(\mathbf{k}\) loses electrons is
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{out}}
+=-\frac{f(\mathbf{k})}{\tau(\mathbf{k})}
+=-f(\mathbf{k})\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'}\bigl[1-f(\mathbf{k}')\bigr].
+\]
+The minus sign expresses that scattering out of \(\mathbf{k}\) decreases its occupation.
+Conversely, electrons scattered into \(\mathbf{k}\) from occupied levels \(\mathbf{k}'\), into an
+empty \(\mathbf{k}\), give
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{in}}
+=\bigl[1-f(\mathbf{k})\bigr]\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k}',\mathbf{k}}\,f(\mathbf{k}'),
+\]
+so that the collision term is
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{coll}}
+=-\int\frac{\d\mathbf{k}'}{(2\pi)^3}\Bigl\{W_{\mathbf{k},\mathbf{k}'}\,f(\mathbf{k})\bigl[1-f(\mathbf{k}')\bigr]
+-W_{\mathbf{k}',\mathbf{k}}\,f(\mathbf{k}')\bigl[1-f(\mathbf{k})\bigr]\Bigr\}.
+\]
+
+\subsection{Relaxation time approximation}
+The collision term derived above is complicated: it depends on \(f\) at all the
+wave vectors \(\mathbf{k}'\), through integrals with the Pauli factors.
+The \emph{relaxation time approximation} replaces it with a simple phenomenological model:
+the collisions drive the distribution towards its equilibrium value \(f_0\), at a rate \(1/\tau\).
+
+The two contributions are treated differently. 
+The loss term depends only on \(f(\mathbf{k})\): each electron in \(\mathbf{k}\) has a probability 
+\(\d t/\tau(\mathbf{k})\) of colliding in a time \(\d t\), so
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{out}}=-\frac{f(\mathbf{k})}{\tau(\mathbf{k})},
+\]
+which is just the definition of \(\tau\). 
+The gain term, instead, contains the distribution of all the other levels, and this is where the 
+approximation enters: one assumes that the electrons emerging from a collision carry no memory of the state 
+of the system, and are distributed as at equilibrium,
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{in}}=\frac{f_0(\mathbf{k})}{\tau(\mathbf{k})}.
+\]
+Summing the two contributions,
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{coll}}
+=-\frac{f(\mathbf{k})-f_0(\mathbf{k})}{\tau(\mathbf{k})},
+\]
+which is the form used in the Boltzmann equation. Now the collision term no longer depends on
+the distribution function through integrals: \(\tau(\mathbf{k})\) is a parameter of the model.
+
+This form has the expected physical properties. If \(f=f_0\), gain and loss balance exactly
+and the distribution does not change: equilibrium is stationary. If \(f\neq f_0\), there is a
+restoring term proportional to the deviation \(f-f_0\), which therefore decays as
+\(e^{-t/\tau}\): \(\tau\) is the time the system takes to return to equilibrium. 
+It is the same structure as in the Drude model, \(\d\mathbf{p}/\d t=-\mathbf{p}/\tau+\mathbf{f}\), where the
+collisions bring the average momentum to zero, i.e.\ to its equilibrium value.
+
+The approximation is phenomenological: it does not follow from the microscopic \(W\) in general. 
+For elastic scattering it can be justified, as shown in Appendix~\ref{app:rta}.
+
+\subsection{Impurity scattering}
+For scattering by static impurities the transition probability is obtained from Fermi's golden
+rule (first-order time-dependent perturbation theory):
+\[
+W_{\mathbf{k},\mathbf{k}'}=\frac{2\pi}{\hbar}\,n_i\,\delta\bigl(\varepsilon(\mathbf{k})-\varepsilon(\mathbf{k}')\bigr)
+\,\bigl|\langle\mathbf{k}|U|\mathbf{k}'\rangle\bigr|^2,
+\qquad
+\langle\mathbf{k}|U|\mathbf{k}'\rangle=\int\d\mathbf{r}\,\psi^*_{n\mathbf{k}}(\mathbf{r})\,U(\mathbf{r})\,\psi_{n\mathbf{k}'}(\mathbf{r}),
+\]
+where \(n_i\) is the density of impurities (dilute and uncorrelated, so that they scatter
+independently and their contributions add), \(U\) is the potential of a single impurity,
+which breaks the periodicity of the crystal potential, and the \(\delta\)-function enforces
+energy conservation. This expression has three properties:
+\begin{enumerate}
+    \item the scattering is explicitly elastic;
+    \item \(W_{\mathbf{k},\mathbf{k}'}\) is independent of the electronic distribution function;
+    \item it is symmetric, \(W_{\mathbf{k},\mathbf{k}'}=W_{\mathbf{k}',\mathbf{k}}\), because
+    \(|\langle\mathbf{k}|U|\mathbf{k}'\rangle|^2\) is.
+\end{enumerate}
+With the symmetry of \(W\), the terms quadratic in \(f\) in the collision term cancel: the
+exclusion principle hinders the transition \(\mathbf{k}\to\mathbf{k}'\) and its reverse in the
+same way. We are left with an expression linear in \(f\),
+\[
+\left(\frac{\d f(\mathbf{k})}{\d t}\right)_{\text{coll}}
+=-\int\frac{\d\mathbf{k}'}{(2\pi)^3}\,W_{\mathbf{k},\mathbf{k}'}\bigl[f(\mathbf{k})-f(\mathbf{k}')\bigr],
+\]
+in which the Pauli factors no longer appear.
+
+\subsection{Matthiessen's rule}
+If several independent mechanisms act, the transition probabilities add,
+\(W=W^{(1)}+W^{(2)}\), and so do the scattering rates:
+\[
+\frac{1}{\tau}=\frac{1}{\tau^{(1)}}+\frac{1}{\tau^{(2)}} .
+\]
+Using the Drude resistivity \(\rho=m/ne^2\tau\) (Sec.~\ref{sec:drude-DC-cond}, \emph{DC electrical conductivity}) 
+this gives
+\[
+\rho=\frac{m}{ne^2}\frac{1}{\tau^{(1)}}+\frac{m}{ne^2}\frac{1}{\tau^{(2)}}=\rho^{(1)}+\rho^{(2)},
+\]
+i.e.\ the resistivities due to independent mechanisms add up (\emph{Matthiessen's rule}).
+This is exact if \(\tau\) does not depend on \(\mathbf{k}\). If \(\tau\) depends on \(\mathbf{k}\),
+in general one finds only the inequality
+\[
+\rho\ \ge\ \rho^{(1)}+\rho^{(2)},
+\]
+so Matthiessen's rule gives a lower bound to the total resistivity.
+
+\begin{italbox}
+    Dopo Matthiessen, in lezione 8 passa a parlare del modello di Drude con maggior dettaglio, vedi capitolo iniziale.
+    Dopo Drude, procede con Gas elettroni liberi (Sommerfeld), e calore specifico. Drude non è argomento di esame, 
+    gas e calore specifico sì. 
+    Infine, in lezione 9 torna a parlare di lacune come segue.
+\end{italbox}
+
+\section{Filled Bands and Holes}
+
+\subsection{Filled bands} 
+Conduction in a solid is due only to the electrons in partially filled bands. 
+A completely filled band, in fact, cannot be modified by the motion between collisions. 
+By Liouville's theorem (Sec.~\ref{sec:bz-equation}, \emph{The Boltzmann equation}) the semiclassical motion carries a region 
+\(\Omega_t\) of phase space into a region \(\Omega_{t'}\) of the same volume (Fig.~\ref{fig:liouville}), 
+so the set of states is only moved around, never created or destroyed. 
+In a filled band all the states are occupied and, since \(\mathbf{k}\) is defined modulo a reciprocal lattice 
+vector, a state leaving the Brillouin zone re-enters from the opposite side: the band is mapped onto itself, and 
+remains filled\footnote{
+Collisions do not change a filled band either: every final state is already occupied within the band, so by the 
+exclusion principle no electron can be scattered, and \(\bigl(\d f/\d t\bigr)_{\text{coll}}=0\).
+}. This holds even for fields depending on position and time. 
+The semiclassical motion between collisions cannot alter the configuration of a filled band.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{images/5-Semiclassic-Electron-Dynamics/liouville_tube.png}
+    \caption{Liouville's theorem: the region \(\Omega_t\) of phase space is taken by the
+    semiclassical motion into a region \(\Omega_{t'}\) of the same volume.}
+    \label{fig:liouville}
+\end{figure}
+
+The same conclusion follows from the currents. For a filled band, the charge current density and the energy 
+current density are 
+\[
+\mathbf{J}=\int_{\text{BZ}}\frac{\d\mathbf{k}}{4\pi^3}\,(-e)\,\mathbf{v}_n(\mathbf{k})
+=\frac{-e}{4\pi^3\hbar}\int_{\text{BZ}}\nabla_{\mathbf{k}}\varepsilon_n\,\d\mathbf{k},
+\qquad
+\mathbf{U}=\int_{\text{BZ}}\frac{\d\mathbf{k}}{4\pi^3}\,\varepsilon_n(\mathbf{k})\,\mathbf{v}_n(\mathbf{k})
+=\frac{1}{8\pi^3\hbar}\int_{\text{BZ}}\nabla_{\mathbf{k}}\varepsilon_n^2\,\d\mathbf{k},
+\]
+and both vanish, being integrals of the gradient of a function periodic in the reciprocal lattice over a period 
+cell. Electrons with opposite velocities give equal and opposite contributions. Only partially filled bands 
+conduct: a solid with all bands either full or empty is an insulator. 
+
+\subsection{Holes in the valence band}
+A band that is almost full is conveniently described in terms of its empty levels. 
+Since for a filled band \(\mathbf{J}=0\), splitting the integral over the zone into occupied and unoccupied levels gives
+\[
+0=\int_{\text{zone}}\frac{\d\mathbf{k}}{4\pi^3}\,\mathbf{v}(\mathbf{k})
+=\int_{\text{occ}}\frac{\d\mathbf{k}}{4\pi^3}\,\mathbf{v}(\mathbf{k})
++\int_{\text{unocc}}\frac{\d\mathbf{k}}{4\pi^3}\,\mathbf{v}(\mathbf{k}),
+\]
+so that the current of a band with a set of occupied levels is
+\[
+\mathbf{j}=(-e)\int_{\text{occ}}\frac{\d\mathbf{k}}{4\pi^3}\,\mathbf{v}(\mathbf{k})
+=(+e)\int_{\text{unocc}}\frac{\d\mathbf{k}}{4\pi^3}\,\mathbf{v}(\mathbf{k}).
+\]
+The current produced by occupying a set of levels with electrons is therefore the same that would be produced if 
+(a) those levels were unoccupied, and (b) all the other levels of the band were occupied by particles of charge \(+e\). 
+The empty levels, called \emph{holes}, behave as positive charges. 
+
+Consider then a valence band (VB) completely filled and a conduction band (CB) empty, with the zero of energy at the 
+top of the VB (Fig.~\ref{fig:holes-vb-a}). A photon with \(\hbar\omega>E_g\) can promote an electron from the VB to the CB,
+\[
+e(\text{VB})+\text{photon}\,(\hbar\omega>E_g)\ \longrightarrow\ e(\text{CB})+h(\text{VB}),
+\]
+leaving a \emph{hole} in the VB. The hole is not a particle but a quasiparticle: it describes in a compact way 
+the collective behavior of all the electrons that remain in the band, with its own wave vector, energy, velocity 
+and effective mass.
+\begin{figure}[H] 
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/5-Semiclassic-Electron-Dynamics/holes_vb_a.png}
+        \caption{Electron picture: electron I is promoted from the VB to the CB, leaving an unpaired electron II in the VB.}
+        \label{fig:holes-vb-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/5-Semiclassic-Electron-Dynamics/holes_vb_b.png}
+        \caption{Hole picture: the same state described by a hole in the VB, with energy axis \(E_h=-E_e\).} 
+        \label{fig:holes-vb-b}
+    \end{subfigure}
+    \caption{Photon absorption across the gap, in the electron picture (a) and in the hole picture (b).} 
+    \label{fig:holes-vb}
+\end{figure}
+The following states are involved: (1) the excited electron I in the CB, (2) the same electron when it was in the VB, 
+(3) the ``extra'' unpaired electron II left in the VB, (4) the hole.
+
+In the following, \(\mathbf{k}_e\), \(E_e\), \(\mathbf{v}_e\) and \(m_e^*\) are the wave vector, energy, velocity and 
+effective mass of the electron that has been removed from the VB, that is, the properties of the \emph{state} 
+\(\mathbf{k}_e\) of the valence band (they are defined also when the state is empty). 
+The quantities \(\mathbf{k}_h\), \(E_h\), \(\mathbf{v}_h\) and \(m_h^*\) are those attributed to the hole.
+
+\paragraph{Wave vector.} In the filled band all levels are occupied, so 
+\(\mathbf{k}_{\text{band}}=\sum_i\mathbf{k}_i=0\): the states \(\mathbf{k}\) and \(-\mathbf{k}\) appear in pairs. 
+Removing an electron with wave vector \(\mathbf{k}_e\), the electron at \(-\mathbf{k}_e\) is left without a partner, 
+and the total wave vector of the band becomes \(-\mathbf{k}_e\). This is the wave vector attributed to the hole,
+\[
+\mathbf{k}_h=-\mathbf{k}_e .
+\]
+
+\paragraph{Energy.} We set the zero of energy at the top of the VB, so that the electrons of the filled band have 
+\(E_e(\text{VB})<0\). In the absorption, the photon energy \(\hbar\omega\) is shared between two parts of the system: 
+one promotes the electron to the CB, the other is the energy needed to create the hole in the sea of the 
+remaining valence electrons. Indeed, removing an electron of energy \(E_e(\text{VB})<0\) leaves the system with an
+energy larger by \(-E_e(\text{VB})\), which is the energy attributed to the hole,
+\[
+E_h(\text{VB})=-E_e(\text{VB})>0 ,
+\qquad
+\hbar\omega=E_e(\text{CB})+E_h(\text{VB}).
+\]
+The deeper the removed electron lies in the band, the larger \(E_h\): the hole has the lowest energy at the top of 
+the VB, where \(E_e=0\). In this sense the hole behaves like an air bubble in water: electrons tend to sink towards 
+the bottom of the band (lowest energy), which pushes the vacancy up towards the top of the valence band.
+
+\paragraph{Velocity and mass.} The hole is described by its own band, \(E_h\) as a function of its own wave 
+vector \(\mathbf{k}_h\), while \(E_e\) is a function of \(\mathbf{k}_e\). The two are related by
+\[
+E_h(\mathbf{k}_h)=-E_e(\mathbf{k}_e),
+\qquad
+\mathbf{k}_e=-\mathbf{k}_h .
+\]
+We apply to the hole the usual definitions of velocity and mass, differentiating with respect to 
+\(\mathbf{k}_h\). Let \(\mathbf{v}_e=\hbar^{-1}\partial E_e/\partial\mathbf{k}_e\) be the velocity an electron would 
+have in the state \(\mathbf{k}_e\). By the chain rule, with \(\partial\mathbf{k}_e/\partial\mathbf{k}_h=-1\),
+\[
+\mathbf{v}_h=\frac{1}{\hbar}\frac{\partial E_h}{\partial\mathbf{k}_h}
+=-\frac{1}{\hbar}\frac{\partial E_e}{\partial\mathbf{k}_e}\,\frac{\partial\mathbf{k}_e}{\partial\mathbf{k}_h}
+=-\frac{1}{\hbar}\frac{\partial E_e}{\partial\mathbf{k}_e}\,(-1)
+=\mathbf{v}_e ,
+\]
+so the minus sign of the definition of \(E_h\) is compensated by the one coming from the chain rule.
+
+For the mass we differentiate twice: the chain rule now contributes \((-1)^2=+1\), and only the minus
+sign of the definition of \(E_h\) survives,
+\[
+\frac{1}{m_h^*}=\frac{1}{\hbar^2}\frac{\partial^2E_h}{\partial k_{h,i}\,\partial k_{h,j}}
+=-\frac{1}{\hbar^2}\frac{\partial^2E_e}{\partial k_{e,i}\,\partial k_{e,j}}
+\quad\Longrightarrow\quad m_h^*=-m_e^* .
+\]
+The result \(\mathbf{v}_h=\mathbf{v}_e\) has a simple meaning: in the filled band the velocities of all the 
+electrons sum to zero, so after removing the electron in \(\mathbf{k}_e\) the remaining ones have total velocity 
+\(-\mathbf{v}_e\), and their current is \((-e)(-\mathbf{v}_e)=(+e)\,\mathbf{v}_e\), as if a positive charge moved 
+with velocity \(\mathbf{v}_e\). Near the top of the VB the electron mass is negative 
+(Sec.~\ref{sec:effmass}, \emph{Effective mass}), so \(m_h^*>0\): the hole behaves as a particle with a normal, 
+positive mass. Table~\ref{tab:electrons-holes} collects the properties of the four states.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.5}
+    \newcolumntype{C}{>{\centering\arraybackslash}X}
+    \newcolumntype{Z}{>{\centering\arraybackslash}p{3.3cm}}
+    \begin{tabularx}{\textwidth}{l C C C Z}
+        \hline
+         & \makecell{Electron I\\ originally in VB}
+         & \makecell{Electron I\\ in CB}
+         & \makecell{``Extra''\\ electron II\\ in VB}
+         & \makecell{Hole\\ in VB} \\
+        \hline
+        \makecell[l]{Wave\\ vector}
+            & \(\mathbf{k}_e\) & \(\mathbf{k}_e\) & \(-\mathbf{k}_e\) & \(\mathbf{k}_h=-\mathbf{k}_e\) \\
+        Energy
+            & \(E_e(\text{VB})<0\) & \(E_e(\text{CB})>0\) & \(E_e(\text{VB})<0\) & \(E_h(\text{VB})=-E_e(\text{VB})>0\) \\
+        Velocity
+            & \(\mathbf{v}_e(\text{VB})\) & \(\mathbf{v}_e(\text{CB})\) & \(-\mathbf{v}_e(\text{VB})\) & \(\mathbf{v}_h=\mathbf{v}_e(\text{VB})\) \\
+        \makecell[l]{Effective\\ mass}
+            & \(m_e^*(\text{VB})<0\) & \(m_e^*(\text{CB})>0\) & \(m_e^*(\text{VB})<0\) & \(m_h^*=-m_e^*(\text{VB})>0\) \\
+        Charge
+            & \(q_e=-e\) & \(q_e=-e\) & \(q_e=-e\) & \(q_h=+e\) \\
+        \hline
+    \end{tabularx}
+    \caption{Properties of electrons and holes in the process of Fig.~\ref{fig:holes-vb}.
+    The ``extra'' electron II is the unpaired electron left at \(-\mathbf{k}_e\) in the VB.}
+    \label{tab:electrons-holes}
+\end{table}
+
+\subsection{Equations of motion of holes}
+The unoccupied levels of a band evolve in time under the applied fields precisely as they would if they were 
+occupied by real 
+electrons\footnote{This follows from the semiclassical dynamics: the occupied levels are carried by the equations of
+motion of electrons of charge \(-e\), the filled band is mapped onto itself (Liouville), and
+therefore the complement, the set of empty levels, evolves with the same equations of motion,
+as if its levels were occupied by electrons of charge \(-e\).}
+of charge \(-e\) (Fig.~\ref{fig:holes-phase-space}): the empty state at \(\mathbf{k}_e\) obeys
+\[
+\hbar\dot{\mathbf{k}}_e=-e\left[\mathbf{E}+\frac{1}{c}\,\mathbf{v}_e\times\mathbf{H}\right].
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/5-Semiclassic-Electron-Dynamics/holes_phase_space.png}
+    \caption{Evolution of the occupied region of phase space between \(t=0\) and \(t\): the
+    empty levels move as if they were occupied by electrons of charge \(-e\).}
+    \label{fig:holes-phase-space}
+\end{figure}
+The hole is labelled by \(\mathbf{k}_h=-\mathbf{k}_e\), so \(\hbar\dot{\mathbf{k}}_h=-\hbar\dot{\mathbf{k}}_e\),
+and it has velocity \(\mathbf{v}_h=\mathbf{v}_e\). Substituting,
+\[
+\hbar\dot{\mathbf{k}}_h=+e\left[\mathbf{E}+\frac{1}{c}\,\mathbf{v}_h\times\mathbf{H}\right],
+\]
+that is, the hole moves as a particle of positive charge \(q_h=+e\). This agrees with the
+effective mass: for a scalar mass, the hole acceleration \(+e\mathbf{E}/m_h^*\) equals that of
+the missing electron, \(-e\mathbf{E}/m_e^*\), because \(m_h^*=-m_e^*\); both describe the
+same motion of the electrons that remain in the band.
+
+The positive charge \(+e\) found here is the same obtained from the current of a nearly
+filled band at the beginning of this section: the dynamical and the current descriptions of the hole are consistent.
+This justifies the negative sign of the Hall coefficient encountered in the measurements of certain species such
+as Be, Mg, In and Al (Sec.~\ref{sec:hall-eff}, \emph{Hall effect}).
+
+\subsection{Metals, semimetals, semiconductors and insulators}\label{sec:band-classification}
+\begin{italbox}
+    Questa classificazione è presente nelle slide ma non è stata trattata in lezione. Inserita per completezza.
+\end{italbox}
+The way bands are filled (Fig.~\ref{fig:band-classification}) classifies the solids, with
+\(\mathbf{J}=\frac{1}{4\pi^3}\int(-e)\,\mathbf{v}\,f\,\d\mathbf{k}\) determined only by the partially
+filled bands. In a \emph{metal} at least one band is partially filled. In a \emph{semimetal}
+two bands overlap slightly, so that a small number of electrons and of holes are present. In a
+\emph{semiconductor} and in an \emph{insulator} the valence band is full and the conduction band
+empty at \(T=0\), and the only difference is the size of the gap \(E_g\): conduction in semiconductors comes
+from electrons promoted to the CB and holes left in the VB. The figure also shows
+how the position of \(\varepsilon_F\) changes in \(p\)-type, intrinsic and \(n\)-type semiconductors.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/5-Semiclassic-Electron-Dynamics/band_classification.png}
+    \caption{Band filling in a metal, a semimetal, semiconductors (\(p\)-type, intrinsic,
+    \(n\)-type) and an insulator. The dashed line is the Fermi level.}
+    \label{fig:band-classification}
+\end{figure}

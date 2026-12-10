@@ -1,0 +1,541 @@
+% TODO: finale: rivedere ref, aggiungendo \emph{} con titolo di riferimento in tutti i capitoli, eccetto il 5 (da cui prendere esempio)
+\chapter{Drude--Sommerfeld Theory of Metals} 
+\begin{italbox}
+	Lezione 8: decide di passare a qui, iniziando a parlare del modello di Drude con riferimento alle slide da cui sono
+	tratte queste note. Il modello di Drude non è argomento di esame, inserito qui per completezza.
+\end{italbox}
+
+\section{The Drude Model}
+The Drude model, the first microscopic description of a metal, treats the
+conduction electrons as a classical gas. Its assumptions are:
+\begin{enumerate}
+    \item the electrons form an ideal gas, with no interaction with the ions
+    between collisions (free-electron approximation) and none among themselves
+    (independent-electron approximation);
+    \item collisions are instantaneous events, which abruptly change the electron
+    velocity; they are due to the ions (and to impurities), not to other electrons;
+    \item an electron undergoes a collision in the time interval \(\d t\) with
+    probability \(\d t/\tau\), where \(\tau\) is the \emph{relaxation time};
+    \item through collisions the electrons reach thermal equilibrium with their
+    surroundings, and just after a collision their velocity is random and
+    unrelated to the one before.
+\end{enumerate}
+The collisions are the mechanism that produces electrical resistance. The model
+describes well the qualitative features of electrical conduction, but fails on
+other properties, such as the specific heat, because it uses classical statistics.
+The Sommerfeld model, discussed in the next sections, keeps the same free and
+independent electrons and replaces the Maxwell--Boltzmann statistics with the
+Fermi--Dirac one.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/1-Sommerfeld-Metals/drude_trajectory.png}
+    \caption{Trajectory of a conduction electron in the Drude model: straight
+    segments between instantaneous collisions with the ions.}
+    \label{fig:drude-trajectory}
+\end{figure}
+
+\subsection{DC electrical conductivity}\label{sec:drude-DC-cond}
+Let \(\mathbf{p}(t)\) be the average momentum per electron. In a time \(\d t\) an
+electron does not collide with probability \(1-\d t/\tau\), and its momentum
+increases by \(\d \mathbf{p} = \mathbf{f}\,\d t\), where \(\mathbf{f}\) is the external force. After a collision the electron 
+velocity is random and uncorrelated with the previous one, so its average momentum is zero, then
+\[
+\mathbf{p}(t+\d t)=\Bigl(1-\frac{\d t}{\tau}\Bigr)\bigl[\mathbf{p}(t)+\mathbf{f}(t)\,\d t\bigr]+O(\d t^2)
+\quad\Longrightarrow\quad
+\frac{\d\mathbf{p}}{\d t}=-\frac{\mathbf{p}}{\tau}+\mathbf{f}(t).
+\]
+The collisions act as a friction term. In the steady state, \(\d\mathbf{p}/\d t=0\), the momentum gained from 
+the force between collisions is exactly lost in the collisions, so that \(\mathbf{p}=\tau\mathbf{f}\). 
+In a static electric field, \(\mathbf{f}=-e\mathbf{E}\), this gives \(\mathbf{p}=-e\tau\mathbf{E}\), and the 
+current density \(\mathbf{j}=-ne\,\mathbf{p}/m\) gives Ohm's law
+\[
+\mathbf{j}=\sigma_0\mathbf{E},
+\qquad
+\sigma_0=\frac{ne^2\tau}{m}.
+\]
+Here \(n\) is the electron density and \(m\) the electron mass. The relaxation time
+\(\tau\) is a free parameter of the model: it is a few \(10^{-14}\)~s in common metals
+at room temperature.
+
+\subsection{Hall effect}\label{sec:hall-eff}
+We now add a static magnetic field \(\mathbf{H}=H\hat{\mathbf{z}}\) perpendicular to the
+sample (Fig.~\ref{fig:hall-geometry}). The electrons are subject to two forces:
+the drift force \(-e\mathbf{E}\) and the Lorentz force \(-\tfrac{e}{c}\,\mathbf{v}\times\mathbf{H}\),
+so that
+\[
+\mathbf{f}=-e\left(\mathbf{E}+\frac{\mathbf{v}\times\mathbf{H}}{c}\right),
+\qquad
+\frac{\d\mathbf{p}}{\d t}=-e\left(\mathbf{E}+\frac{\mathbf{p}}{mc}\times\mathbf{H}\right)-\frac{\mathbf{p}}{\tau}.
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/1-Sommerfeld-Metals/hall_geometry.png}
+    \caption{Geometry of the Hall effect: a current density \(j_x\) flows in a
+    magnetic field \(\mathbf{H}\) along \(z\). The Lorentz force deflects the
+    electrons and a transverse Hall field \(E_y\) builds up.}
+    \label{fig:hall-geometry}
+\end{figure}
+Defining the \emph{cyclotron frequency}
+\[
+\omega_c=\frac{eH}{mc},
+\]
+the steady-state conditions for the components in the plane perpendicular to
+\(\mathbf{H}\) are
+\[
+0=-eE_x-\omega_cp_y-\frac{p_x}{\tau},
+\qquad
+0=-eE_y+\omega_cp_x-\frac{p_y}{\tau}.
+\]
+Expressing \(\mathbf{p}\) through the current density, \(\mathbf{p}=-m\mathbf{j}/ne\), and
+using \(\sigma_0=ne^2\tau/m\),
+\[
+\sigma_0E_x=\omega_c\tau\,j_y+j_x,
+\qquad
+\sigma_0E_y=-\omega_c\tau\,j_x+j_y .
+\]
+Two quantities characterize the response:
+\begin{itemize}
+	\item the \emph{magnetoresistance}, the resistivity along the current in the
+	field, \(\rho(H)=E_x/j_x\) (measured with \(j_y=0\), see below). In the Drude model
+	it does not depend on \(H\): \(\rho=1/\sigma_0\);
+	\item the \emph{Hall coefficient}. The sample is a wire along \(x\), so no current
+	can flow through its lateral faces: \(j_y=0\). The Lorentz force pushes the
+	electrons towards one face, where charge accumulates and builds up a transverse
+	\emph{Hall field} \(E_y\), until it cancels the Lorentz force and the electrons
+	move straight along \(x\):
+	\[
+	E_y=-\frac{\omega_c\tau}{\sigma_0}\,j_x=-\frac{H}{nec}\,j_x,
+	\qquad
+	R_H=\frac{E_y}{j_xH}=-\frac{1}{nec}.
+	\]
+\end{itemize}
+The Hall coefficient depends only on the electron density, and its sign is that of
+the carriers, so it provides a way to measure \(n\), the valence electrons density.
+Table~\ref{tab:hall} compares the measured values with the Drude prediction:
+the alkali metals follow the model reasonably well, the noble metals less so, and
+for several divalent and trivalent metals the sign of \(R_H\) is even opposite.
+This is one of the failures of the Drude model, solved only by band theory.
+\begin{table}[H] 
+    \centering
+    \begin{tabular}{lcc}
+        \hline
+        Metal & Valence & \(-1/(R_Hnec)\) \\
+        \hline
+        Li & 1 & 0.8 \\ Na & 1 & 1.2 \\ K & 1 & 1.1 \\ Rb & 1 & 1.0 \\ Cs & 1 & 0.9 \\
+        Cu & 1 & 1.5 \\ Ag & 1 & 1.3 \\ Au & 1 & 1.5 \\
+        Be & 2 & \(-0.2\) \\ Mg & 2 & \(-0.4\) \\ In & 3 & \(-0.3\) \\ Al & 3 & \(-0.3\) \\
+        \hline
+    \end{tabular}
+    \caption{Hall coefficients of selected elements, expressed as \(n_0/n\), where
+    \(n_0\) is the density for which \(R_H=-1/n_0ec\) matches the measured value
+    (limit of high fields and low temperature). Values from the course slides.}
+    \label{tab:hall}
+\end{table}
+
+\subsection{AC conductivity}
+For a time-dependent field \(\mathbf{E}(t)=\mathbf{E}(\omega)e^{-i\omega t}\) 
+with the dipole approximation\footnote{The wavelength of the field is much larger than the electron mean free 
+path, so the field is uniform over the electron path.
+Notice that the field is complex, but the physical field is the real part, and one can work with the complex 
+quantities and take the real part at the end.}, looking for the steady-state solution means
+finding a solution that is also oscillating at the frequency of the field, 
+\(\mathbf{p}(t)=\mathbf{p}(\omega)e^{-i\omega t}\)\,. 
+Then the equation of motion \(\d\mathbf{p}/\d t=-\mathbf{p}/\tau-e\mathbf{E}\) becomes algebraic and gives
+\(\mathbf{p}(\omega)=-e\tau\mathbf{E}(\omega)/(1-i\omega\tau)\), so 
+\[
+\mathbf{j}(\omega)=\sigma(\omega)\mathbf{E}(\omega),
+\qquad
+\sigma(\omega)=\frac{\sigma_0}{1-i\omega\tau}.
+\]
+The conductivity is a complex quantity: for \(\omega\tau\ll1\) it reduces to the DC
+value, while for \(\omega\tau\gg1\) it is almost purely imaginary, and the current
+is out of phase with the field because the electron inertia dominates over the
+collisions.
+
+\subsection{Optical properties}\label{sec:drude-opt-prop}
+When a light beam of frequency \(\omega\) and wave vector \(k=\omega/c\) (in vacuum) hits a material, 
+part of it is reflected, part is transmitted and absorbed, and part is scattered or re-emitted (Fig.~\ref{fig:optics-interface}). 
+Inside the medium the frequency is unchanged, while the wave vector becomes \(k'\).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/1-Sommerfeld-Metals/optics_interface.png}
+    \caption{Light incident on a medium: reflected, transmitted (and absorbed) and
+    scattered components. The wave \((k,\omega)\) in vacuum becomes \((k',\omega)\)
+    inside the medium.}
+    \label{fig:optics-interface}
+\end{figure}
+
+For a non-magnetic metal, Maxwell's equations with the current \(\mathbf{j}=\sigma(\omega)\mathbf{E}\) and a 
+plane wave \(\mathbf{E}\propto e^{i(k'z-\omega t)}\) give the dispersion relation\footnote{Remark:
+the dispersion relation is the condition that \(k\) and \(\omega\) must satisfy for the plane wave to be a solution. 
+In vacuum it reduces to \(k=\omega/c\), while in the metal the induced current makes \(\epsilon\) depend on \(\omega\), 
+hence the name \emph{dispersion}.}
+\[
+k'^2=\frac{\epsilon(\omega)\,\omega^2}{c^2}
+\qquad\text{where}\qquad
+\epsilon(\omega)=1+\frac{4\pi i\,\sigma(\omega)}{\omega}
+=1-\frac{\omega_p^2}{\omega^2+i\omega/\tau},
+\qquad
+\omega_p^2=\frac{4\pi ne^2}{m},
+\]
+is the dielectric function of the conduction electrons and \(\omega_p\) the \emph{plasma frequency}. 
+The wave vector is complex, and one introduces the complex refractive index
+\[
+k'=k\,\tilde n=\frac{\omega}{c}\,\tilde n,
+\qquad
+\tilde n=n_r+i\kappa=\sqrt{\epsilon(\omega)},
+\]
+where \(n_r\) is the refractive index and \(\kappa\) the extinction coefficient. 
+Inserting \(k'\) as function of \(\tilde n\) in the plane wave shows that the field decays 
+as \(e^{-\kappa\omega z/c}\) and the intensity, proportional to \(|\mathbf{E}|^2\), follows Beer's law,
+\[
+E(z)=E_0\,e^{\frac{-\kappa\omega z}{c}}e^{i(+k n_r z-\omega t)}
+\quad\Longrightarrow\quad
+I(z)=I_0\,e^{-\alpha z},
+\qquad
+\alpha=\frac{2\omega\kappa}{c},
+\]
+with \(\alpha\) the absorption coefficient.
+
+The behavior depends on the frequency. For \(\omega\tau\gg1\), which is the relevant
+case in the optical range since \(\omega_p\tau\gg1\) in common metals, the dielectric
+function becomes real,
+\[
+\epsilon(\omega)\simeq1-\frac{\omega_p^2}{\omega^2},
+\]
+and two regimes appear:
+\begin{itemize}
+    \item for \(\omega<\omega_p\), \(\epsilon<0\) and \(\tilde n\) is purely
+    imaginary: the wave decays exponentially in the metal and is reflected;
+    \item for \(\omega>\omega_p\), \(\epsilon>0\) and \(\tilde n\) is real: the wave
+    propagates and the metal becomes transparent.
+\end{itemize}
+At \(\omega=\omega_p\) one has \(\epsilon=0\), a condition linked to the collective
+oscillations discussed below. At low frequency, \(\omega\tau\lesssim1\), the imaginary
+part of \(\epsilon\) dominates and the wave is strongly damped inside the metal.
+
+In simple metals \(\hbar\omega_p\) ranges from a few eV to about 15~eV, so the
+transparency lies in the ultraviolet, and the metals reflect visible light, which
+explains why they are shiny.
+
+\subsection{Plasmons}
+The condition \(\epsilon(\omega)=0\), reached at \(\omega=\omega_p\), corresponds to a collective oscillation 
+of the electron gas, which can be understood with a simple picture (Fig.~\ref{fig:plasmon-slab}). 
+Consider a slab of metal and displace the whole electron gas by a distance \(d\) with respect to the positive 
+ions, which are fixed. The faces of the slab are then left with surface charges \(\sigma=\pm nde\): positive 
+on the side uncovered by the electrons, negative on the side where they accumulate.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/1-Sommerfeld-Metals/plasmon_slab.png}
+    \caption{Rigid displacement \(d\) of the electron gas with respect to the ions.
+    The surface charges \(\pm nde\) produce a uniform field inside the slab.}
+    \label{fig:plasmon-slab}
+\end{figure}
+Each charged plane produces a field \(2\pi\sigma\) (Gaussian units), and inside the slab the two contributions add up, 
+while outside they cancel:
+\[
+E=2\pi\sigma+2\pi\sigma=4\pi nde .
+\]
+The field points from the positive to the negative face, so the force \(-eE\) on the electrons is opposite to 
+the displacement: it is a restoring force, proportional to \(d\). Writing Newton's law for the electrons,
+\[
+m\ddot d=-eE=-4\pi ne^2\,d
+\quad\Longrightarrow\quad
+\ddot d=-\omega_p^2\,d,
+\qquad
+\omega_p^2=\frac{4\pi ne^2}{m},
+\]
+the gas behaves as a harmonic oscillator at the plasma frequency \(\omega_p\), the same frequency found in the 
+dielectric function. The quantum of this collective oscillation, with energy \(\hbar\omega_p\), is 
+called a \emph{plasmon}.
+
+\begin{italbox}
+	Da qui tornano gli argomenti da utili ai fini dell'esame.
+\end{italbox}
+
+\section{The Sommerfeld Free Electron Gas}
+
+\subsection{Classical and quantum distributions}
+In the classical gas the occupation of a state of energy \(\varepsilon\) is given by the Maxwell--Boltzmann 
+distribution, proportional to \(e^{-\varepsilon/k_BT}\), which puts no limit on the number of particles in a state. 
+This is not allowed to electrons, which are fermions: by the Pauli principle each state can be occupied by 
+at most one electron (two, counting the spin). The correct distribution is Fermi--Dirac,
+\[
+f(\varepsilon)=\frac{1}{e^{(\varepsilon-\mu)/k_BT}+1},
+\]
+which reduces to the Maxwell--Boltzmann one for \(\varepsilon-\mu\gg k_BT\). The chemical
+potential \(\mu\) is fixed by the condition that the total number of electrons is \(N\),
+\[
+N=\sum_i f(\varepsilon_i),
+\]
+where the sum runs over all the single-particle states, spin included. At \(T=0\) the
+distribution is a step, \(f=1\) for \(\varepsilon<\mu\) and \(f=0\) for \(\varepsilon>\mu\), and
+\(\mu(0)\) is the Fermi energy \(\varepsilon_F\); at finite temperature \(\mu\) depends
+slightly on \(T\).
+
+\subsection{Electrons in a box}\label{sec:egas-box}
+We consider \(N\) non-interacting electrons in a cubic box of side \(L\) and volume \(V=L^3\), with 
+\emph{Born--von K\'arm\'an} (periodic) boundary conditions,
+\[
+\psi(x+L,y,z)=\psi(x,y,z),
+\]
+and similarly for \(y\) and \(z\): an electron leaving the box from one face re-enters from the opposite one, 
+as on a torus. The Schr\"odinger equation has plane-wave solutions
+\[
+\psi_{\mathbf{k}}(\mathbf{r})=\frac{1}{\sqrt V}\,e^{i\mathbf{k}\cdot\mathbf{r}},
+\qquad
+\varepsilon(\mathbf{k})=\frac{\hbar^2k^2}{2m},
+\]
+and the boundary condition \(e^{ik_xL}=1\) quantizes the wave vector,
+\[
+k_x=\frac{2\pi}{L}n_x,\qquad n_x\in\mathbb{Z},
+\]
+and similarly for \(k_y,k_z\). The allowed \(\mathbf{k}\) form a cubic grid of spacing \(2\pi/L\), so each of 
+them occupies a volume \((2\pi/L)^3=8\pi^3/V\). In a region of \(\mathbf{k}\)-space of volume \(\Omega\) there 
+are therefore \(\Omega V/8\pi^3\) allowed wave vectors, and the density of points is \(V/8\pi^3\).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/1-Sommerfeld-Metals/kspace_grid.png}
+    \caption{Allowed wave vectors in \(\mathbf{k}\)-space and Fermi sphere of
+    radius \(k_F\) at \(T=0\).}
+    \label{fig:kspace-grid}
+\end{figure}
+
+\subsection{Filling of the states}\label{sec:egas-filling}
+At \(T=0\) the electrons occupy the lowest states: two per allowed \(\mathbf{k}\) (spin), with energy increasing 
+with \(|\mathbf{k}|\). Since \(N\) is huge, the occupied region is a sphere in \(\mathbf{k}\)-space, 
+the \emph{Fermi sphere}, of radius \(k_F\). The number of electrons is
+\[
+N=2\cdot\frac{V}{8\pi^3}\cdot\frac{4\pi k_F^3}{3}=\frac{V}{3\pi^2}\,k_F^3
+\quad\Longrightarrow\quad
+n=\frac{N}{V}=\frac{k_F^3}{3\pi^2}.
+\]
+From \(k_F\) one defines the Fermi momentum, the Fermi velocity, the Fermi energy and temperature as
+\[
+p_F=\hbar k_F,
+\qquad
+v_F=\frac{\hbar k_F}{m},
+\qquad
+\varepsilon_F=\frac{\hbar^2k_F^2}{2m},
+\qquad
+T_F=\frac{\varepsilon_F}{k_B}.
+\]
+It is customary to express the density through the radius \(r_s\) of the sphere containing one electron, 
+\(\tfrac43\pi r_s^3=V/N\), in units of the Bohr radius \(a_0\). 
+For metals \(r_s/a_0\) is between about 2 and 6, and one finds
+\[
+k_F=\frac{3.63}{r_s/a_0}\ \text{\AA}^{-1},
+\qquad
+v_F\approx\frac{4.2}{r_s/a_0}\times10^{8}\ \text{cm/s},
+\qquad
+\varepsilon_F\approx\frac{50.1}{(r_s/a_0)^2}\ \text{eV},
+\qquad
+T_F=\frac{58.2}{(r_s/a_0)^2}\times10^4\ \text{K},
+\]
+so \(v_F\approx0.01\,c\), \(\varepsilon_F\) is of a few eV (from about 1.5 to 15~eV) and \(T_F\) of the order
+of \(10^4\)--\(10^5\)~K. The electron density is of order \(10^{22}\)--\(10^{23}\)~cm\(^{-3}\).
+Since \(T_F\gg300\)~K, at room temperature the distribution is only a slightly
+smoothed step: \(T\ll T_F\).
+
+\subsection{Ground state energy}
+The total energy at \(T=0\) is the sum over the filled states,
+\[
+E=2\sum_{k<k_F}\frac{\hbar^2k^2}{2m},
+\]
+where the factor \(2\) accounts for the spin. The allowed wave vectors are separated by \(2\pi/L\), 
+which for a macroscopic crystal is tiny compared with the scale \(k_F\) over which the summand varies. 
+The sum can therefore be replaced by an integral: each allowed \(\mathbf{k}\)
+occupies a volume \(\Omega_k=8\pi^3/V\) of \(\mathbf{k}\)-space, so for a smooth
+function \(F(\mathbf{k})\)
+\[
+\sum_{\mathbf{k}}F(\mathbf{k})=\frac{V}{8\pi^3}\sum_{\mathbf{k}}F(\mathbf{k})\,\Omega_k
+\;\simeq\;\frac{V}{8\pi^3}\int\d\mathbf{k}\,F(\mathbf{k}).
+\]
+Hence
+\[
+\frac{E}{V}=2\int_{k<k_F}\frac{\d\mathbf{k}}{8\pi^3}\,\frac{\hbar^2k^2}{2m}
+=\frac{\hbar^2}{2\pi^2m}\int_0^{k_F}k^4\,\d k=\frac{\hbar^2k_F^5}{10\pi^2m}.
+\]
+Dividing by \(n=k_F^3/3\pi^2\) one obtains the average energy per electron,
+\[
+\frac{E}{N}=\frac35\,\varepsilon_F ,
+\]
+of the order of the eV, much larger than the classical value \(\tfrac32k_BT\approx0.04\)~eV at 300~K. 
+This large energy has no classical counterpart and is a direct consequence of the Pauli principle.
+
+\begin{lecturebox}
+	Lezione 9 - 3 novembre 2026
+\end{lecturebox}
+
+\subsection{Density of states of the free electron gas}\label{sec:dos-free}
+The sums over the allowed wave vectors, which we turned into integrals above, can be written
+in a more convenient form when the summand depends on \(\mathbf{k}\) only through the energy,
+\(F=F(\varepsilon(\mathbf{k}))\). Inserting \(1=\int\d\varepsilon\,\delta(\varepsilon-\varepsilon(\mathbf{k}))\)
+and exchanging the order of integration,
+\[
+\int\frac{\d\mathbf{k}}{4\pi^3}\,F\bigl(\varepsilon(\mathbf{k})\bigr)
+=\int_{-\infty}^{\infty}\d\varepsilon\;g(\varepsilon)\,F(\varepsilon),
+\qquad
+g(\varepsilon)=\int\frac{\d\mathbf{k}}{4\pi^3}\,\delta\bigl(\varepsilon-\varepsilon(\mathbf{k})\bigr),
+\]
+where the factor \(1/4\pi^3=2/(2\pi)^3\) includes the spin. The function \(g(\varepsilon)\) is the
+\emph{density of states}: \(g(\varepsilon)\,\d\varepsilon\) is the number of one-electron levels
+in the range \([\varepsilon,\varepsilon+\d\varepsilon]\) per unit volume.
+
+To evaluate it for free electrons, \(\varepsilon=\hbar^2k^2/2m\), we count the levels directly:
+the surfaces of constant energy are spheres, and the levels with energy in
+\([\varepsilon,\varepsilon+\d\varepsilon]\) lie in a spherical shell of radius \(k\) and thickness
+\(\d k\),
+\[
+g(\varepsilon)\,\d\varepsilon=2\cdot\frac{1}{8\pi^3}\cdot4\pi k^2\,\d k .
+\]
+Using \(\d\varepsilon=(\hbar^2k/m)\,\d k\) and \(k=\sqrt{2m\varepsilon}/\hbar\),
+\[
+g(\varepsilon)=
+\begin{cases}
+\dfrac{m\,k}{\pi^2\hbar^2}=\dfrac{1}{2\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}\ \propto\ \sqrt{\varepsilon}, & \varepsilon>0,\\[3mm]
+0, & \varepsilon<0,
+\end{cases}
+\]
+which is why the integrals over \(\varepsilon\) can be extended to \(-\infty\).
+At the Fermi energy, using \(n=\int_0^{\varepsilon_F}g\,\d\varepsilon\), one finds
+\[
+n=\tfrac23\,g(\varepsilon_F)\,\varepsilon_F
+\quad\Longrightarrow\quad
+g(\varepsilon_F)=\frac{3}{2}\,\frac{n}{\varepsilon_F}.
+\]
+The general case of a crystal, with the van Hove singularities, is treated in Sec.~\ref{sec:dos}.
+
+\section{Specific Heat of Metals}
+
+\subsection{Thermodynamic quantities}\label{sec:thermo}
+The specific heat per unit volume is
+\[
+c_V=\left(\frac{\partial u}{\partial T}\right)_V,
+\qquad u=\frac{U}{V},
+\]
+so we need the energy as a function of temperature. At finite temperature the occupation of
+the levels is given by the Fermi--Dirac distribution \(f\), and
+\[
+U=2\sum_{\mathbf{k}}\varepsilon(\mathbf{k})\,f\bigl(\varepsilon(\mathbf{k})\bigr).
+\]
+Turning the sum into an integral as before, the energy and number densities are
+\[
+u=\int\frac{\d\mathbf{k}}{4\pi^3}\,\varepsilon(\mathbf{k})\,f\bigl(\varepsilon(\mathbf{k})\bigr),
+\qquad
+n=\int\frac{\d\mathbf{k}}{4\pi^3}\,f\bigl(\varepsilon(\mathbf{k})\bigr),
+\]
+and with the density of states,
+\[
+u=\int_{-\infty}^{\infty}\d\varepsilon\;g(\varepsilon)\,\varepsilon\,f(\varepsilon),
+\qquad
+n=\int_{-\infty}^{\infty}\d\varepsilon\;g(\varepsilon)\,f(\varepsilon).
+\]
+The second relation fixes the chemical potential \(\mu(T)\), since \(n\) is given.
+
+\subsection{Qualitative behavior}
+At \(T=0\), \(\mu=\varepsilon_F\); at finite temperature the distribution is smoothed
+(Fig.~\ref{fig:FDTmagg0}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/1-Sommerfeld-Metals/FDTmagg0.png}
+    \caption{As the temperature increases, the Fermi--Dirac distribution is no longer
+    a step function.}
+    \label{fig:FDTmagg0}
+\end{figure}
+Only the electrons within a region of width \(\sim k_BT\) around \(\varepsilon_F\) can change
+state, since the states below are all occupied and cannot accept other electrons. A rough
+estimate follows: the number of excited electrons is \(\sim g(\varepsilon_F)k_BT\), each
+gaining an energy \(\sim k_BT\),
+\[
+\Delta u\sim g(\varepsilon_F)\,(k_BT)^2
+\quad\Longrightarrow\quad
+c_V=\frac{\partial u}{\partial T}\sim k_B^2\,T\,g(\varepsilon_F).
+\]
+This is an order-of-magnitude estimate: the exact coefficient is derived below.
+
+\subsection{Sommerfeld expansion}
+Both \(u\) and \(n\) are integrals of the type \(\int H(\varepsilon)f(\varepsilon)\,\d\varepsilon\),
+where \(f\) differs from its \(T=0\) form only for \(\varepsilon\approx\mu\), in a region of
+width \(\sim k_BT\), and \(H\) does not vary rapidly there. Under these conditions one has the
+\emph{Sommerfeld expansion}
+\[
+\int_{-\infty}^{\infty}H(\varepsilon)f(\varepsilon)\,\d\varepsilon
+=\int_{-\infty}^{\mu}H(\varepsilon)\,\d\varepsilon+\frac{\pi^2}{6}(k_BT)^2H'(\mu)+O\bigl[(k_BT)^4\bigr].
+\]
+Applying it to \(u\) (\(H=\varepsilon g\), with \(H'(\mu)=g(\mu)+\mu g'(\mu)\)) and to \(n\)
+(\(H=g\)), and recalling that \(g=0\) for \(\varepsilon<0\),
+\[
+u=\int_0^{\mu}\varepsilon g(\varepsilon)\,\d\varepsilon+\frac{\pi^2}{6}(k_BT)^2\bigl[g(\mu)+\mu g'(\mu)\bigr],
+\qquad
+n=\int_0^{\mu}g(\varepsilon)\,\d\varepsilon+\frac{\pi^2}{6}(k_BT)^2g'(\mu).
+\]
+The chemical potential differs from \(\varepsilon_F\) by a small amount, which is
+accounted for by expanding the integrals around \(\varepsilon_F\):
+\[
+\int_0^{\mu}H(\varepsilon)\,\d\varepsilon\simeq\int_0^{\varepsilon_F}H(\varepsilon)\,\d\varepsilon+(\mu-\varepsilon_F)H(\varepsilon_F),
+\]
+and, since \(\mu-\varepsilon_F=O(T^2)\) (see later), in the terms already proportional to \((k_BT)^2\)
+\(\mu\) and \(g(\mu)\) can be replaced by \(\varepsilon_F\) and \(g(\varepsilon_F)\), the
+error being \(O(T^4)\), of the same order as the terms neglected in the expansion.
+\[
+u=\int_0^{\varepsilon_F}\varepsilon\,g(\varepsilon)\,\d\varepsilon
++(\mu-\varepsilon_F)\,\varepsilon_F\,g(\varepsilon_F)
++\frac{\pi^2}{6}(k_BT)^2\bigl[g(\varepsilon_F)+\varepsilon_F\,g'(\varepsilon_F)\bigr],
+\]
+\[
+n=\int_0^{\varepsilon_F}g(\varepsilon)\,\d\varepsilon
++(\mu-\varepsilon_F)\,g(\varepsilon_F)
++\frac{\pi^2}{6}(k_BT)^2\,g'(\varepsilon_F).
+\]
+
+\paragraph{Chemical potential.}
+At \(T=0\) one has \(n=\int_0^{\varepsilon_F}g\,\d\varepsilon\), and the particle density does not depend on 
+temperature. The remaining terms in the expansion of \(n\) must then cancel:
+\[
+(\mu-\varepsilon_F)\,g(\varepsilon_F)+\frac{\pi^2}{6}(k_BT)^2g'(\varepsilon_F)=0
+\quad\Longrightarrow\quad
+\mu=\varepsilon_F-\frac{\pi^2}{6}(k_BT)^2\,\frac{g'(\varepsilon_F)}{g(\varepsilon_F)}.
+\]
+The sign of the shift is that of \(g'(\varepsilon_F)\). For free electrons, \(g\propto\sqrt\varepsilon\) and
+\[
+\mu=\varepsilon_F\left[1-\frac13\left(\frac{\pi k_BT}{2\varepsilon_F}\right)^2\right],
+\]
+a very small correction, since \(k_BT\ll\varepsilon_F\).
+
+\subsection{Electronic specific heat}
+Inserting \(\mu-\varepsilon_F\) in the expansion of \(u\), the terms in \(g'(\varepsilon_F)\)
+cancel and
+\[
+u=u_0+\frac{\pi^2}{6}(k_BT)^2g(\varepsilon_F),
+\qquad
+u_0=\int_0^{\varepsilon_F}\varepsilon g(\varepsilon)\,\d\varepsilon .
+\]
+The electronic specific heat is therefore
+\[
+c_V=\left.\frac{\partial u}{\partial T}\right|_n=\frac{\pi^2}{3}\,k_B^2\,g(\varepsilon_F)\,T=\gamma T,
+\]
+and for free electrons, using \(g(\varepsilon_F)=3n/2\varepsilon_F\),
+\[
+c_V=\frac{\pi^2}{2}\,\frac{n}{\varepsilon_F}\,k_B^2\,T=\frac{\pi^2}{2}\,nk_B\,\frac{T}{T_F}.
+\]
+The classical gas has \(u=\tfrac32nk_BT\), that is a constant \(c_V=\tfrac32nk_B\), so
+\[
+\frac{c_V^{\rm el}}{c_V^{\rm cl}}=\frac{\pi^2}{3}\,\frac{k_BT}{\varepsilon_F}\ll1
+\]
+at room temperature. 
+This explains the failure of the classical model: only a small fraction of the electrons, those within 
+\(\sim k_BT\) of the Fermi energy, can absorb heat, while the others are ``frozen'' by the Pauli principle. 
+The linear behavior in \(T\) is also found experimentally in metals at low temperature, and the coefficient 
+\(\gamma\) measures \(g(\varepsilon_F)\).
+
+\paragraph{Electronic and lattice contributions.}
+The total specific heat of a metal also contains the contribution of the lattice vibrations, which at low 
+temperature is proportional to \(T^3\):
+\[
+c_V=\gamma T+\beta T^3 .
+\]
+At very low temperature the linear term dominates, at higher temperature the \(T^3\) one 
+(see Sec.~\ref{sec:lattice-lowT}, where \(\beta=\tfrac{2\pi^2}{5}k_B(k_B/\hbar c)^3\)). 
